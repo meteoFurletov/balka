@@ -9,6 +9,7 @@ Balka provides a harness-independent SDLC process, project knowledge, change sta
 - Keep work that is not ready for an intent in `balka/todo.md`. Check the list when drafting intents and link deferred work from the relevant intent to make its scope clear. Remove a todo item once its work has an intent; do not keep a second tracking entry for that work.
 - Prioritize the core loop stages first, then project knowledge, reusable guidance, controls, and parallel work, in that order, followed by other supporting work.
 - Keep repository changes useful. Avoid duplicated facts, counts, and status summaries that create routine upkeep.
+- Describe standard repository paths by what belongs in them so the layout can grow as project needs change.
 - Git is the history. Edit files in place; never delete, recreate, or rename a file to bypass a rule or control.
 - Write documents about what Balka provides and requires now. Keep old-version references, commit hashes, extraction notes, and conversation history out unless explicitly requested or needed to explain a current decision.
 - Follow the playbook's intent example: Problem, Proposed outcome, Affected users and systems, Constraints, and Open questions. Add author and date metadata to record who wrote it and when. Do not require a Core idea section or add other sections or metadata unless requested.

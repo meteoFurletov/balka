@@ -16,7 +16,7 @@ Work to return to and develop into future intents. These entries do not define a
 ## Other work
 
 - [ ] **Process guidance and operations:** turn the stage intents into guidance and templates agents can discover and use, with a common way to read and update change artifacts and decisions independently of the harness.
-- [ ] **Project adoption:** establish Balka's entry instructions and artifact locations in a project, reusing existing documentation and preserving maintained content. Make repeated setup safe and report conflicting edits before partial writes.
+- [ ] **Project adoption:** integrate Balka's entry instructions and standard folder structure into existing projects. Reuse maintained documentation, preserve change identifiers, and update affected links. Make repeated setup safe and report conflicting edits before partial writes.
 - [ ] **Change state and continuation:** define how an agent identifies a change, its owner, accepted artifacts, stage, evidence, and outstanding work so another agent can continue without the previous conversation. Cover rejected, parked, and split work without conflicting status records.
 - [ ] **Change sizing and splitting:** keep changes focused on a capability; split work that spans capabilities into linked intents while preserving the parent and its decisions.
 - [ ] **Verification setup:** discover and validate the project's build, test, lint, and scenario commands, their expected results, and unavailable checks before Build relies on them. Keep one authoritative home for these commands.
