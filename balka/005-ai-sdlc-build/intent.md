@@ -12,7 +12,7 @@ Balka provides the Build process described in [The AI-native SDLC playbook](http
 
 The owner reviews and explicitly accepts or rejects the plan in chat, consulting a technical lead where project policy requires it. The agent records the decision in Git. Acceptance authorizes Build and Test within the agreed scope, as defined by the loop.
 
-Where the project has a scenario runner, Build starts from the bindings agreed in Design and the recorded evidence that new scenarios fail for the intended missing behavior. The agent implements the accepted plan until those scenarios and the applicable build, test, and lint checks pass. It may adapt test setup and action steps (`Given` and `When`) to reach the implementation, while preserving the observable results asserted by `Then` steps. Unit tests support implementation but do not replace scenario evidence.
+Where the project has a scenario runner, Build starts from the bindings agreed in Design and the recorded evidence that new scenarios fail for the intended missing behavior. The agent implements the accepted plan until those scenarios and the applicable build, test, and lint checks pass. It changes only the implementation; the scenarios and their bindings stay as accepted. When a binding cannot reach the implementation, the agent stops and returns the finding to the owner and Design. Unit tests belong to the implementation: they catch breakage in the current code, and the agent may rewrite or remove them when it reworks that code. They do not replace scenario evidence.
 
 Where there is no scenario runner, the scenarios remain an acceptance checklist. The agent records which examples it checked manually and what remains unverified; it does not claim that Gherkin ran. A change with no scenario changes states that in the plan and preserves the existing scenarios.
 
@@ -24,9 +24,9 @@ Owners reviewing plans and agents implementing and verifying changes. Balka's pr
 
 ## Constraints
 
-Do not implement before explicit plan acceptance. Keep work within the accepted intent and spec. Build does not create or change acceptance scenarios or their expected-result assertions to fit the implementation. Missing scenarios for new behavior, incorrect assertions, or other findings that change the accepted contract stop implementation and return to the owner and Design. Report blocked or unrun checks without claiming the change has passed.
+Do not implement before explicit plan acceptance. Keep work within the accepted intent and spec. Build does not create or change acceptance scenarios, their expected-result assertions, or their bindings. Missing scenarios for new behavior, incorrect assertions, bindings that cannot reach the implementation, or other findings that change the accepted contract stop implementation and return to the owner and Design. Report blocked or unrun checks without claiming the change has passed.
 
-Keep the process independent of the app, model, or harness. This intent covers implementation planning and building against the accepted BDD contract. Defining that contract in Design and further work to make Build robust are tracked in the [todo list](../todo.md) for future intents. Choosing a scenario runner or enforcement mechanism is outside this change. Independent verification and delivery remain in their respective stages.
+Keep the process independent of the app, model, or harness. This intent covers implementation planning and building against the accepted BDD contract. The [BDD Design contract intent](../010-ai-sdlc-design-bdd-contract/intent.md) defines that contract, and further work to make Build robust is tracked in the [todo list](../todo.md) for future intents. Choosing a scenario runner or enforcement mechanism is outside this change. Independent verification and delivery remain in their respective stages.
 
 ## Open questions
 

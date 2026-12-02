@@ -10,7 +10,7 @@ Balka's [AI SDLC loop](../002-ai-sdlc-loop/intent.md) puts Test after Build, but
 
 Balka provides the Test process described in [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). The check-and-fix feedback loop runs throughout implementation. After Build, a verifier starts with fresh context from the accepted `intent.md`, `spec.md`, acceptance scenarios and bindings, `plan.md`, relevant project knowledge, the actual change, and Build's evidence. It assesses the work independently of the assumptions and conversation that produced it.
 
-The verifier checks requirement coverage, observable scenario assertions, implementation, recorded plan departures, and affected documentation. It checks that the acceptance contract was preserved and that passing results were not obtained by weakening, skipping, or deleting checks. It runs the applicable scenario, build, test, and lint checks and exercises the changed behavior and nearby affected flows. UI changes include visual comparison with the accepted design where applicable.
+The verifier checks requirement coverage, observable scenario assertions, implementation, recorded plan departures, and affected documentation. It checks that the scenarios and bindings match the accepted contract and that passing results were not obtained by weakening, skipping, or deleting checks. Unit tests may change with the implementation; the verifier checks that such changes follow reworked code rather than hide failures. It runs the applicable scenario, build, test, and lint checks and exercises the changed behavior and nearby affected flows. UI changes include visual comparison with the accepted design where applicable.
 
 The verifier records findings and supporting evidence rather than fixing the implementation during verification. Implementation and documentation findings return to Build for correction, followed by independent verification of the fixes and affected behavior. Findings that expose missing or incorrect behavior expectations stop the work and return to the owner and Design; changes to the intent return to Plan. Agents continue corrections and verification within the accepted scope without another approval.
 
@@ -24,7 +24,7 @@ Agents building and independently verifying changes, owners resolving contract f
 
 ## Constraints
 
-Keep verification within the accepted intent, spec, and implementation plan. Preserve acceptance scenarios and their expected-result assertions; do not change them to make the implementation pass. Report failed, blocked, and unrun checks without claiming success. Keep one authoritative verification result for the reviewed revision, and reverify affected checks after further changes.
+Keep verification within the accepted intent, spec, and implementation plan. Preserve acceptance scenarios, their expected-result assertions, and their bindings; do not change them to make the implementation pass. Report failed, blocked, and unrun checks without claiming success. Keep one authoritative verification result for the reviewed revision, and reverify affected checks after further changes.
 
 Keep the process independent of the app, model, or harness. Verification setup, enforcement mechanisms, and Balka's own evaluation suite remain separate work in the [todo list](../todo.md). Defining the BDD contract belongs to Design; release authority and landing procedures belong to Deploy.
 

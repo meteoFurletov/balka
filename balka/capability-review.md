@@ -6,7 +6,7 @@ Author: Codex. Date: 2026-11-17.
 
 The current direction preserves the six-stage loop and its main authority boundaries, but the repository contains intents rather than an operational replacement. The missing work includes stage guidance and templates, project setup, change state, verification, controls, and the later stages. The [todo list](todo.md) captures that work without treating it as accepted scope. The [Build intent](005-ai-sdlc-build/intent.md) covers implementation planning and building against a BDD contract.
 
-The dependency to settle before implementing this Build process is BDD in Design: the loop names acceptance scenarios, but the [Design intent](004-ai-sdlc-design/intent.md) does not yet define Gherkin, executable bindings, or evidence that new scenarios fail before implementation. The Build intent consumes that contract; the todo list records the separate Design work. The accepted Design intent has not been silently expanded.
+The dependency to settle before implementing this Build process is BDD in Design: the loop names acceptance scenarios, but the [Design intent](004-ai-sdlc-design/intent.md) does not yet define Gherkin, executable bindings, or evidence that new scenarios fail before implementation. The Build intent consumes that contract; the [BDD Design contract intent](010-ai-sdlc-design-bdd-contract/intent.md) proposes it. The accepted Design intent has not been silently expanded.
 
 ## Review scope and sources
 
