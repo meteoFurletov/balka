@@ -29,7 +29,7 @@ Stay within the accepted intent; if writing scenarios changes the problem or sco
 
 Scenarios that fail on purpose must not break the project's shared checks before Build makes them pass. The project chooses how, for example a separate branch or an "expected to fail" marker. Removing that marker is the only edit Build makes to scenario files.
 
-Keep the process independent of the app, model, harness, and scenario runner. Choosing a runner, [verification setup](../todo.md#other-work), [controls](../todo.md#agent-development) that enforce these rules, and [stage agents](../todo.md#other-work) are separate work.
+Keep the process independent of the app, model, harness, and scenario runner. Choosing a runner, [verification setup](../todo.md#other-work), [controls](../todo.md#agent-development) that enforce these rules, and [stage agents](../011-ai-sdlc-stage-handoff/intent.md) are separate work.
 
 ## Open questions
 
