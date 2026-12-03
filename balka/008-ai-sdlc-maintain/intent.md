@@ -32,7 +32,7 @@ Keep the process independent of the app, model, or harness. Define responsibilit
 
 Response boundaries must be enforced at the action boundary under Deploy's approval requirements. An alert, confidence score, or incident urgency does not grant additional authority. Keep diagnostic access scoped and distinguish a proposed fix, verified implementation, delivery, and observed recovery.
 
-Stage guidance and operations, project knowledge, portable controls, and continuous evaluations remain separate work in the [todo list](../todo.md). This intent defines Maintain's responsibilities without implementing those capabilities.
+[Project knowledge](../012-project-knowledge/intent.md) is separate work, as are stage guidance and operations, portable controls, and continuous evaluations in the [todo list](../todo.md). This intent defines Maintain's responsibilities without implementing those capabilities.
 
 ## Open questions
 

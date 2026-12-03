@@ -1,0 +1,31 @@
+# Intent: Make project knowledge discoverable and keep it current
+
+Author: Nikita Furletov. Date: 2026-12-03.
+
+## Problem
+
+An agent picking up a change needs to know what the product is for, what its terms mean, and which constraints matter. If that knowledge lives in an earlier chat or is scattered across notes, the agent has to ask again or guess. A proposal described in the same terms as a shipped feature can lead it to build on behavior that does not exist.
+
+## Proposed outcome
+
+A contributor or agent can start at the repository root and find the knowledge needed for the task without reading every document. The README introduces the project. Root `AGENTS.md` points from the kind of work to the relevant source: for a change to a user-facing term, for example, start with the project's vocabulary and then follow the link to the behavior that uses it.
+
+A small project can keep its purpose, users, vocabulary, and important boundaries in the README. When that overview outgrows the README, move it under `docs/` and link to it from the README rather than maintaining two copies.
+
+The project records conventions, working commands, and lessons from past mistakes where they help with the next decision. If a build target already defines the checks, guidance names the target and explains when to use it rather than copying its steps.
+
+Readers can tell what the project promises, what the implementation or a runtime observation demonstrates, and what someone has only proposed. Project documentation explains the product and points to the [accepted Design contract](../010-ai-sdlc-design-bdd-contract/intent.md) for precise behavior; it does not become a second contract. An open intent or a historical note is not evidence that a feature works.
+
+When a change touches a documented fact, the agent identifies the affected guidance during planning, checks it against the relevant source, and updates it with the change. A verifier follows the same route a future contributor would use and checks the claim, not just that the link resolves. If a check cannot be run, the agent says what remains unverified. If evidence contradicts an accepted promise, the agent reports the discrepancy rather than rewriting the promise to match the code.
+
+## Affected users and systems
+
+Project owners define the product terms and boundaries; contributors and agents use and maintain that knowledge across changes. The affected repository files are the entry points, maintained project documentation, and the sources they reference.
+
+## Constraints
+
+Use the [project folder structure](../009-project-folder-structure/intent.md) and reuse existing authoritative documents. Do not require a particular stack, discovery command, or agent harness. Project facts belong to the adopting repository. [Reusable guidance and controls](../todo.md#agent-development), [verification setup and project adoption](../todo.md#other-work) are separate work.
+
+## Open questions
+
+None.

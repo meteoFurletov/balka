@@ -25,7 +25,7 @@ Project owners, contributors, and agents starting new projects with Balka. The l
 
 ## Constraints
 
-Keep the standard paths consistent across application stacks and agent harnesses. Projects can add directories as needed and choose their source layout, test runner, and tool configuration. Integration into existing repositories is deferred to [project adoption](../todo.md#other-work). The content and maintenance of project guidance remain part of [project knowledge](../todo.md#agent-development).
+Keep the standard paths consistent across application stacks and agent harnesses. Projects can add directories as needed and choose their source layout, test runner, and tool configuration. Integration into existing repositories is deferred to [project adoption](../todo.md#other-work). The content and maintenance of project guidance belong to the [project knowledge intent](../012-project-knowledge/intent.md).
 
 ## Open questions
 

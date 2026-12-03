@@ -20,4 +20,6 @@ The [AI SDLC Deploy intent](balka/007-ai-sdlc-deploy/intent.md) defines agent re
 
 The [AI SDLC Maintain intent](balka/008-ai-sdlc-maintain/intent.md) defines ongoing observation, recurring scans, incident response, and how findings feed new work back into Plan within the project's authority boundaries.
 
+The [project knowledge intent](balka/012-project-knowledge/intent.md) proposes how contributors and agents find project facts, distinguish them from proposals, and check affected guidance as the project changes.
+
 The [todo list](balka/todo.md) holds work to develop into future intents.

@@ -32,7 +32,7 @@ Keep the process independent of the app, model, or harness. Projects supply thei
 
 Preserve the accepted contract and keep review, verification, and release evidence tied to the relevant revision. Further changes require affected verification and review again. Agent execution success is not itself review approval, release authorization, or evidence of runtime health. Unresolved blocking findings and missing required approvals prevent delivery. Agents do not broaden their authority when delivery fails.
 
-Stage guidance and operations, project knowledge, and implementation of portable controls remain separate work in the [todo list](../todo.md). Continuous evaluations belong to Test, and ongoing monitoring and incident feedback belong to Maintain.
+[Project knowledge](../012-project-knowledge/intent.md) is separate work, as are stage guidance and operations and the implementation of portable controls in the [todo list](../todo.md). Continuous evaluations belong to Test, and ongoing monitoring and incident feedback belong to Maintain.
 
 ## Open questions
 

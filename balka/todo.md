@@ -4,13 +4,13 @@ Work to return to and develop into future intents. These entries do not define a
 
 ## Agent development
 
-- [ ] **Project knowledge:** provide concise conventions, commands, verified project facts, and lessons from past mistakes. Make relevant documentation discoverable, maintain it with changes, and check affected guidance against implementation evidence.
 - [ ] **Reusable guidance:** make applicable policies available when the task needs them.
 - [ ] **Controls:** enforce mandatory boundaries through mechanisms stronger than instructions, independently of the harness.
 - [ ] **Parallel work:** isolate independent changes and give helpers clearly scoped tasks.
 
 ## Other work
 
+- [ ] **Intent authorship:** check existing intents and the Plan guidance against the authorship rule in [AGENTS.md](../AGENTS.md). Credit the developer, not the drafting agent; ask the owner if the developer is unclear.
 - [ ] **Process guidance and operations:** turn the stage intents into guidance and templates agents can discover and use, with a common way to read and update change artifacts and decisions independently of the harness.
 - [ ] **Project adoption:** integrate Balka's entry instructions and standard folder structure into existing projects. Reuse maintained documentation, preserve change identifiers, and update affected links. Make repeated setup safe and report conflicting edits before partial writes.
 - [ ] **Change state and continuation:** define how an agent identifies a change, its owner, accepted artifacts, stage, evidence, and outstanding work so another agent can continue without the previous conversation. Cover rejected, parked, and split work without conflicting status records.

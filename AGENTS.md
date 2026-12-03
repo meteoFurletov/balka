@@ -14,7 +14,7 @@ Balka provides a harness-independent SDLC process, project knowledge, change sta
 - Describe standard repository paths by what belongs in them so the layout can grow as project needs change.
 - Git is the history. Edit files in place; never delete, recreate, or rename a file to bypass a rule or control.
 - Write documents about what Balka provides and requires now. Keep old-version references, commit hashes, extraction notes, and conversation history out unless explicitly requested or needed to explain a current decision.
-- Follow the playbook's intent example: Problem, Proposed outcome, Affected users and systems, Constraints, and Open questions. Add author and date metadata to record who wrote it and when. Do not require a Core idea section or add other sections or metadata unless requested.
+- Follow the playbook's intent example: Problem, Proposed outcome, Affected users and systems, Constraints, and Open questions. Name the developer as the author, not the drafting agent, and include the date. Do not require a Core idea section or add other sections or metadata unless requested.
 - Keep links that help the reader understand or act. Omit redundant provenance lines such as "From the accepted direction."
 - Include `ai-sdlc-<stage>` in AI SDLC stage directory names so their place in the loop is clear.
 - An intent that defines how intents are written must itself follow those requirements.
