@@ -1,6 +1,6 @@
 # Intent: Make project knowledge discoverable and keep it current
 
-Author: Nikita Furletov. Date: 2026-12-03.
+Author: Nikita Furletov. Date: 2026-12-04.
 
 ## Problem
 
@@ -8,13 +8,15 @@ An agent picking up a change needs to know what the product is for, what its ter
 
 ## Proposed outcome
 
-A contributor or agent can start at the repository root and find the knowledge needed for the task without reading every document. The README introduces the project. Root `AGENTS.md` points from the kind of work to the relevant source: for a change to a user-facing term, for example, start with the project's vocabulary and then follow the link to the behavior that uses it.
+A contributor or agent can start at the repository root and find the knowledge needed for the task without reading every document. The README is the repository's front page: what the project is in a few lines, how to run and develop it, and links into `docs/`. Root `AGENTS.md` points from the kind of work to the relevant source: for a change to a user-facing term, for example, start with the project's vocabulary and then follow the link to the behavior that uses it.
 
-A small project can keep its purpose, users, vocabulary, and important boundaries in the README. When that overview outgrows the README, move it under `docs/` and link to it from the README rather than maintaining two copies.
+`docs/` holds the project's maintained knowledge: its purpose, users, vocabulary, and important boundaries, and the architecture, conventions, and procedures needed to work on it. The README links to these documents rather than keeping a second copy.
 
 The project records conventions, working commands, and lessons from past mistakes where they help with the next decision. If a build target already defines the checks, guidance names the target and explains when to use it rather than copying its steps.
 
-Readers can tell what the project promises, what the implementation or a runtime observation demonstrates, and what someone has only proposed. Project documentation explains the product and points to the [accepted Design contract](../010-ai-sdlc-design-bdd-contract/intent.md) for precise behavior; it does not become a second contract. An open intent or a historical note is not evidence that a feature works.
+The change directories under `balka/` are the project's records. Their intents, specs, and plans show what was proposed and decided, and they are not kept in sync as the project changes. Agents open a change's records when working on that change or when asked to; current knowledge lives in `docs/`.
+
+Readers can tell what the project promises, what the implementation or a runtime observation demonstrates, and what someone has only proposed. Project documentation explains the product and points to the [accepted Design contract](../010-ai-sdlc-design-bdd-contract/intent.md) for precise behavior; it does not become a second contract. An open intent or a record is not evidence that a feature works.
 
 When a change touches a documented fact, the agent identifies the affected guidance during planning, checks it against the relevant source, and updates it with the change. A verifier follows the same route a future contributor would use and checks the claim, not just that the link resolves. If a check cannot be run, the agent says what remains unverified. If evidence contradicts an accepted promise, the agent reports the discrepancy rather than rewriting the promise to match the code.
 
