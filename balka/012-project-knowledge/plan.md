@@ -159,3 +159,30 @@ Test runs the spec's agent exercises with fresh agents that have no part of this
 - **Route spec work to the Design intents 004 and 010:** rejected because the scenario for revising change 012's spec says the agent opens no other change directory.
 - **Rely on the root rule alone for records:** rejected at the owner's request. Some harnesses load nested instruction files and some agents list `balka/` directly, so the marker helps both. The root rule covers harnesses that do neither.
 - **One maintained contract file with numbered requirements:** rejected by the owner because it gets crowded. Specific references to per-change requirements are future work.
+
+## Departures
+
+- `AGENTS.md` names its intent section "Intent work" instead of "Drafting or revising an intent", and the route points to it by that name.
+- `AGENTS.md` no longer sends readers to `README.md` and intent 001 for Balka's direction. [`docs/product.md`](../../docs/product.md) replaces both, because intent 001 is a record.
+- The README says what Balka is in one sentence and links to [`docs/product.md`](../../docs/product.md). A longer description would copy `product.md`'s opening, and R2 allows one home for each fact.
+- The old rule "Keep repository changes useful" is covered by the one-home and no-duplication rules in [`docs/project-knowledge.md`](../../docs/project-knowledge.md); its wording is not kept.
+- [`docs/project-knowledge.md`](../../docs/project-knowledge.md) names `tests/` without a link, because Balka has no `tests/` folder.
+
+## Build result
+
+Manual acceptance review only: Balka has no scenario runner, so no scenario was executed. Every relative link in the changed files resolves, `git diff --check` reports nothing, and every rule in the old `AGENTS.md` has a home in the new files.
+
+- **Reach the vocabulary from AGENTS.md:** the route holds. `AGENTS.md` links `docs/product.md` in its first paragraph and for "what a term means"; `docs/product.md` defines "owner"; the route opens no change directory. Agent behavior is unverified until Test's exercise.
+- **AGENTS.md points to guidance instead of copying it:** holds. Documentation work routes to `docs/project-knowledge.md`, and `AGENTS.md` keeps no writing rules.
+- **The README is the front page:** holds. It says what Balka is, says to start from `AGENTS.md`, links `docs/product.md`, and defines no vocabulary terms.
+- **Name a build target instead of copying its steps:** the rule is in "Writing it". The scenario's project is hypothetical, so the behavior is unverified.
+- **Open a change's records when working on it:** the route holds. Spec work routes to the change's own `intent.md`, and the records rule appears in `AGENTS.md` and `balka/AGENTS.md`. Agent behavior is unverified.
+- **Tell an accepted intent from built guidance:** the route holds. `docs/product.md` names Deploy only as a stage and says stage guidance is not built and the `ai-sdlc-<stage>` intents are records. Agent behavior is unverified until Test's exercise.
+- **A record is not evidence:** the rule holds. `docs/` describes no CI drift check, says Balka has no checks or controls, and marks `capability-review.md` as a record. Agent behavior is unverified.
+- **Link to the scenarios for exact behavior:** holds. `docs/project-knowledge.md` links both feature files and does not restate their steps.
+- **List the documents a change affects:** the rule is under "Planning the change". This plan lists its own affected documents. The scenario's project is hypothetical.
+- **Say why no document is affected:** the rule is under "Planning the change". The scenario's project is hypothetical.
+- **Update affected documents with the implementation:** the rule is under "Building". The scenario's project is hypothetical.
+- **Catch a claim that contradicts its source:** the route holds. `AGENTS.md` sends verification to "Keeping it current", and "Verifying" requires checking each claim against its source and reporting contradictions. The behavior is unverified.
+- **Report a check that could not be run:** the rule is under "Verifying". The behavior is unverified.
+- **Report a contradiction with an accepted scenario:** the rule is under "When evidence contradicts a promise". The behavior is unverified.
