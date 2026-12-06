@@ -8,7 +8,7 @@ Problem and outcome are in [intent.md](intent.md). This spec adds the requiremen
 
 - R1 — A reader starting at the repository root reaches the knowledge a task needs without reading every document. The README is the front page: what the project is in a few lines, how to run and develop it, and links into `docs/`. Root `AGENTS.md` maps each kind of work to the source to start from and does not copy those sources.
 - R2 — `docs/` holds the project's maintained knowledge: purpose, users, vocabulary, boundaries, architecture, conventions, and procedures. Each fact has one home there; the README links to it and keeps no second copy.
-- R3 — Conventions, working commands, and lessons from past mistakes are recorded in the document for the topic they inform. Guidance names an existing build target or script and says when to use it; it does not copy the steps.
+- R3 — Conventions, working commands, and lessons from past mistakes are recorded in the document for the topic they inform. Guidance names an existing build target or script and says when to use it; it does not copy the steps. Procedures agents repeat become reusable scripts or commands in the repository.
 - R4 — The change directories under `balka/` are records: they are not kept in sync as the project changes. An agent opens a change's records when working on that change or when asked to. Documentation describes built behavior as current; an intent, spec, plan, or other record is never presented as working behavior or cited as evidence that it works.
 - R5 — Documentation explains the product and links to the accepted scenarios in `features/` for precise behavior. It does not restate them as a second contract.
 - R6 — While planning a change, the agent lists in `plan.md` the documents whose facts the change affects, or states why none are affected.
@@ -36,7 +36,7 @@ Create `docs/` with two documents:
   - **Writing it:** one home per fact, with references instead of copies. Record what an experienced engineer new to the project would not expect, and leave out what the code or a build target already says. Refer to repository documents by path. Write what is true now; history stays in Git and the records. Don't hard-wrap lines.
   - **Keeping it current:** what Plan, Build, and Test each do (R6–R9), including how to report unverified checks and contradictions.
 
-Discovery needs no particular command. An agent lists files with whatever its harness provides, reads headings before choosing sections, and follows links from the route.
+An agent starts by running `tree docs` to see the maintained documents, reads headings before choosing sections, and follows links from the route.
 
 ### Entry points
 
@@ -55,7 +55,7 @@ Rules about one topic move to that topic's document. The documentation-writing r
 ## Out of scope
 
 - Stage guidance for Plan through Maintain, packaging guidance for other projects, and adopting existing repositories. These are the process guidance, reusable guidance, and project adoption items in [todo.md](../todo.md).
-- A discovery command, a layout or link checker, or any control that enforces these rules.
+- A layout or link checker, or any control that enforces these rules.
 - Verification setup and change state.
 
 ## Verification

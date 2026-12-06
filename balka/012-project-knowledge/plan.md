@@ -186,3 +186,20 @@ Manual acceptance review only: Balka has no scenario runner, so no scenario was 
 - **Catch a claim that contradicts its source:** the route holds. `AGENTS.md` sends verification to "Keeping it current", and "Verifying" requires checking each claim against its source and reporting contradictions. The behavior is unverified.
 - **Report a check that could not be run:** the rule is under "Verifying". The behavior is unverified.
 - **Report a contradiction with an accepted scenario:** the rule is under "When evidence contradicts a promise". The behavior is unverified.
+
+## Owner corrections after Build
+
+After the Build commit, the owner corrected `AGENTS.md`:
+
+- Agents run `tree docs` at the start. If `tree` is not installed, they list `docs/` recursively another way.
+- The rule that let the next stage continue in the same chat, and accepted intents be revised in place, is removed.
+- Change directories are named with the change number and a few descriptive words. The rule to include `ai-sdlc-<stage>` is removed. Existing directories keep their names.
+- Agents no longer follow the AI-native SDLC playbook directly. The intent sections are stated in `AGENTS.md`, and the loop is to be defined in `docs/` from the accepted stage intents; the "Process guidance and operations" item in `balka/todo.md` tracks this.
+- Agents ask the owner about open questions in every stage, not only in intents. The rule moves to the every-task list.
+
+- Work that agents repeat becomes a reusable script or command in the repository, named in the guidance and callable from other tools and code. The rule lives in `docs/project-knowledge.md`, and `AGENTS.md` points to it. Exposing these as a code-callable API is the "Callable operations" item in `balka/todo.md`.
+
+`docs/product.md` and `docs/project-knowledge.md` were aligned with these corrections. `intent.md` and `spec.md` were revised in place, with the owner's acceptance, to match:
+
+- the intent and spec now say agents start with `tree docs`, no longer forbid a discovery command, and add the reusable-scripts rule to R3;
+- no scenario changed.

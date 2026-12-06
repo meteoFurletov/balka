@@ -30,7 +30,7 @@ Balka provides:
 
 Guidance for the six stages is not built yet. The accepted intents in the `balka/` directories named `ai-sdlc-<stage>` record what each stage is meant to do; they do not describe what Balka does today. Until the guidance exists, the owner and an agent carry each change through in chat under the rules in [`AGENTS.md`](../AGENTS.md): an intent, then a spec with its scenarios, then a plan and the built change, each accepted in chat and committed.
 
-Balka is not an app, model, or harness, and it keeps no client-specific support lists or rules. Project facts belong to the project that adopts Balka. Balka has no scenario runner, no discovery command, and no checks or controls that enforce its rules; an instruction in a document is not an enforced control.
+Balka is not an app, model, or harness, and it keeps no client-specific support lists or rules. Project facts belong to the project that adopts Balka. Balka has no scenario runner and no checks or controls that enforce its rules; an instruction in a document is not an enforced control.
 
 ## Contract and documentation
 

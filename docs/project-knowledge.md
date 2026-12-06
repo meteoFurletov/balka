@@ -11,7 +11,7 @@ These rules cover how a Balka project keeps the knowledge its contributors and a
 - `tests/` holds the bindings and other automated tests, where the project has them.
 - [`balka/`](../balka/) holds one directory per change with its intent, spec, and plan, and the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.
 
-Finding knowledge needs no particular command. List the files in `docs/` with whatever your harness provides, read the headings before choosing sections, and follow the links from [`AGENTS.md`](../AGENTS.md).
+Start by running `tree docs` to see the maintained documents, read the headings before choosing sections, and follow the links from [`AGENTS.md`](../AGENTS.md).
 
 Shared operating rules have one authoritative home in Balka, organized so an agent can load the rules for its task directly. Project-specific choices stay in the project that adopts Balka. Propose broadly useful improvements to Balka.
 
@@ -20,6 +20,7 @@ Shared operating rules have one authoritative home in Balka, organized so an age
 - Give each fact one home and refer to it from elsewhere. Avoid duplicated facts, counts, and status summaries that need routine upkeep.
 - Record what would surprise an experienced engineer new to the project: conventions, working commands, and lessons from past mistakes, in the document for the topic they inform. Leave out what the code, a build target, or common practice already says.
 - When a build target or script defines the steps, name it and say when to use it, for example "run `make lint` before committing". Do not copy the commands it runs.
+- Turn a procedure that agents repeat into a script or command in the repository, and name it in the guidance, so the next agent runs it instead of working it out again. Give it clear inputs and outputs so other tools and code can call it.
 - When asked to update documentation, bring it in line with the project. Remove stale content and what has become obvious.
 - Write what is true now. Describe built behavior as current. Keep old versions, commit hashes, extraction notes, and conversation history out unless they explain a current decision; Git and the records hold history.
 - Never present an intent, spec, plan, or other record as working behavior, or cite one as evidence that something works.

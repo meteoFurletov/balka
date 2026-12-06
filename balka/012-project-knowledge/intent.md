@@ -8,11 +8,11 @@ An agent picking up a change needs to know what the product is for, what its ter
 
 ## Proposed outcome
 
-A contributor or agent can start at the repository root and find the knowledge needed for the task without reading every document. The README is the repository's front page: what the project is in a few lines, how to run and develop it, and links into `docs/`. Root `AGENTS.md` points from the kind of work to the relevant source: for a change to a user-facing term, for example, start with the project's vocabulary and then follow the link to the behavior that uses it.
+A contributor or agent can start at the repository root and find the knowledge needed for the task without reading every document. The README is the repository's front page: what the project is in a few lines, how to run and develop it, and links into `docs/`. Root `AGENTS.md` points from the kind of work to the relevant source: for a change to a user-facing term, for example, start with the project's vocabulary and then follow the link to the behavior that uses it. An agent starts by running `tree docs` to see the maintained documents.
 
 `docs/` holds the project's maintained knowledge: its purpose, users, vocabulary, and important boundaries, and the architecture, conventions, and procedures needed to work on it. The README links to these documents rather than keeping a second copy.
 
-The project records conventions, working commands, and lessons from past mistakes where they help with the next decision. If a build target already defines the checks, guidance names the target and explains when to use it rather than copying its steps.
+The project records conventions, working commands, and lessons from past mistakes where they help with the next decision. If a build target already defines the checks, guidance names the target and explains when to use it rather than copying its steps. Work that agents repeat becomes a script or command in the repository, so the next agent runs it instead of working it out again.
 
 The change directories under `balka/` are the project's records. Their intents, specs, and plans show what was proposed and decided, and they are not kept in sync as the project changes. Agents open a change's records when working on that change or when asked to; current knowledge lives in `docs/`.
 
@@ -26,7 +26,7 @@ Project owners define the product terms and boundaries; contributors and agents 
 
 ## Constraints
 
-Use the [project folder structure](../009-project-folder-structure/intent.md) and reuse existing authoritative documents. Do not require a particular stack, discovery command, or agent harness. Project facts belong to the adopting repository. [Reusable guidance and controls](../todo.md#agent-development), [verification setup and project adoption](../todo.md#other-work) are separate work.
+Use the [project folder structure](../009-project-folder-structure/intent.md) and reuse existing authoritative documents. Do not require a particular stack or agent harness. Project facts belong to the adopting repository. [Reusable guidance and controls](../todo.md#agent-development), [verification setup and project adoption](../todo.md#other-work) are separate work.
 
 ## Open questions
 
