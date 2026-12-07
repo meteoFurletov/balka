@@ -11,7 +11,7 @@ Work to return to and develop into future intents. These entries do not define a
 ## Other work
 
 - [ ] **Intent authorship:** check existing intents and the Plan guidance against the authorship rule in [AGENTS.md](../AGENTS.md). Credit the developer, not the drafting agent; ask the owner if the developer is unclear.
-- [ ] **Process guidance and operations:** define the loop and its stages in `docs/` from the accepted stage intents, add templates agents can discover and use, and provide a common way to read and update change artifacts and decisions independently of the harness.
+- [ ] **Operations:** provide a common way to read and update change artifacts and decisions independently of the harness. The loop guidance itself is in the [loop intent](002-ai-sdlc-loop/intent.md).
 - [ ] **Project adoption:** integrate Balka's entry instructions and standard folder structure into existing projects. Reuse maintained documentation, preserve change identifiers, and update affected links. Make repeated setup safe and report conflicting edits before partial writes.
 - [ ] **Change state and continuation:** define how an agent identifies a change, its owner, accepted artifacts, stage, evidence, and outstanding work so another agent can continue without the previous conversation. Cover rejected, parked, and split work without conflicting status records.
 - [ ] **Change sizing and splitting:** keep changes focused on a capability; split work that spans capabilities into linked intents while preserving the parent and its decisions.
