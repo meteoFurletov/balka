@@ -6,7 +6,7 @@ Project owners use Balka to decide what to build and to accept each step. Contri
 
 ## Concepts
 
-- An **owner** is the person who accepts or rejects a stage of a change. The intent's author owns the intent and accepts the change as a whole. Each stage has one owner: the intent's owner, unless they name someone else.
+- An **owner** is the person who accepts or rejects a stage of a change. The intent names its owner, the person who requested the change; its author writes it. The intent's owner accepts the intent and the change as a whole. Each stage has one owner: the intent's owner, unless they name someone else.
 - A **change** is one piece of work moving through the loop. It has its own numbered directory under [`balka/`](../balka/).
 - An **intent** (`intent.md`) states the problem, the proposed outcome, the affected users and systems, the constraints, and the open questions, in the owner's terms.
 - A **spec** (`spec.md`) states the requirements, the scenarios that check them, and the design that Build plans against.
@@ -23,13 +23,14 @@ Project owners use Balka to decide what to build and to accept each step. Contri
 Balka provides:
 
 - an entry route: [`AGENTS.md`](../AGENTS.md) at the repository root, which maps each kind of work to its source;
-- the rules every task follows and the rules for writing intents, in [`AGENTS.md`](../AGENTS.md);
+- the rules every task follows, in [`AGENTS.md`](../AGENTS.md);
 - how a change moves through the loop and who accepts each stage, in [`docs/loop/AGENTS.md`](loop/AGENTS.md);
+- how Plan captures a change's intent and its owner accepts it, including the intent template, in [`docs/loop/plan-stage.md`](loop/plan-stage.md);
 - how project knowledge is found, written, and kept current, in [`docs/project-knowledge.md`](project-knowledge.md);
 - how to design for present needs, in [`docs/piecemeal-growth.md`](piecemeal-growth.md);
 - change records under [`balka/`](../balka/), and the work not yet ready for an intent in [`balka/todo.md`](../balka/todo.md).
 
-The stages' own guidance is not built yet. The accepted intents in the `balka/` directories named `ai-sdlc-<stage>` record what each stage is meant to do; they do not describe what Balka does today. Until a stage has its own document, agents follow [`docs/loop/AGENTS.md`](loop/AGENTS.md) and root [`AGENTS.md`](../AGENTS.md).
+Plan's guidance is in [`docs/loop/plan-stage.md`](loop/plan-stage.md); the other stages' own guidance is not built yet. The accepted intents in the `balka/` directories named `ai-sdlc-<stage>` record what each stage is meant to do; they do not describe what Balka does today. Until a stage has its own document, agents follow [`docs/loop/AGENTS.md`](loop/AGENTS.md) and root [`AGENTS.md`](../AGENTS.md).
 
 Balka is not an app, model, or harness, and it keeps no client-specific support lists or rules. Project facts belong to the project that adopts Balka. Balka has no scenario runner and no checks or controls that enforce its rules; an instruction in a document is not an enforced control.
 

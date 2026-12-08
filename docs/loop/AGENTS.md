@@ -10,7 +10,7 @@ The terms are defined in [`docs/product.md`](../product.md). The exact behavior 
 
 ## Stages
 
-1. **Plan** agrees on the problem, the outcome, and the scope, and produces `intent.md`.
+1. **Plan** agrees on the problem, the outcome, and the scope, and produces `intent.md`, as [`docs/loop/plan-stage.md`](plan-stage.md) describes.
 2. **Design** agrees on the requirements and the acceptance scenarios, and produces `spec.md` and the scenarios in `features/`.
 3. **Build** writes `plan.md`, then implements the change until its checks pass. Planning the implementation is part of Build, not a separate stage.
 4. **Test** verifies the change independently and resolves the findings.
@@ -19,11 +19,11 @@ The terms are defined in [`docs/product.md`](../product.md). The exact behavior 
 
 A change moves to the next stage only once its current stage is accepted.
 
-No stage has its own document here yet. Until one does, follow this document and root [`AGENTS.md`](../../AGENTS.md). The intents under `balka/` named `ai-sdlc-<stage>` record what each stage is meant to do, not what Balka does today. Deploy and Maintain have no guidance beyond "Delivery and maintenance" below.
+Plan has its own document, [`docs/loop/plan-stage.md`](plan-stage.md). The other stages do not have one yet; until they do, follow this document and root [`AGENTS.md`](../../AGENTS.md). The intents under `balka/` named `ai-sdlc-<stage>` record what each stage is meant to do, not what Balka does today. Deploy and Maintain have no guidance beyond "Delivery and maintenance" below.
 
 ## Owners and acceptance
 
-- **Owners.** The intent's author is its owner. Each stage has one owner: the intent's owner, unless they name someone else for that stage.
+- **Owners.** The intent names its owner, the person who requested the change. Each stage has one owner: the intent's owner, unless they name someone else for that stage.
 - **Accepting a stage.** A stage ends only when its owner accepts it by an explicit decision in chat. How closely the owner reviews first is up to them. Drafts, silence, and answers to individual questions are not acceptance.
 - **Build is accepted twice:** the plan before implementation, and the built change after it.
 - **Accepting the change.** Once the stages the change needs are accepted, the intent's owner accepts the change as a whole.

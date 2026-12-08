@@ -96,3 +96,28 @@ Test runs the spec's four agent exercises with fresh read-only agents that have 
 ## Open questions
 
 None.
+
+## Departures
+
+- **"Intent authorship" wording.** The item now says to ask in chat when the developer or the owner is unclear, instead of "ask the owner if the developer is unclear", since the owner may be the unclear part.
+- **Where Plan is linked in `docs/loop/AGENTS.md`.** Besides the Plan line, the paragraph after the stage list names `docs/loop/plan-stage.md` when it says Plan has its own document.
+- **"Keep work that is not ready for an intent in `balka/todo.md`".** This root rule has no new line of its own: the header of `balka/todo.md` and the current scope in `docs/product.md` already say it.
+
+## Build results
+
+These are Build's checks, not Test's independent verification. Balka has no scenario runner, so no scenario was executed; the walk-through is manual acceptance review.
+
+- `git diff --check` passes, and every relative link and anchor in the changed documents resolves.
+- **Root `AGENTS.md`, rule by rule.** Every rule in the removed "Intent work" section has the home listed under "Rules leaving root `AGENTS.md`". No other rule changed. No current document still says the intent's author is its owner or names "Intent work".
+- **R9.** Root `AGENTS.md`, `docs/loop/AGENTS.md`, `docs/product.md`, and `balka/todo.md` were read after the change and match the spec.
+- **Walk-through of [`features/plan-stage.feature`](../../features/plan-stage.feature):**
+  - **Find the Plan guidance from the root:** holds. The intent line in "Where to start" links `docs/loop/plan-stage.md`, and so does the loop's Plan line.
+  - **Clarify an idea before writing it down:** holds. Users and scope are among what the agent asks about before writing `intent.md`. Agent behavior is unverified until Test.
+  - **Write a new intent:** holds. The location rule gives `balka/013-import-orders/intent.md` after 012, and the heading, the author-owner-date line, and the sections follow the rules and the template.
+  - **The owner accepts, not the author:** holds. "Who accepts" says the author's approval is not acceptance and to ask the owner.
+  - **Ask an open question in chat:** holds. The open-questions rule says to ask in chat, record the answer, and then ask the owner to accept or reject.
+  - **Accept an intent that promotes a todo item:** holds. The acceptance rule removes the todo item in the acceptance commit, and the loop's "Who accepted" makes the owner its author.
+  - **Record a rejected intent:** holds. The rejection rule commits the draft as `Reject intent: Import orders` by the owner, changes nothing else, and does not start Design.
+  - **Leave an unrequested integration out of the intent:** holds. The scope rule keeps unrequested integrations out of the intent and its open questions.
+  - **Revise an accepted intent in place:** holds. The revision rule edits the intent in its own directory, creates no new one, and asks the owner to accept again.
+- **Agent exercises** are Test's and are unverified here.

@@ -2,6 +2,8 @@
 
 Work to return to and develop into future intents. These entries do not define accepted scope or implementation decisions. The [capability review](capability-review.md) explains the gaps behind these entries.
 
+Prioritize the core loop stages first, then project knowledge, reusable guidance, controls, and parallel work, in that order, followed by other supporting work.
+
 ## Agent development
 
 - [ ] **Reusable guidance:** make applicable policies available when the task needs them.
@@ -10,7 +12,7 @@ Work to return to and develop into future intents. These entries do not define a
 
 ## Other work
 
-- [ ] **Intent authorship:** check existing intents and the Plan guidance against the authorship rule in [AGENTS.md](../AGENTS.md). Credit the developer, not the drafting agent; ask the owner if the developer is unclear.
+- [ ] **Intent authorship:** check existing intents against the authorship rule in [`docs/loop/plan-stage.md`](../docs/loop/plan-stage.md), and add the owner to each. Credit the developer, not the drafting agent, and ask in chat when the developer or the owner is unclear.
 - [ ] **Operations:** provide a common way to read and update change artifacts and decisions independently of the harness. The loop guidance itself is in the [loop intent](002-ai-sdlc-loop/intent.md).
 - [ ] **Project adoption:** integrate Balka's entry instructions and standard folder structure into existing projects. Reuse maintained documentation, preserve change identifiers, and update affected links. Make repeated setup safe and report conflicting edits before partial writes.
 - [ ] **Change state and continuation:** define how an agent identifies a change, its owner, accepted artifacts, stage, evidence, and outstanding work so another agent can continue without the previous conversation. Cover rejected, parked, and split work without conflicting status records.
