@@ -6,7 +6,7 @@ These rules cover how a Balka project keeps the knowledge its contributors and a
 
 - [`README.md`](../README.md) is the front page. It says what the project is in a few lines and how to run and develop it, and it links into `docs/`. It keeps no second copy of what `docs/` says.
 - Root [`AGENTS.md`](../AGENTS.md) is the route. It says what the project is, which source to start from for each kind of work, and the rules for every task. It holds enough to start, points to its sources instead of copying them, and lets the agent load the guidance for its task once it understands the request.
-- [`docs/`](.) holds the project's maintained knowledge: its purpose, users, vocabulary, and boundaries, and the architecture, conventions, and procedures needed to work on it. Each fact has one home there.
+- [`docs/`](.) holds the project's maintained knowledge: its purpose, users, vocabulary, and boundaries, and the architecture, conventions, and procedures needed to work on it. Each fact has one home there. [`docs/loop/`](loop/) holds the loop guidance: how a change moves through the stages.
 - [`features/`](../features/) holds the accepted scenarios, the precise behavior the project promises.
 - `tests/` holds the bindings and other automated tests, where the project has them.
 - [`balka/`](../balka/) holds one directory per change with its intent, spec, and plan, and the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.

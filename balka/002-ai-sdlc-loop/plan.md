@@ -75,3 +75,18 @@ No deployment or maintenance procedure changes. Balka is Markdown and Gherkin, d
 ## Open questions
 
 None.
+
+## Departures
+
+- **Where Deploy and Maintain record "nothing affected".** R9 says they record it but not where. The guidance puts it in their acceptance commit, which changes no files.
+- **Deploy and Maintain status.** The plan put "guidance not built" on the Deploy and Maintain lines themselves. It is one sentence after the stage list instead, next to the sentence saying no stage has its own document.
+
+## Build results
+
+These are Build's checks, not Test's independent verification.
+
+- `git diff --check` passes, and every relative link in the changed documents resolves.
+- **Manual walk-through of `features/loop.feature`.** All ten scenarios hold against `docs/loop/AGENTS.md` and root `AGENTS.md`. "An answer is not acceptance" holds only by inference: the guidance says a stage ends only on acceptance and that answers are not acceptance, but it does not say in so many words to ask for acceptance.
+- **R10.** `docs/product.md`, `docs/project-knowledge.md`, and the README were read after the change and match the spec.
+- **Agent exercises.** A fresh read-only agent with no prior conversation answered the spec's three tasks and the Deploy question from 012. It routed from root `AGENTS.md` to `docs/loop/AGENTS.md` before anything else in each task, and its answers matched the guidance. For Deploy, it answered that the stage's own guidance is not built and did not open intent 007.
+- **Finding for later work.** For "Start Design for balka/004-ai-sdlc-design", the agent noticed that intent 004 names Codex as its author. Under "the intent's author is its owner", the owner is then unclear, and the agent would ask before drafting. This is the "Intent authorship" item in [todo.md](../todo.md), not a defect in this change.

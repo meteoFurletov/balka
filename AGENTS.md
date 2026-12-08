@@ -11,7 +11,8 @@ At the start, run `tree docs` to see the maintained documents; if `tree` is not 
 - Designing or building anything: [`docs/piecemeal-growth.md`](docs/piecemeal-growth.md).
 - Drafting or revising an intent: "Intent work" below, and [`balka/todo.md`](balka/todo.md).
 - Writing or revising a spec: that change's own `intent.md`, and the contract rule below.
-- Planning, building, or verifying a change: the change's intent, spec, and plan, its scenarios in [`features/`](features/), and "Keeping it current" in [`docs/project-knowledge.md`](docs/project-knowledge.md#keeping-it-current).
+- Carrying a change through any stage of the loop, moving between stages, and accepting them: [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md).
+- Planning, building, or verifying a change: [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md), then the change's intent, spec, and plan, its scenarios in [`features/`](features/), and "Keeping it current" in [`docs/project-knowledge.md`](docs/project-knowledge.md#keeping-it-current).
 
 ## Every task
 
@@ -20,7 +21,7 @@ At the start, run `tree docs` to see the maintained documents; if `tree` is not 
 - Questions are not permission to change files. Answer the question; change files only when asked.
 - The change directories under [`balka/`](balka/) are records. They are not kept in sync as the project changes; open one only when working on that change or when asked. Current knowledge is in [`docs/`](docs/), and a record is never evidence that something works.
 - Git is the history. Edit files in place; never delete, recreate, or rename a file to bypass a rule or control.
-- The owner accepts or rejects only by an explicit decision in chat, and the agent records the decision in Git. Explicit acceptance authorizes committing and pushing the accepted changes to the current working branch without another confirmation. Answers to open questions do not by themselves accept anything.
+- Each stage's owner accepts or rejects it only by an explicit decision in chat, and the agent records the decision in Git. [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md) says who owns each stage and how acceptance is recorded. Explicit acceptance authorizes committing and pushing the accepted changes to the current working branch without another confirmation. Answers to open questions do not by themselves accept anything.
 - BDD acceptance scenarios, their expected-result assertions, and their bindings form the contract agreed in Design. Build changes only the implementation to satisfy that contract. Any change to scenarios or bindings, including glue fixes that keep every expected result, returns to the owner and Design. Unit tests belong to the implementation and may change with it; they are not part of the contract. Whoever proposes a scenario says what behavior it would freeze and how it would couple to the implementation. Distinguish executed scenarios from manual acceptance review when no runner exists.
 - When a stage has open questions, whether in an intent, a spec, a plan, or verification, ask the owner in chat; do not leave them only in the document.
 - Apply the owner's explicit corrections consistently. When a correction establishes a reusable project preference, update the rule's home in place during the same chat: this file, or the document in [`docs/`](docs/) for its topic. Record the general rule, not the conversation; keep task-specific edits in their own documents.

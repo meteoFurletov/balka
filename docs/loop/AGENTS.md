@@ -1,0 +1,69 @@
+# The loop
+
+Every change moves through one loop, taken from Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). This document says:
+
+- what each stage produces;
+- who accepts each stage;
+- how work moves from one stage to the next.
+
+The terms are defined in [`docs/product.md`](../product.md). The exact behavior is in [`features/loop.feature`](../../features/loop.feature).
+
+## Stages
+
+1. **Plan** agrees on the problem, the outcome, and the scope, and produces `intent.md`.
+2. **Design** agrees on the requirements and the acceptance scenarios, and produces `spec.md` and the scenarios in `features/`.
+3. **Build** writes `plan.md`, then implements the change until its checks pass. Planning the implementation is part of Build, not a separate stage.
+4. **Test** verifies the change independently and resolves the findings.
+5. **Deploy** delivers the change by the project's procedure.
+6. **Maintain** watches the change in use and turns what is observed into a new intent.
+
+A change moves to the next stage only once its current stage is accepted.
+
+No stage has its own document here yet. Until one does, follow this document and root [`AGENTS.md`](../../AGENTS.md). The intents under `balka/` named `ai-sdlc-<stage>` record what each stage is meant to do, not what Balka does today. Deploy and Maintain have no guidance beyond "Delivery and maintenance" below.
+
+## Owners and acceptance
+
+- **Owners.** The intent's author is its owner. Each stage has one owner: the intent's owner, unless they name someone else for that stage.
+- **Accepting a stage.** A stage ends only when its owner accepts it by an explicit decision in chat. How closely the owner reviews first is up to them. Drafts, silence, and answers to individual questions are not acceptance.
+- **Build is accepted twice:** the plan before implementation, and the built change after it.
+- **Accepting the change.** Once the stages the change needs are accepted, the intent's owner accepts the change as a whole.
+- **Edits on acceptance.** If an owner accepts with a small edit, such as a word or a string, apply it and commit. For a larger edit, show the result and ask again.
+- **Settled decisions.** Within a stage, do not ask again about decisions already settled.
+
+## Ending a stage
+
+- **Commit.** Commit the accepted work with the message `Accept <stage>: <change title>`, for example `Accept design: Import orders`, and push it to the current working branch. Accepting the whole change uses `Accept change: <change title>`.
+- **Who accepted.** The acceptance commit's author shows who accepted, so the stage runs under the Git identity of its owner. Balka does not check this.
+- **Failures.** If the commit or the push fails, report it and do not move on.
+- **Holding.** If the owner accepts and says to wait, commit and do not start the next stage.
+- **Owner decisions.** When a stage needs a decision only an owner can make, ask in chat and wait. Do not guess to keep moving.
+
+## Starting the next stage
+
+After the commit, start the next stage in a new chat, session, or agent run, using whatever the harness provides. Give it a short task that names:
+
+- the change's directory;
+- the stage to start;
+- the stage's owner, if it is not the intent's owner.
+
+The new chat reads the accepted artifacts from the repository, not the previous conversation. Tell the owner where the next stage is running, then stop. If the harness cannot start a new chat, give the owner the task to paste into one.
+
+## Where findings go
+
+- Implementation findings return to Build, and then to Test.
+- A finding that changes an accepted scenario goes back to Design and its owner. The scenario stays as accepted until Design changes it.
+- A finding that changes the problem, the outcome, or the scope goes back to Plan.
+
+Commit the findings, then start the earlier stage in a new chat with the findings in its task.
+
+## Delivery and maintenance
+
+The project's procedures for delivering and maintaining it live in its `docs/`. For each change:
+
+- The spec states whether the change affects how the project is deployed or maintained.
+- `plan.md` names what changes in those procedures, or says why nothing does.
+- When the change affects neither, Deploy and Maintain each record that in their acceptance commit, which changes no files, and their owners accept it.
+
+## Evidence
+
+A claim that work is done says which state it means: accepted, verified, delivered, or observed. Evidence for one does not establish the others. The terms are defined in [`docs/product.md`](../product.md).
