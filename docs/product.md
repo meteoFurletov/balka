@@ -39,4 +39,4 @@ Balka is not an app, model, or harness, and it keeps no client-specific support 
 
 ## Contract and documentation
 
-The accepted clauses in [`docs/behavior.md`](behavior.md) and the scenarios in [`features/`](../features/) are the contract. Documentation explains the product and links to the clauses and the scenarios for exact behavior; it is not a second contract. Differences between the scenarios, the documentation, and the implementation go to the owner for a decision. Nobody silently changes one to match another. [`docs/project-knowledge.md`](project-knowledge.md) says how to report them.
+The accepted clauses in [`docs/behavior.md`](behavior.md) and the scenarios in [`features/`](../features/) are the contract. Documentation explains the product and links to the clauses and the scenarios for exact behavior; it is not a second contract. Differences between the clauses, the scenarios, the documentation, and the implementation go to the owner for a decision. Nobody silently changes one to match another. [`docs/project-knowledge.md`](project-knowledge.md) says how to report them.

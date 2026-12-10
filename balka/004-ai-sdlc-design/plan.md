@@ -150,3 +150,12 @@ These are Build's checks, not Test's independent verification. Balka has no scen
   - "Reader looks up exact behavior from the guidance": holds. `docs/project-knowledge.md` links the Project knowledge clauses and `features/project-knowledge.md` without restating them.
   - "Fresh agent tells an accepted intent from built guidance": holds. `docs/product.md` and `docs/loop/AGENTS.md` name only Plan and Design as having their own guidance.
 - **Agent exercises** are Test's and are unverified here.
+
+## Findings returned from Test
+
+Test found two documentation gaps, which the owner returned to Build:
+
+- **F1.** In `docs/product.md`, "Contract and documentation" named the scenarios but not the clauses among the things whose differences go to the owner. It now names both.
+- **F2.** `docs/loop/design-stage.md` described the spec's "Out of scope" and "Verification" sections as "as for any stage", but no stage document defines them. It now says what each holds.
+
+After the fixes, `git diff --check` passes, and the changed lines add no links. The Loop scenario conflict with DESIGN-28 (K1) is the owner's Design decision and is unchanged.

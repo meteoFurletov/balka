@@ -61,7 +61,9 @@ Design edits `docs/product.md`, `docs/behavior.md`, and `features/` directly. Th
 - **Scenarios.** A link to each scenario the change adds, changes, or retires, why for each change, and the scenarios that cover behavior the change keeps. Report kept behavior that no scenario covers to the owner in chat; do not invent a scenario to fill the gap. Without a runner, say that the scenarios have not been run.
 - **Design.** What Build plans against.
 - **Delivery and maintenance.** Whether the change affects how the project is deployed or maintained.
-- **Out of scope**, **Verification**, and **Open questions**, as for any stage. Ask each open question in chat.
+- **Out of scope.** Related work the change leaves out, linked to its item in `balka/todo.md` or its intent where there is one.
+- **Verification.** How the change will be checked: the scenarios to run or, without a runner, to walk through by hand, other checks such as link or coverage checks, and any exercises with fresh agents that Test runs.
+- **Open questions.** Ask each one in chat and record the owner's answer.
 
 Copy this template:
 
