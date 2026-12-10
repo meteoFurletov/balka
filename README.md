@@ -5,10 +5,11 @@ Balka is a harness-independent development process for AI agents, based on Anthr
 - [`docs/product.md`](docs/product.md): what Balka provides today, its concepts, and its boundaries.
 - [`docs/project-knowledge.md`](docs/project-knowledge.md): how project knowledge is found, written, and kept current.
 - [`docs/piecemeal-growth.md`](docs/piecemeal-growth.md): designing for present needs.
+- [`docs/behavior.md`](docs/behavior.md): the behavior contract, Balka's accepted requirements as clauses.
 - [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md): how a change moves through the loop and who accepts each stage.
 
 ## Development
 
-Balka is Markdown and Gherkin; there is nothing to install or run. Start from [`AGENTS.md`](AGENTS.md), which routes each kind of work to its source. Run `git diff --check` before committing.
+Balka is Markdown; there is nothing to install or run. Start from [`AGENTS.md`](AGENTS.md), which routes each kind of work to its source. Run `git diff --check` before committing.
 
 Balka is licensed under the terms in [`LICENSE`](LICENSE).

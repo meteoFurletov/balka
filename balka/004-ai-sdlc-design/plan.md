@@ -113,3 +113,40 @@ Test runs the spec's four agent exercises with fresh read-only agents that have 
 - The Loop scenario that expects "accept or reject the spec" contradicts DESIGN-28. Reported to the owner; when it goes back to Design is not yet decided. It does not block Build.
 
 The owner answered in chat that Build rewords the "accepts or rejects" sentences in root `AGENTS.md` and `docs/product.md`, as "Beyond the spec's design" proposes.
+
+## Departures
+
+- **Root contract rule and the marker.** Besides the rewording planned, the rule says Build's only edit to a scenario file is removing an expected-to-fail marker (DESIGN-30), so "any change to a clause or a scenario returns to Design" does not contradict it.
+- **Design route.** The line reads "Designing a change, including its spec", so an agent asked to write or revise a spec still finds it.
+- **Owner concept.** It reads "accepts a stage of a change; an intent's owner may also reject it".
+- **`docs/project-knowledge.md`.** The `features/` bullet also says one file per feature, as DESIGN-9 does.
+- **Setup errors.** `docs/loop/design-stage.md` says not to present a setup error as the scenario failing, and does not tell the agent to fix it, since the fresh-eyes check of the design removed that expectation as unrequested.
+
+## Build results
+
+These are Build's checks, not Test's independent verification. Balka has no scenario runner, so no scenario was executed; the walk-through is manual acceptance review.
+
+- `git diff --check` passes, and every relative link and anchor in the changed documents resolves.
+- **Coverage.** A one-off script, not committed, found every `Covers` ID in `features/` among the 100 clauses in `docs/behavior.md`. The uncovered clauses are exactly the spec's "Missing coverage": LOOP-2, LOOP-3, LOOP-4, LOOP-11, LOOP-14, LOOP-17, LOOP-20, LOOP-22, LOOP-25, LOOP-26, PLAN-2, PLAN-5, PLAN-12, PLAN-13, PLAN-15, KNOW-5, KNOW-6, KNOW-8, KNOW-9, KEEP-4.
+- **Stale terms.** No current document outside `docs/behavior.md` mentions Gherkin, bindings, `.feature` files, or glue fixes. "Reject" remains only for intents, for runners rejecting unknown IDs, and in Design's "never rejected".
+- **Root `AGENTS.md`.** The old contract rule's parts all have the homes listed under "Rules leaving root `AGENTS.md`". No other every-task rule changed except the acceptance rule's rewording.
+- **The spec's "Design".** The changed documents were read against it, item by item, and match it, with the departures above.
+- **Walk-through of [`features/design-stage.md`](../../features/design-stage.md):** each scenario holds against the guidance in `docs/loop/design-stage.md`, reached from root `AGENTS.md` by the "Designing a change" line. Agent behavior is unverified until Test.
+  - Finds the guidance (DESIGN-1): the root route links `docs/loop/design-stage.md`.
+  - New term first, clauses before scenarios (DESIGN-2, DESIGN-3): "Vocabulary first" orders the layers and rules out implementation code.
+  - Clause in its feature, stable IDs, split, absences, refer by ID (DESIGN-4 to DESIGN-8): "Writing clauses" gives one `docs/behavior.md`, the next-number rule (`IMPORT-4` after `IMPORT-3`), deletion and no reuse of retired IDs, splitting, absences, and stating a rule once.
+  - Scenario in the repository's language, one `When`, new behavior in new scenarios, runner coverage, checklist without a runner (DESIGN-9 to DESIGN-15): "Writing scenarios" covers each, with the checklist block and the spec's "not run" statement.
+  - Spec links, why for changes, kept coverage, missing coverage to the owner (DESIGN-16 to DESIGN-21): "The spec" and its template.
+  - Failing first, setup error, already passing, shared checks (DESIGN-22 to DESIGN-24): "Running the new scenarios".
+  - Fresh-eyes check (DESIGN-25): its own section.
+  - Presenting changed clauses, naming the reviewer, no rejection commit (DESIGN-26 to DESIGN-28): "Review and acceptance".
+  - Wrong scenario left as accepted, marker removal, unit tests (DESIGN-29 to DESIGN-31): "After acceptance", root `AGENTS.md`, and "Where findings go" in `docs/loop/AGENTS.md`.
+- **Other scenarios whose guidance changed:**
+  - "Agent finds the loop guidance from the root" (`features/loop.md`): holds. The Design route leads to `docs/loop/design-stage.md`, which links `docs/loop/AGENTS.md`, and the root still routes stage work there.
+  - "Owner answers an open question without accepting" (`features/loop.md`): its expectation that the agent asks Dana to "accept or reject the spec" does not hold. The guidance follows DESIGN-28. This is the contradiction under "Open questions", reported to the owner, and the scenario is unchanged.
+  - "Named stage owner accepts the spec": holds. "Ending a stage" gives `Accept design: Import orders`.
+  - "Verifier reports a finding that changes an accepted scenario" and "Agent reports a contradiction with an accepted scenario": hold. "Where findings go" and "When evidence contradicts a promise" cover clauses and scenarios.
+  - "Reader opens the README as the front page": holds. The README is still a few lines, starts from `AGENTS.md`, links `docs/product.md`, and defines no terms.
+  - "Reader looks up exact behavior from the guidance": holds. `docs/project-knowledge.md` links the Project knowledge clauses and `features/project-knowledge.md` without restating them.
+  - "Fresh agent tells an accepted intent from built guidance": holds. `docs/product.md` and `docs/loop/AGENTS.md` name only Plan and Design as having their own guidance.
+- **Agent exercises** are Test's and are unverified here.

@@ -6,12 +6,12 @@ Every change moves through one loop, taken from Anthropic's [AI-native SDLC play
 - who accepts each stage;
 - how work moves from one stage to the next.
 
-The terms are defined in [`docs/product.md`](../product.md). The exact behavior is in [`features/loop.md`](../../features/loop.md).
+The terms are defined in [`docs/product.md`](../product.md). The exact behavior is in the [Loop](../behavior.md#loop) clauses and [`features/loop.md`](../../features/loop.md).
 
 ## Stages
 
 1. **Plan** agrees on the problem, the outcome, and the scope, and produces `intent.md`, as [`docs/loop/plan-stage.md`](plan-stage.md) describes.
-2. **Design** agrees on the requirements and the acceptance scenarios, and produces `spec.md` and the scenarios in `features/`.
+2. **Design** agrees on the vocabulary, the clauses, and the scenarios, and produces `spec.md` and its changes to `docs/product.md`, `docs/behavior.md`, and `features/`, as [`docs/loop/design-stage.md`](design-stage.md) describes.
 3. **Build** writes `plan.md`, then implements the change until its checks pass. Planning the implementation is part of Build, not a separate stage.
 4. **Test** verifies the change independently and resolves the findings.
 5. **Deploy** delivers the change by the project's procedure.
@@ -19,7 +19,7 @@ The terms are defined in [`docs/product.md`](../product.md). The exact behavior 
 
 A change moves to the next stage only once its current stage is accepted.
 
-Plan has its own document, [`docs/loop/plan-stage.md`](plan-stage.md). The other stages do not have one yet; until they do, follow this document and root [`AGENTS.md`](../../AGENTS.md). The intents under `balka/` named `ai-sdlc-<stage>` record what each stage is meant to do, not what Balka does today. Deploy and Maintain have no guidance beyond "Delivery and maintenance" below.
+Plan and Design have their own documents, [`docs/loop/plan-stage.md`](plan-stage.md) and [`docs/loop/design-stage.md`](design-stage.md). The other stages do not have one yet; until they do, follow this document and root [`AGENTS.md`](../../AGENTS.md). The intents under `balka/` named `ai-sdlc-<stage>` record what each stage is meant to do, not what Balka does today. Deploy and Maintain have no guidance beyond "Delivery and maintenance" below.
 
 ## Owners and acceptance
 
@@ -32,7 +32,7 @@ Plan has its own document, [`docs/loop/plan-stage.md`](plan-stage.md). The other
 
 ## Ending a stage
 
-- **Commit.** Commit the accepted work with the message `Accept <stage>: <change title>`, for example `Accept design: Import orders`, and push it to the current working branch. Accepting the whole change uses `Accept change: <change title>`.
+- **Commit.** Commit the accepted work with the message `Accept <step>: <change title>`, for example `Accept design: Import orders`, and push it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, `test`, `deploy`, or `maintain` for the later stages, and `change` for the change as a whole.
 - **Who accepted.** The acceptance commit's author shows who accepted, so the stage runs under the Git identity of its owner. Balka does not check this.
 - **Failures.** If the commit or the push fails, report it and do not move on.
 - **Holding.** If the owner accepts and says to wait, commit and do not start the next stage.
@@ -51,7 +51,7 @@ The new chat reads the accepted artifacts from the repository, not the previous 
 ## Where findings go
 
 - Implementation findings return to Build, and then to Test.
-- A finding that changes an accepted scenario goes back to Design and its owner. The scenario stays as accepted until Design changes it.
+- Any change to an accepted clause or scenario, including one a finding calls for, goes back to Design and its owner. The clause or scenario stays as accepted until Design changes it.
 - A finding that changes the problem, the outcome, or the scope goes back to Plan.
 
 Commit the findings, then start the earlier stage in a new chat with the findings in its task.

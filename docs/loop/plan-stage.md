@@ -1,6 +1,6 @@
 # Plan
 
-Plan turns an idea, a ticket, or a finding from Maintain into an intent that its owner accepts. The accepted intent goes to Design. Owners, acceptance commits, and handing off to the next stage follow [`docs/loop/AGENTS.md`](AGENTS.md). The exact behavior is in [`features/plan-stage.md`](../../features/plan-stage.md).
+Plan turns an idea, a ticket, or a finding from Maintain into an intent that its owner accepts. The accepted intent goes to Design. Owners, acceptance commits, and handing off to the next stage follow [`docs/loop/AGENTS.md`](AGENTS.md). The exact behavior is in the [Plan stage](../behavior.md#plan-stage) clauses and [`features/plan-stage.md`](../../features/plan-stage.md).
 
 ## Clarifying the idea
 
@@ -22,7 +22,7 @@ Do not ask again about what the originator has already said.
   - The owner is the person who requests the change. They answer its open questions, accept or reject it, and own its stages unless they name someone else.
   - The author is the developer who writes the intent with the agent, not the drafting agent.
 - **Sections.** Problem, Proposed outcome, Affected users and systems, Constraints, and Open questions. Add no other sections or metadata unless the owner asks for them.
-- **Length and terms.** Keep it short and in the originator's terms. Requirements, scenarios, design, and implementation planning belong to Design and Build, not to the intent.
+- **Length and terms.** Keep it short and in the originator's terms. Clauses, scenarios, design, and implementation planning belong to Design and Build, not to the intent.
 - **Scope.** Leave methods and integrations the owner did not ask for out of the intent and its open questions. Check [`balka/todo.md`](../../balka/todo.md) while drafting, and link deferred work from the intent where it marks the edge of the scope.
 - **Intents about intents.** An intent that defines how intents are written follows these rules itself.
 

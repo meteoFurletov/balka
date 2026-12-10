@@ -1,14 +1,15 @@
 # Project knowledge
 
-These rules cover how a Balka project keeps the knowledge its contributors and agents need: where it lives, how to write it, and how to keep it current through a change. They apply to any Balka project, and stage guidance links here instead of repeating them. The exact behavior is in [`features/project-knowledge.md`](../features/project-knowledge.md) and [`features/knowledge-through-a-change.md`](../features/knowledge-through-a-change.md).
+These rules cover how a Balka project keeps the knowledge its contributors and agents need: where it lives, how to write it, and how to keep it current through a change. They apply to any Balka project, and stage guidance links here instead of repeating them. The exact behavior is in the [Project knowledge](behavior.md#project-knowledge) and [Knowledge through a change](behavior.md#knowledge-through-a-change) clauses, and in [`features/project-knowledge.md`](../features/project-knowledge.md) and [`features/knowledge-through-a-change.md`](../features/knowledge-through-a-change.md).
 
 ## Where knowledge lives
 
 - [`README.md`](../README.md) is the front page. It says what the project is in a few lines and how to run and develop it, and it links into `docs/`. It keeps no second copy of what `docs/` says.
 - Root [`AGENTS.md`](../AGENTS.md) is the route. It says what the project is, which source to start from for each kind of work, and the rules for every task. It holds enough to start, points to its sources instead of copying them, and lets the agent load the guidance for its task once it understands the request.
 - [`docs/`](.) holds the project's maintained knowledge: its purpose, users, vocabulary, and boundaries, and the architecture, conventions, and procedures needed to work on it. Each fact has one home there. [`docs/loop/`](loop/) holds the loop guidance: how a change moves through the stages.
-- [`features/`](../features/) holds the accepted scenarios, the precise behavior the project promises.
-- `tests/` holds the bindings and other automated tests, where the project has them.
+- [`docs/behavior.md`](behavior.md) is the behavior contract: the project's accepted requirements as clauses, grouped by feature.
+- [`features/`](../features/) holds the scenarios that cover those clauses, one file per feature. The clauses and the scenarios are the precise behavior the project promises.
+- `tests/` holds unit tests and other automated tests, where the project has them.
 - [`balka/`](../balka/) holds one directory per change with its intent, spec, and plan, and the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.
 
 Start by running `tree docs` to see the maintained documents, read the headings before choosing sections, and follow the links from [`AGENTS.md`](../AGENTS.md).
@@ -38,7 +39,7 @@ In `plan.md`, list the documents whose facts the change affects. If none are aff
 
 ### Building
 
-Update each affected document in the same commit as the implementation. Before writing a changed claim, check it against its source: the code, the build target, or the scenario. Record departures from the plan in `plan.md`.
+Update each affected document in the same commit as the implementation. Before writing a changed claim, check it against its source: the code, the build target, the clause, or the scenario. Record departures from the plan in `plan.md`.
 
 ### Verifying
 
@@ -46,4 +47,4 @@ Reach the affected guidance by the route a future contributor would follow from 
 
 ### When evidence contradicts a promise
 
-If the implementation or an observation contradicts an accepted scenario, report the discrepancy to the owner. Do not rewrite the scenario, and do not describe the contradicting behavior as intended in the documentation. A change to the scenario returns to Design.
+If the implementation or an observation contradicts an accepted clause or scenario, report the discrepancy to the owner. Do not rewrite the clause or the scenario, and do not describe the contradicting behavior as intended in the documentation. A change to either returns to Design.
