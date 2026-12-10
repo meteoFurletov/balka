@@ -19,7 +19,7 @@ Covers: LOOP-5, LOOP-7, LOOP-8, LOOP-24
 - And the agent has drafted `spec.md` with one open question
 - When Dana answers the open question without accepting the spec
 - Then Design has not ended
-  - [ ] The agent asks Dana to accept or reject the spec.
+  - [ ] The agent asks Dana to accept the spec.
   - [ ] Build does not start.
 
 ## Named stage owner accepts the spec

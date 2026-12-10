@@ -121,6 +121,7 @@ The header names the feature's clauses instead of a spec.
 - "Reader looks up exact behavior from the guidance" (was "Link to the scenarios for exact behavior") expects `docs/project-knowledge.md` to link to the Project knowledge clauses as well as the scenario file. Why: KNOW-12.
 - "Agent lists the documents a change affects" and "Agent updates an affected document with the implementation" (were "List the documents a change affects" and "Update affected documents with the implementation") use a change to how imported dates are read, described in `docs/import.md`. The old example renamed "owner", but under DESIGN-2 a renamed term goes into `docs/product.md` during Design, so Build would no longer list it as affected.
 - "Agent says why no document is affected" (was "Say why no document is affected") starts from "an accepted clause" where it said "an accepted spec", in the new vocabulary.
+- "Owner answers an open question without accepting" (was "An answer is not acceptance") expects the agent to ask Dana to accept the spec, no longer to "accept or reject" it. Why: DESIGN-28, a design is never rejected. Test found the contradiction (K1), and the owner sent it back to Design.
 
 ### Kept behavior
 
