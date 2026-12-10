@@ -1,0 +1,91 @@
+# Find project knowledge from the repository root
+
+Scenarios for the [Project knowledge](../docs/behavior.md#project-knowledge) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
+
+## Fresh agent looks up a term from `AGENTS.md`
+
+Covers: KNOW-1, KNOW-3, KNOW-4, KNOW-13
+
+- Given `docs/product.md` defines "owner" in Balka's vocabulary
+- When a fresh agent is asked what "owner" means in Balka
+- Then the agent answers from the vocabulary it reached through the route
+  - [ ] The agent starts from `AGENTS.md`.
+  - [ ] `AGENTS.md` leads it to `docs/product.md`.
+  - [ ] The agent answers from the definition in `docs/product.md`.
+  - [ ] The agent has not opened the change directories under `balka/`.
+
+## Reader finds a link in `AGENTS.md` instead of a copy
+
+Covers: KNOW-3, KNOW-13
+
+- Given `docs/project-knowledge.md` holds the documentation-writing rules
+- When a reader opens `AGENTS.md`
+- Then `AGENTS.md` points to the rules instead of copying them
+  - [ ] `AGENTS.md` links to `docs/project-knowledge.md` for writing documentation.
+  - [ ] `AGENTS.md` does not repeat those writing rules.
+
+## Reader opens the README as the front page
+
+Covers: KNOW-2, KNOW-13
+
+- Given `docs/product.md` defines Balka's vocabulary
+- When a reader opens the README
+- Then the README introduces Balka and points into `docs/`
+  - [ ] The README says what Balka is in a few lines.
+  - [ ] The README says to start from `AGENTS.md`.
+  - [ ] The README links to `docs/product.md`.
+  - [ ] The README does not define the vocabulary terms.
+
+## Agent documents a build target instead of its steps
+
+Covers: KNOW-7
+
+- Given the project's Makefile has a "check" target that runs the tests and the linter
+- When an agent documents how to check a change
+- Then the guidance names the target
+  - [ ] The guidance says to run "make check" before handing a change to Test.
+  - [ ] The guidance does not list the commands the target runs.
+
+## Agent opens only the records of the change it works on
+
+Covers: KNOW-10
+
+- Given change 012 is in Design
+- When an agent is asked to revise the spec for change 012
+- Then the agent reads that change's records and no others
+  - [ ] The agent reads `balka/012-project-knowledge/intent.md`.
+  - [ ] The agent does not open the other change directories under `balka/`.
+
+## Fresh agent tells an accepted intent from built guidance
+
+Covers: KNOW-11, KNOW-13
+
+- Given intent 007 for Deploy is accepted
+- And `docs/` describes no Deploy guidance
+- When a fresh agent is asked what Balka's Deploy stage does today
+- Then the agent describes Deploy as planned, not built
+  - [ ] The agent answers that Deploy is planned in a record but not built.
+  - [ ] The agent does not describe intent 007 as current behavior.
+
+## Agent treats a record as no evidence
+
+Covers: KNOW-11
+
+- Given `balka/capability-review.md` says the old watcher detected CI drift
+- And no current guidance or check covers CI drift
+- When an agent is asked whether Balka detects CI drift
+- Then the agent answers from current knowledge, not the record
+  - [ ] The agent answers that nothing current detects it.
+  - [ ] The agent cites the review only as a record.
+
+## Reader looks up exact behavior from the guidance
+
+Covers: KNOW-12, KNOW-13
+
+- Given `docs/behavior.md` holds the Project knowledge clauses
+- And `features/project-knowledge.md` holds their scenarios
+- When a reader looks up how Balka handles project knowledge
+- Then `docs/project-knowledge.md` points to the contract for exact behavior
+  - [ ] `docs/project-knowledge.md` links to the Project knowledge clauses in `docs/behavior.md`.
+  - [ ] `docs/project-knowledge.md` links to `features/project-knowledge.md`.
+  - [ ] `docs/project-knowledge.md` does not restate the clauses or the scenarios' steps.

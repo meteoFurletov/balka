@@ -9,9 +9,10 @@ Project owners use Balka to decide what to build and to accept each step. Contri
 - An **owner** is the person who accepts or rejects a stage of a change. The intent names its owner, the person who requested the change; its author writes it. The intent's owner accepts the intent and the change as a whole. Each stage has one owner: the intent's owner, unless they name someone else.
 - A **change** is one piece of work moving through the loop. It has its own numbered directory under [`balka/`](../balka/).
 - An **intent** (`intent.md`) states the problem, the proposed outcome, the affected users and systems, the constraints, and the open questions, in the owner's terms.
-- A **spec** (`spec.md`) states the requirements, the scenarios that check them, and the design that Build plans against.
-- A **scenario** is a Gherkin example in [`features/`](../features/) that states one behavior with concrete values. Accepted scenarios are the precise behavior the project promises.
-- A **binding** is the step code that runs a scenario against the implementation. Balka has no scenario runner, so it has no bindings, and its scenarios are a manual acceptance checklist.
+- A **spec** (`spec.md`) links a change's intent to the clauses and scenarios the change adds, changes, or retires, says why existing behavior changes, and holds the design that Build plans against.
+- The **behavior contract**, [`docs/behavior.md`](behavior.md), holds the project's accepted requirements as clauses grouped by feature. Its clauses and the scenarios are the precise behavior the project promises.
+- A **clause** is one requirement in the behavior contract. Its ID, such as `LOOP-3`, stays the same when its text changes and is never reused.
+- A **scenario** is one concrete example in its feature's file in [`features/`](../features/). It has a name with the actor and the action, `Given`, one `When`, a `Then` that states the promise, the IDs of the clauses it covers, and the expectations that check it. It is written in a language that suits the repository, so that a runner can execute it as written. Balka has no scenario runner, so its scenarios are Markdown checklists, reviewed by hand.
 - A **plan** (`plan.md`) states how Build implements an accepted spec: the files that change, the order of work, risks, verification, and later the departures from the plan.
 - A **stage** is one step of the loop: Plan, Design, Build, Test, Deploy, or Maintain. [`docs/loop/AGENTS.md`](loop/AGENTS.md) describes how a change moves between them.
 - **Acceptance** is the stage owner's explicit decision in chat, recorded in Git as a commit authored by that owner. Drafts, silence, and answers to individual questions are not acceptance.
@@ -36,4 +37,4 @@ Balka is not an app, model, or harness, and it keeps no client-specific support 
 
 ## Contract and documentation
 
-The accepted scenarios in [`features/`](../features/) are the contract. Documentation explains the product and links to the scenarios for exact behavior; it is not a second contract. Differences between the scenarios, the documentation, and the implementation go to the owner for a decision. Nobody silently changes one to match another. [`docs/project-knowledge.md`](project-knowledge.md) says how to report them.
+The accepted clauses in [`docs/behavior.md`](behavior.md) and the scenarios in [`features/`](../features/) are the contract. Documentation explains the product and links to the clauses and the scenarios for exact behavior; it is not a second contract. Differences between the scenarios, the documentation, and the implementation go to the owner for a decision. Nobody silently changes one to match another. [`docs/project-knowledge.md`](project-knowledge.md) says how to report them.

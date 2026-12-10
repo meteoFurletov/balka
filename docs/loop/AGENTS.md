@@ -6,7 +6,7 @@ Every change moves through one loop, taken from Anthropic's [AI-native SDLC play
 - who accepts each stage;
 - how work moves from one stage to the next.
 
-The terms are defined in [`docs/product.md`](../product.md). The exact behavior is in [`features/loop.feature`](../../features/loop.feature).
+The terms are defined in [`docs/product.md`](../product.md). The exact behavior is in [`features/loop.md`](../../features/loop.md).
 
 ## Stages
 

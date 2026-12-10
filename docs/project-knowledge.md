@@ -1,6 +1,6 @@
 # Project knowledge
 
-These rules cover how a Balka project keeps the knowledge its contributors and agents need: where it lives, how to write it, and how to keep it current through a change. They apply to any Balka project, and stage guidance links here instead of repeating them. The exact behavior is in [`features/project-knowledge.feature`](../features/project-knowledge.feature) and [`features/knowledge-through-a-change.feature`](../features/knowledge-through-a-change.feature).
+These rules cover how a Balka project keeps the knowledge its contributors and agents need: where it lives, how to write it, and how to keep it current through a change. They apply to any Balka project, and stage guidance links here instead of repeating them. The exact behavior is in [`features/project-knowledge.md`](../features/project-knowledge.md) and [`features/knowledge-through-a-change.md`](../features/knowledge-through-a-change.md).
 
 ## Where knowledge lives
 

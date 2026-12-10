@@ -1,6 +1,6 @@
 # Plan
 
-Plan turns an idea, a ticket, or a finding from Maintain into an intent that its owner accepts. The accepted intent goes to Design. Owners, acceptance commits, and handing off to the next stage follow [`docs/loop/AGENTS.md`](AGENTS.md). The exact behavior is in [`features/plan-stage.feature`](../../features/plan-stage.feature).
+Plan turns an idea, a ticket, or a finding from Maintain into an intent that its owner accepts. The accepted intent goes to Design. Owners, acceptance commits, and handing off to the next stage follow [`docs/loop/AGENTS.md`](AGENTS.md). The exact behavior is in [`features/plan-stage.md`](../../features/plan-stage.md).
 
 ## Clarifying the idea
 
