@@ -260,7 +260,7 @@ Covers: DESIGN-27
 
 ## Owner sends a design back for more work
 
-Covers: DESIGN-28
+Covers: LOOP-5, LOOP-28, LOOP-29
 
 - Given the agent has asked Dana to accept the design for "Import orders"
 - When Dana says the preview clause is wrong and does not accept the design
