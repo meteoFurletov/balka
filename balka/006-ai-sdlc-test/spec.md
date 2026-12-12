@@ -16,7 +16,7 @@ In [`docs/product.md`](../../docs/product.md):
 
 ### Added
 
-- [Test stage](../../docs/behavior.md#test-stage), TEST-1 to TEST-25. Beyond the intent's words:
+- [Test stage](../../docs/behavior.md#test-stage), TEST-1 to TEST-26. Beyond the intent's words:
   - TEST-1 names the path `docs/loop/test-stage.md`, as the other stages have theirs.
   - TEST-2 and TEST-24 come from the change branch: accepting the plan lets Build push to it, and the files the owner accepts are the files Test verified.
   - TEST-25 says a built change the owner sends back is verified again before the owner is asked again, so the one acceptance always covers a verified revision.
@@ -41,7 +41,7 @@ Balka has no scenario runner. These scenarios are a manual acceptance checklist 
 
 ### Added
 
-- [`features/test-stage.md`](../../features/test-stage.md), 25 scenarios covering TEST-1 to TEST-24 and LOOP-30. TEST-25 is covered in `features/loop.md`.
+- [`features/test-stage.md`](../../features/test-stage.md), 26 scenarios covering TEST-1 to TEST-26 and LOOP-30. TEST-25 is also covered in `features/loop.md`.
 
 ### Changed
 
@@ -130,6 +130,20 @@ An agent with no prior context compared the intent with the draft clauses and sc
 
 Not changed: TEST-23 to TEST-25 follow from the owner's answers and the change branch. That a verified change is neither delivered nor observed is already in `docs/product.md` under **Evidence**. The guidance documents still contradict the changed clauses until Build, as "Design" says.
 
+## Revision after Build
+
+Build returned two findings to Design before the built change was accepted:
+
+- **One chat for the owner.** The owner said implementation findings go back to the chat that built the change, the owner never deals with the Test chat, and they want to see the final result, not the steps between. The accepted design started a new Build chat for each round and let Test ask the owner. Changed:
+  - TEST-3: Build starts the verifier as a separate chat, session, or agent run, as the intent allows, and the verifier still does not see Build's conversation (TEST-4).
+  - TEST-16: the verifier reports to Build, which fixes findings in its own chat and starts a new verifier.
+  - TEST-17: the new verifier gets the previous result in its task.
+  - TEST-18, TEST-19, TEST-22: Build, not the verifier, takes disputes, contract and intent findings, and the request to accept to the owner.
+  - TEST-26 (added): the owner deals only with Build, and the verifier asks the owner nothing.
+  - LOOP-23 now applies only to findings that go to Design or Plan.
+  - Scenarios: in `features/test-stage.md`, "Builder hands the built change to Test", "Verifier works without Build's conversation", "Verifier sends an implementation finding to Build", "Verifier verifies a fix again", "Finding keeps coming back", "Builder disputes a finding", "Verifier finds a contract finding", "Verifier finds an intent finding", and "Test passes and Build asks for one acceptance"; in `features/loop.md`, "Builder hands the built change to Test without acceptance".
+- **A small edit at acceptance.** LOOP-11 let the agent commit a small edit on acceptance, which TEST-24 forbade for the acceptance of Build and Test. A fresh agent in Test followed LOOP-11 and broke TEST-24. Changed: TEST-25 covers an acceptance with an edit, however small, and LOOP-11 points to it. Added the scenario "Owner accepts Build and Test with a small edit".
+
 ## Open questions
 
 None. The owner answered in chat:
@@ -138,4 +152,6 @@ None. The owner answered in chat:
 
 - Build and Test have one owner; Test is not owned separately (LOOP-30).
 - The joint acceptance is one commit, `Accept build and test: <change title>` (LOOP-12, TEST-23).
-- Findings and results pass between agents as text in each chat's task. No file holds them; what matters is that the end state is correct (LOOP-23, TEST-22).
+- An edit asked for when accepting Build and Test, however small, is made on the change branch and verified before Build asks again; it does not land unverified (TEST-25, LOOP-11).
+- The owner deals only with Build, in the chat where it built the change, and sees the final result, not the rounds between Build and Test (TEST-26).
+- Findings and results pass between agents as text: the verifier reports to Build, and Build gives a new verifier the previous result in its task. No file holds them; what matters is that the end state is correct (LOOP-23, TEST-16, TEST-17).

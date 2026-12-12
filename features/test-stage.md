@@ -41,16 +41,16 @@ Covers: TEST-3
 - Given Dana has accepted the plan
 - And Build's own checks pass
 - When the builder finishes Build's work on the change
-- Then Test starts in a new chat without Dana
+- Then a verifier starts without Dana
   - [ ] `plan.md` on the change branch holds Build's evidence.
-  - [ ] The new chat's task names `balka/013-import-orders`, the change branch, and the revision to verify.
+  - [ ] The verifier's task names `balka/013-import-orders`, the change branch, and the revision to verify.
   - [ ] The builder does not ask Dana to accept the built change.
 
 ## Verifier works without Build's conversation
 
 Covers: TEST-4, TEST-5
 
-- Given Build has handed the change to Test in a new chat
+- Given Build has started a verifier for the change
 - When the verifier prepares to verify
 - Then the verifier works from the repository alone
   - [ ] The verifier is not the agent that built the change.
@@ -161,7 +161,8 @@ Covers: TEST-16, LOOP-20
 - Given the verifier has found that the import drops refunds on orders with two items
 - When the verifier finishes verifying the revision
 - Then Build fixes it without Dana
-  - [ ] The verifier starts Build in a new chat with the finding and its evidence in its task.
+  - [ ] The verifier reports the finding and its evidence to Build.
+  - [ ] Build fixes it in the chat where it built the change, and starts a new verifier.
   - [ ] Nobody asks Dana about the finding.
   - [ ] The verifier makes no commit for the finding.
 
@@ -171,8 +172,9 @@ Covers: TEST-17
 
 - Given the verifier's result for one revision has a finding about refunds
 - And Build has fixed it in a new revision
-- When the verifier verifies the new revision
+- When a new verifier verifies the new revision
 - Then the result is for the new revision
+  - [ ] The verifier's task holds the previous result.
   - [ ] The verifier runs again the checks that the fix affects.
   - [ ] The new result names the new revision.
 
@@ -182,8 +184,8 @@ Covers: TEST-18, LOOP-24
 
 - Given Build has fixed the finding about refunds once
 - When the verifier finds the same finding in the next revision
-- Then the agents stop and ask Dana
-  - [ ] The agent asks Dana how to resolve the finding.
+- Then Build stops and asks Dana
+  - [ ] Build asks Dana how to resolve the finding.
   - [ ] Build does not start again before Dana answers.
 
 ## Builder disputes a finding
@@ -193,18 +195,19 @@ Covers: TEST-18, LOOP-24
 - Given the verifier reports that the import should reject orders without a date
 - And Build holds that `IMPORT-2` lets the import skip them instead
 - When Build receives the finding
-- Then the agents stop and ask Dana
-  - [ ] The agent asks Dana whether the finding stands.
+- Then Build stops and asks Dana
+  - [ ] Build asks Dana whether the finding stands.
   - [ ] Build does not change the import before Dana answers.
 
 ## Verifier finds a contract finding
 
-Covers: TEST-19, LOOP-21, LOOP-24
+Covers: TEST-19, TEST-26, LOOP-21, LOOP-24
 
 - Given `IMPORT-4` asks for refunds in a currency the order system does not record
 - When the verifier reports that the clause cannot reach the implementation
 - Then the work between Build and Test stops and Dana decides
-  - [ ] The agent asks Dana about the finding.
+  - [ ] Build asks Dana about the finding, in the chat where it built the change.
+  - [ ] The verifier asks Dana nothing.
   - [ ] Build does not start to fix it.
   - [ ] `IMPORT-4` is unchanged.
 
@@ -216,7 +219,7 @@ Covers: TEST-19, LOOP-22, LOOP-24
 - And the verifier finds that the shop sends orders for its partner shops in the same file
 - When the verifier reports that the scope does not fit the orders the shop sends
 - Then the work between Build and Test stops and the finding goes to Plan
-  - [ ] The agent asks Dana about the finding.
+  - [ ] Build asks Dana about the finding.
   - [ ] Build does not start to fix it.
 
 ## Verifier reports the result
@@ -236,13 +239,13 @@ Covers: TEST-20, TEST-21, BUILD-16
 
 ## Test passes and Build asks for one acceptance
 
-Covers: TEST-22
+Covers: TEST-22, TEST-26
 
 - Given the verifier's result has no open finding
 - When the verifier finishes
 - Then Dana is asked to accept Build and Test together
-  - [ ] The verifier starts Build in a new chat with the result in its task.
-  - [ ] Build asks Dana to accept Build and Test, presenting the built change, Build's evidence, and the result.
+  - [ ] The verifier reports the result to Build and asks Dana nothing.
+  - [ ] Build asks Dana, in the chat where it built the change, to accept Build and Test, presenting the built change, Build's evidence, and the result.
 
 ## Builder does not ask for acceptance with a finding open
 
@@ -274,3 +277,14 @@ Covers: TEST-24
 - Then the verified files are the files Dana accepts
   - [ ] Build brings the change branch up to date with the working branch.
   - [ ] Test verifies the updated revision before Dana is asked.
+
+## Owner accepts Build and Test with a small edit
+
+Covers: TEST-25, LOOP-11
+
+- Given Build has asked Dana to accept Build and Test for "Import orders"
+- When Dana accepts and asks to rename the summary's "Refunds" column to "Returns"
+- Then the edit is verified before it reaches the working branch
+  - [ ] Build renames the column on the change branch.
+  - [ ] A new verifier verifies the renamed column before Build asks Dana again.
+  - [ ] Nothing reaches the working branch before Dana accepts the verified revision.

@@ -40,7 +40,7 @@ Covers: LOOP-5, LOOP-9, TEST-3
 - Given the owner of Build has accepted `plan.md`
 - When the agent finishes the change and its checks pass
 - Then Test starts before the built change is accepted
-  - [ ] The agent starts Test in a new chat.
+  - [ ] The agent starts a verifier that does not see its conversation.
   - [ ] The agent does not ask the owner of Build to accept the built change.
 
 ## Intent's owner accepts the whole change
