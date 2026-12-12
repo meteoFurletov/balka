@@ -120,6 +120,7 @@ None.
 
 - **Built change sent back.** "Accepting the built change" in `docs/loop/build-stage.md` also has a "Not accepted" bullet that links to the loop's rule and says Test does not start, like the one under "Accepting the plan". The plan named the rule only for a plan.
 - **The loop's rule names Plan's document.** The "Not accepted" bullet in `docs/loop/AGENTS.md` refers to `docs/loop/plan-stage.md` for rejecting an intent, rather than to the clause ID PLAN-18, as the loop guidance does elsewhere.
+- **Unit tests.** The owner corrected the guidance during Build. The plan said only that unit tests do not replace scenario evidence. The "Unit tests" bullet in `docs/loop/build-stage.md` now also says three things. Unit tests are the builder's own tool and define no behavior. Any Build may add, rewrite, or remove them, including tests an earlier change wrote. When a unit test disagrees with the accepted plan, the test changes, not the plan, and nothing returns to Design. This agrees with DESIGN-31 and changes no clause or scenario.
 
 ## Evidence
 
@@ -145,3 +146,4 @@ These are Build's own checks, not Test's independent verification. Balka has no 
   - "Agent finds the loop guidance from the root": holds. The Design route still leads through `docs/loop/design-stage.md` to `docs/loop/AGENTS.md`, and the root still routes stage work and verifying there.
   - Kept behavior that the spec lists: "Build owner accepts the built change", "Verifier reports a finding that changes an accepted scenario", DESIGN-29 to DESIGN-31, "Owner rejects an intent", and KEEP-1 to KEEP-3 all hold. Their guidance is unchanged, or is now linked from `docs/loop/build-stage.md`.
 - **Not run:** Test's four exercises with fresh agents. They belong to Test.
+- **Test finding, returned to Build.** Test (commit 2f5fb37) found that the unit tests correction above was missing from "Departures", which BUILD-14 requires. Build added it. This change touched only `plan.md`, and `git diff --check` passes. Test's other checks passed, so Build did not run them again.
