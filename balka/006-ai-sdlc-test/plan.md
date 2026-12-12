@@ -108,4 +108,28 @@ None.
 
 ## Departures
 
+None. The guidance adds two examples the plan did not name: `git merge-base --is-ancestor` for checking that the change branch contains the working branch, and a closing paragraph in "Starting the next stage" of `docs/loop/AGENTS.md` that says Build and Test start each other without an acceptance commit. Both carry out what the plan describes.
+
 ## Evidence
+
+These are Build's own checks, not Test's independent verification. Balka has no scenario runner and no build, test, or lint target, so no scenario was executed. The walk-through below is a manual review of the guidance. What agents actually do stays unchecked until Test's exercises.
+
+- `git diff --check 1.0`, with `docs/loop/test-stage.md` included by `git add -N`: passes.
+- `git diff --stat a38ebbb -- docs/behavior.md features/`: prints nothing. The contract is unchanged.
+- `grep -rn "Accept build:\|Accept test\|plan\` and then \`build\`" AGENTS.md README.md docs`: prints nothing.
+- A one-off script, not committed: every `Covers` ID is a clause in `docs/behavior.md`. TEST-1 to TEST-25, LOOP-30, LOOP-5, LOOP-9, LOOP-12, LOOP-23, BUILD-15, and BUILD-17 are all covered. Every relative link and anchor in root `AGENTS.md`, `docs/product.md`, `docs/loop/AGENTS.md`, `docs/loop/build-stage.md`, and `docs/loop/test-stage.md` resolves, and every clause ID they name exists.
+- Read against the spec's "Design": the changed documents match it.
+- **Walk-through of [`features/test-stage.md`](../../features/test-stage.md)** against `docs/loop/test-stage.md`, reached from root `AGENTS.md` through "Verifying a change":
+  - Finds the guidance (TEST-1): the root route and the Test line in `docs/loop/AGENTS.md` link the document. Holds.
+  - Owner of Build owns Test (LOOP-30): the opening of `docs/loop/test-stage.md` and "Owners and acceptance" in `docs/loop/AGENTS.md`. Holds.
+  - Commits to the change branch; hands over to Test (TEST-2, TEST-3): "Accepting the plan" and "Handing over to Test" in `docs/loop/build-stage.md`, and "Every task" in root `AGENTS.md`. Holds.
+  - Works without Build's conversation (TEST-4, TEST-5): "Reading the change". Holds.
+  - Clause not met, contract changed, weakened check, unrecorded departure, stale document, checks and neighbouring flows, interface design, no runner, agent guidance (TEST-6 to TEST-15, KEEP-5, KEEP-6): "What to check" and "Record, do not fix". Holds.
+  - Implementation finding to Build, verifying again, a finding that comes back, a disputed finding, contract and intent findings (TEST-16 to TEST-19, LOOP-20 to LOOP-24): "Findings", with "Where findings go" in `docs/loop/AGENTS.md`. Holds.
+  - Reports the result (TEST-20, TEST-21, BUILD-16): "The result" and its template. Holds.
+  - Test passes; no acceptance with a finding open; owner accepts; working branch moved (TEST-22 to TEST-24, LOOP-12, LOOP-13): "One acceptance", and the commit steps in "Ending a stage". Holds.
+- **Walk-through of the changed scenarios:**
+  - `features/loop.md`: "Builder hands the built change to Test without acceptance" holds by the exception after "Stages" and "Handing over to Test". "Owner sends a built change back without a fix" holds by "Not accepted" in `docs/loop/test-stage.md` and the loop's rule. "Builder finds that the scope is wrong" holds by "Where findings go", which now says not to commit findings. "Deploy and Maintain record a change that affects neither": "Delivery and maintenance" is unchanged and still holds.
+  - `features/build-stage.md`: "Builder has passing unit tests and a scenario that did not run", "Builder records a check that could not run", and "Builder leaves the evidence for Test" hold by "Unit tests" and "Handing over to Test". "Builder's checks pass without verifying the change" holds by "Not verified" and "Start Test".
+- **Kept behavior:** "Agent finds the loop guidance from the root" and "Agent finds the Build guidance from the root" hold: the root routes for Design and Build are unchanged, and `docs/loop/test-stage.md` links to `docs/loop/AGENTS.md`. The other scenarios the spec lists under "Kept behavior" hold; their guidance is unchanged or now linked from `docs/loop/test-stage.md`.
+- **Not run:** the spec's four exercises with fresh agents. They belong to Test.
