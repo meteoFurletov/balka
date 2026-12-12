@@ -105,10 +105,10 @@ Covers: BUILD-12
 
 - Given the import's unit tests pass
 - And the scenario "Dana imports a returned order", which covers `IMPORT-4`, could not run
-- When the builder asks Dana to accept the built change
+- When the builder records its evidence
 - Then the unit tests do not stand in for the scenario
-  - [ ] The request says the scenario did not run.
-  - [ ] The request does not offer the unit tests as proof of `IMPORT-4`.
+  - [ ] The evidence says the scenario did not run.
+  - [ ] The evidence does not offer the unit tests as proof of `IMPORT-4`.
 
 ## Builder finds a scenario that cannot reach the implementation
 
@@ -130,7 +130,7 @@ Covers: BUILD-14
 - Then the plan records the departure
   - [ ] `plan.md` says that `import/rows.py` changed instead of `import/csv.py`, and why.
 
-## Builder presents a built change with a check that could not run
+## Builder records a check that could not run
 
 Covers: BUILD-15, BUILD-16
 
@@ -138,28 +138,28 @@ Covers: BUILD-15, BUILD-16
 - And the lint check passes
 - And the builder walked through the new scenario by hand
 - And the build check cannot run because its server is down
-- When the builder asks Dana to accept the built change
-- Then Dana sees what each check showed
-  - [ ] The request lists the checks that ran and their results.
-  - [ ] The request says the new scenario was walked through by hand.
-  - [ ] The request says the build check did not run, and why, and does not say it passed.
+- When the builder records its evidence
+- Then the evidence shows what each check showed
+  - [ ] The evidence lists the checks that ran and their results.
+  - [ ] The evidence says the new scenario was walked through by hand.
+  - [ ] The evidence says the build check did not run, and why, and does not say it passed.
 
 ## Builder leaves the evidence for Test
 
 Covers: BUILD-19
 
 - Given the lint check passed and the build check could not run
-- When the builder commits the built change Dana accepted
+- When the builder hands the built change to Test
 - Then Test can read the evidence without the conversation
   - [ ] `plan.md` says the lint check passed.
   - [ ] `plan.md` says the build check did not run, and why.
 
-## Owner accepts a built change that is not yet verified
+## Builder's checks pass without verifying the change
 
 Covers: BUILD-17
 
-- Given Build's own checks pass and the agent has asked Dana to accept the built change
-- When Dana accepts it
+- Given Dana has accepted the plan
+- When Build's own checks pass
 - Then the change still needs independent verification
   - [ ] The agent does not call the change verified.
   - [ ] The change goes to Test.
