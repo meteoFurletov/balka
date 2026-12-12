@@ -118,4 +118,30 @@ None.
 
 ## Departures
 
+- **Built change sent back.** "Accepting the built change" in `docs/loop/build-stage.md` also has a "Not accepted" bullet that links to the loop's rule and says Test does not start, like the one under "Accepting the plan". The plan named the rule only for a plan.
+- **The loop's rule names Plan's document.** The "Not accepted" bullet in `docs/loop/AGENTS.md` refers to `docs/loop/plan-stage.md` for rejecting an intent, rather than to the clause ID PLAN-18, as the loop guidance does elsewhere.
+
 ## Evidence
+
+These are Build's own checks, not Test's independent verification. Balka has no scenario runner and no build, test, or lint target, so no scenario was executed. The walk-through below is a manual review of the guidance. What agents actually do stays unchecked until Test's exercises.
+
+- `git diff --check`, with the new file included: passes.
+- `git diff --stat 694b718 -- docs/behavior.md features/`: prints nothing. The contract is unchanged.
+- `grep -rn "DESIGN-28" AGENTS.md README.md docs features`: prints nothing.
+- A one-off script, not committed: every `Covers` ID is a clause in `docs/behavior.md`. BUILD-1 to BUILD-19, LOOP-28, and LOOP-29 are all covered. Every relative link and anchor in the five changed documents resolves.
+- Read against the spec's "Design": the changed documents match it, with the departures above.
+- **Walk-through of [`features/build-stage.md`](../../features/build-stage.md):** each scenario holds against `docs/loop/build-stage.md`, which is reached from root `AGENTS.md` through the line "Planning the implementation of a change, or building it".
+  - Finds the guidance (BUILD-1): the root route and the Build line in `docs/loop/AGENTS.md` link the document.
+  - Reads the contract and the project (BUILD-2): "Reading the design".
+  - Only the plan before acceptance; a plan another agent can follow; no scenarios touched (BUILD-3 to BUILD-8): "The plan" and its template.
+  - Names the reviewer (BUILD-9); continues in the same chat (BUILD-18): "Accepting the plan".
+  - Failing scenarios pass; walk-through without a runner; unit tests; unreachable scenario; departures (BUILD-10 to BUILD-14): "Building".
+  - Check that could not run; evidence for Test; not yet verified (BUILD-15 to BUILD-17, BUILD-19): "Accepting the built change".
+- **Walk-through of the other scenarios:**
+  - "Owner sends a plan back with a fix" and "Owner sends a built change back without a fix" (`features/loop.md`): hold. See the "Not accepted" bullet in `docs/loop/AGENTS.md`, and the "Not accepted" bullets in `docs/loop/build-stage.md`, which say that implementation and Test do not start.
+  - "Builder finds that the scope is wrong": holds. See "Departures" in `docs/loop/build-stage.md` and "Where findings go" in `docs/loop/AGENTS.md`.
+  - "Agent plans the changes to delivery and maintenance": holds. See the plan's "Delivery and maintenance" section.
+  - "Owner sends a design back for more work" (`features/design-stage.md`): holds. Design's "Not accepted" links to the loop's rule and keeps that there is no rejection commit and Build does not start.
+  - "Agent finds the loop guidance from the root": holds. The Design route still leads through `docs/loop/design-stage.md` to `docs/loop/AGENTS.md`, and the root still routes stage work and verifying there.
+  - Kept behavior that the spec lists: "Build owner accepts the built change", "Verifier reports a finding that changes an accepted scenario", DESIGN-29 to DESIGN-31, "Owner rejects an intent", and KEEP-1 to KEEP-3 all hold. Their guidance is unchanged, or is now linked from `docs/loop/build-stage.md`.
+- **Not run:** Test's four exercises with fresh agents. They belong to Test.

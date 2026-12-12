@@ -107,7 +107,7 @@ Before asking for acceptance, start an agent with no prior conversation (DESIGN-
 
 - **The request.** Present every added, changed, or retired clause for the owner to read; the owner reads the scenarios as closely as the change needs. When the project's documents name a reviewer that this design needs, name them so the owner can consult them (DESIGN-26, DESIGN-27).
 - **Accepted.** Commit as [Ending a stage](AGENTS.md#ending-a-stage) says, with `Accept design: <change title>`. The commit holds the spec and the changes to `docs/product.md`, `docs/behavior.md`, and `features/`. Then start Build as [Starting the next stage](AGENTS.md#starting-the-next-stage) says.
-- **Not accepted.** A design is never rejected (DESIGN-28). Revise it and ask again; there is no rejection commit, and Build does not start. If the owner no longer wants the change at all, that is a decision about the intent, and it returns to Plan.
+- **Not accepted.** Revise the design as [Not accepted](AGENTS.md#owners-and-acceptance) in the loop says, and ask again; there is no rejection commit, and Build does not start. If the owner no longer wants the change at all, that is a decision about the intent, and it returns to Plan.
 
 ## After acceptance
 

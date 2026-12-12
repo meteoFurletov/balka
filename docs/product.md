@@ -29,12 +29,13 @@ Balka provides:
 - how a change moves through the loop and who accepts each stage, in [`docs/loop/AGENTS.md`](loop/AGENTS.md);
 - how Plan captures a change's intent and its owner accepts it, including the intent template, in [`docs/loop/plan-stage.md`](loop/plan-stage.md);
 - how Design agrees on the vocabulary, the clauses, and the scenarios, including the spec template, in [`docs/loop/design-stage.md`](loop/design-stage.md);
+- how Build agrees on a plan and makes the change against the accepted contract, including the plan template, in [`docs/loop/build-stage.md`](loop/build-stage.md);
 - Balka's own behavior contract in [`docs/behavior.md`](behavior.md), with its scenarios in [`features/`](../features/);
 - how project knowledge is found, written, and kept current, in [`docs/project-knowledge.md`](project-knowledge.md);
 - how to design for present needs, in [`docs/piecemeal-growth.md`](piecemeal-growth.md);
 - change records under [`balka/`](../balka/), and the work not yet ready for an intent in [`balka/todo.md`](../balka/todo.md).
 
-Plan and Design have their own guidance, in [`docs/loop/plan-stage.md`](loop/plan-stage.md) and [`docs/loop/design-stage.md`](loop/design-stage.md); the other stages' own guidance is not built yet. The accepted intents in the `balka/` directories named `ai-sdlc-<stage>` record what each stage is meant to do; they do not describe what Balka does today. Until a stage has its own document, agents follow [`docs/loop/AGENTS.md`](loop/AGENTS.md) and root [`AGENTS.md`](../AGENTS.md).
+Plan, Design, and Build have their own guidance, in [`docs/loop/plan-stage.md`](loop/plan-stage.md), [`docs/loop/design-stage.md`](loop/design-stage.md), and [`docs/loop/build-stage.md`](loop/build-stage.md); Test, Deploy, and Maintain do not have theirs yet. The accepted intents in the `balka/` directories named `ai-sdlc-<stage>` record what each stage is meant to do; they do not describe what Balka does today. Until a stage has its own document, agents follow [`docs/loop/AGENTS.md`](loop/AGENTS.md) and root [`AGENTS.md`](../AGENTS.md).
 
 Balka is not an app, model, or harness, and it keeps no client-specific support lists or rules. Project facts belong to the project that adopts Balka. Balka has no scenario runner and no checks or controls that enforce its rules; an instruction in a document is not an enforced control.
 
