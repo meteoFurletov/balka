@@ -33,15 +33,15 @@ Covers: LOOP-6, LOOP-12, LOOP-13
   - [ ] The agent commits "Accept design: Import orders" with Alex as the commit's author.
   - [ ] Build starts without Dana accepting the spec.
 
-## Build owner accepts the built change
+## Builder hands the built change to Test without acceptance
 
-Covers: LOOP-5, LOOP-9
+Covers: LOOP-5, LOOP-9, TEST-3
 
 - Given the owner of Build has accepted `plan.md`
 - When the agent finishes the change and its checks pass
-- Then Build needs a second acceptance
-  - [ ] The agent asks the owner of Build to accept the built change.
-  - [ ] Test does not start before that acceptance.
+- Then Test starts before the built change is accepted
+  - [ ] The agent starts Test in a new chat.
+  - [ ] The agent does not ask the owner of Build to accept the built change.
 
 ## Intent's owner accepts the whole change
 
@@ -98,7 +98,7 @@ Covers: LOOP-21, LOOP-23, LOOP-24
 Covers: LOOP-27
 
 - Given an accepted spec states that the change does not affect how the project is deployed or maintained
-- And the owner has accepted Test
+- And the owner has accepted Build and Test
 - When Deploy and Maintain start
 - Then each stage records that nothing in its procedures changes
   - [ ] Each records that the change affects nothing in its procedures.
@@ -117,14 +117,14 @@ Covers: LOOP-9, LOOP-28, LOOP-29
 
 ## Owner sends a built change back without a fix
 
-Covers: LOOP-5, LOOP-28, LOOP-29
+Covers: LOOP-28, LOOP-29, TEST-25
 
-- Given the agent has asked Dana to accept the built change "Import orders"
+- Given the agent has asked Dana to accept Build and Test for "Import orders"
 - When Dana says the import summary is hard to read and does not say how to fix it
 - Then the agent finds the fix itself, and Build continues instead of ending in a rejection
-  - [ ] The agent revises the summary without asking Dana how to fix it, and asks Dana to accept the result.
+  - [ ] The agent revises the summary without asking Dana how to fix it.
+  - [ ] Test verifies the revised summary before the agent asks Dana to accept again.
   - [ ] The agent makes no rejection commit.
-  - [ ] Test does not start.
 
 ## Builder finds that the scope is wrong
 
@@ -134,7 +134,8 @@ Covers: LOOP-22, LOOP-23, BUILD-14
 - And Build finds that the shops it names export only Excel files
 - When the builder reports the finding
 - Then the finding goes back to Plan
-  - [ ] The agent commits the finding and starts Plan in a new chat with the finding in its task.
+  - [ ] The agent starts Plan in a new chat with the finding in its task.
+  - [ ] The agent makes no commit for the finding.
   - [ ] The agent does not add Excel import in Build.
 
 ## Agent plans the changes to delivery and maintenance
