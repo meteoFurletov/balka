@@ -13,7 +13,7 @@ At the start, run `tree docs` to see the maintained documents; if `tree` is not 
 - Designing a change, including its spec: [`docs/loop/design-stage.md`](docs/loop/design-stage.md), and that change's own `intent.md`.
 - Carrying a change through any stage of the loop, moving between stages, and accepting them: [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md).
 - Planning the implementation of a change, or building it: [`docs/loop/build-stage.md`](docs/loop/build-stage.md), then the change's intent, spec, and plan, its clauses in [`docs/behavior.md`](docs/behavior.md) and scenarios in [`features/`](features/), and "Keeping it current" in [`docs/project-knowledge.md`](docs/project-knowledge.md#keeping-it-current).
-- Verifying a change: [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md), then the change's intent, spec, and plan, its clauses in [`docs/behavior.md`](docs/behavior.md) and scenarios in [`features/`](features/), and "Keeping it current" in [`docs/project-knowledge.md`](docs/project-knowledge.md#keeping-it-current).
+- Verifying a change: [`docs/loop/test-stage.md`](docs/loop/test-stage.md), then the change's intent, spec, and plan, its clauses in [`docs/behavior.md`](docs/behavior.md) and scenarios in [`features/`](features/), and "Keeping it current" in [`docs/project-knowledge.md`](docs/project-knowledge.md#keeping-it-current).
 
 ## Every task
 

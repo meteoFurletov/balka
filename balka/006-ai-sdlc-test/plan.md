@@ -103,4 +103,40 @@ Balka has no scenario runner and no build, test, or lint target, so the scenario
 
 ## Departures
 
+- **Finding the `Accept plan` commit.** `docs/loop/verifier.md` also says how to find the commit to compare against, `git log --grep "Accept plan: <change title>"`, which the plan left to the verifier.
+- **Building section.** The new first bullet in "Building" of `docs/loop/build-stage.md` is named "Checking and verifying" and covers both the feedback loop and the verifier, as one link to `docs/loop/test-stage.md`.
+
 ## Evidence
+
+These are Build's own checks; the verifier's report below is the independent check. Balka has no scenario runner and no build, test, or lint target, so no scenario was executed: the walk-through is a manual review of the guidance. What an agent actually does in another project stays unchecked.
+
+- `git add -N docs/loop/test-stage.md docs/loop/verifier.md && git diff --check`: no output, exit 0.
+- `git diff --stat d4e48a2 -- docs/behavior.md features/`: no output, exit 0. The contract is unchanged.
+- `grep -rn "Accept test\|then to Test\|start Test\|Test reads\|Test verifies\|Test, Deploy, and Maintain do not\|that Test runs\|\`test\`, \`deploy\`" AGENTS.md README.md docs`: no output, exit 1. Before the change it matched seven lines.
+- A one-off script, not committed: `unknown Covers IDs: []`, `uncovered of required: []` (all TEST clauses, LOOP-12, LOOP-20, LOOP-30, BUILD-15, BUILD-17, BUILD-19), `links checked: 118 broken: []` across the seven changed documents and this plan.
+- Route: root `AGENTS.md`, "Verifying a change", leads to `docs/loop/test-stage.md`, which links to `docs/loop/verifier.md`; `docs/loop/AGENTS.md` and `docs/loop/build-stage.md` also link to `docs/loop/test-stage.md`.
+- Read against the spec's "Design" and this plan: the changed documents match, with the departures above.
+- **Walk-through of [`features/test-stage.md`](../../features/test-stage.md),** each against `docs/loop/test-stage.md` and `docs/loop/verifier.md`:
+  - "Agent finds the Test guidance from the root" (TEST-1): holds, by the route above.
+  - "Builder fixes a failing check as it goes" (TEST-35) and "Builder fixes the code, not the failing check" (TEST-37): hold, "Checking as you go".
+  - "Builder starts a verifier when it believes the work is done" (TEST-3, TEST-26) and "Builder starts a verifier where the harness has no subagents" (TEST-3, TEST-42): hold, "Starting a verifier" steps 2 and 3.
+  - "Verifier works without Build's conversation" (TEST-4, TEST-5, TEST-41, TEST-42): holds, "Starting a verifier" step 3 and the verifier's "What to read".
+  - "Verifier exercises the change and the flows next to it" (TEST-40): holds, the verifier's "What to check".
+  - "Verifier reports a mismatch without fixing it" (TEST-15, TEST-20): holds, the verifier's "What not to do" and "Your report".
+  - "Builder fixes a finding and starts a fresh verifier" (TEST-16, TEST-26, LOOP-20) and "Finding comes back after Build fixed it" (TEST-18): hold, "Rounds".
+  - "Verifier finds a contract finding" and "Verifier finds that the scope is wrong" (TEST-19): hold, "Rounds" and "Where findings go" in `docs/loop/AGENTS.md`.
+  - "Builder asks for acceptance after a clean report" (TEST-22): holds, "Nothing open" and "The request" in `docs/loop/build-stage.md`.
+- **Walk-through of the other new and changed scenarios:**
+  - `features/loop.md`: "Owner accepts the built change and Test ends with it" holds ("Test inside Build" in `docs/loop/AGENTS.md`, the commit steps without `test`, and "Accepted" in `docs/loop/build-stage.md`). "Build owner accepts the built change", "Owner sends a built change back without a fix", "Deploy and Maintain record a change that affects neither", and "Verifier reports a finding that changes an accepted scenario" hold.
+  - `features/build-stage.md`: "Builder presents a built change with a check that could not run", "Builder records the evidence and the verifier's report", and "Builder's checks pass before a verifier has run" hold against "Accepting the built change".
+  - "Verifier reports a check that could not be run" (`features/knowledge-through-a-change.md`): holds, the verifier's "Your report" and "Verifying" in `docs/project-knowledge.md`.
+  - "Agent documents a build target instead of its steps" (`features/project-knowledge.md`): holds; its guidance is unchanged.
+  - Kept behavior the spec lists, and "Agent finds the loop guidance from the root": hold. Their guidance is unchanged or still linked.
+- **Not run:** no scenario was executed, because Balka has no runner.
+- **Verifier, round 1 (the last report).** Started in a fresh context as a subagent, with the text of `docs/loop/verifier.md` and `balka/006-ai-sdlc-test` as its whole task. Its report, condensed:
+  - **Read.** Root `AGENTS.md`; the change's intent, spec, and plan; the clauses and scenarios the plan names; "Verifying" in `docs/project-knowledge.md`. It compared against the `Accept plan` commit 397196a. `git log --grep "Accept plan: AI SDLC Test"` also matches d78fb25, from before the revert in 5bc2f75, and it used the newest.
+  - **Ran.** `git diff --check`: no output, exit 0. `git diff --stat d4e48a2 -- docs/behavior.md features/`: no output. The stale-wording grep: no output, exit 1. Broader greps for `Test`, "verification result", and "to Test": every remaining mention describes Test as running inside Build. `git diff --stat 397196a`: 8 files, exactly the plan's "Files that change". A scratch script outside the repository: `unknown Covers IDs: []`, `uncovered required: []`, `links 119 broken []`, `unknown cited IDs: []`.
+  - **Saw.** The route from root `AGENTS.md` reaches `docs/loop/test-stage.md` and `docs/loop/verifier.md`. Each changed document matches the plan and the clauses, with the recorded departures. All 13 scenarios in `features/test-stage.md` and the changed and kept scenarios the plan names hold when walked through by hand; none were executed.
+  - **Behaviors that do not match the plan:** none. **Findings for Design or Plan:** none.
+  - **Unverified:** no scenario was executed (no runner); how agents behave following this guidance in another project, including a harness without subagents; build, test, and lint checks (Balka has none); the app (Balka has none).
+  - **Verdict:** "Nothing open."

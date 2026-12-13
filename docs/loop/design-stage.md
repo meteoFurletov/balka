@@ -62,7 +62,7 @@ Design edits `docs/product.md`, `docs/behavior.md`, and `features/` directly. Th
 - **Design.** What Build plans against.
 - **Delivery and maintenance.** Whether the change affects how the project is deployed or maintained.
 - **Out of scope.** Related work the change leaves out, linked to its item in `balka/todo.md` or its intent where there is one.
-- **Verification.** How the change will be checked: the scenarios to run or, without a runner, to walk through by hand, other checks such as link or coverage checks, and any exercises with fresh agents that Test runs.
+- **Verification.** How the change will be checked: the scenarios to run or, without a runner, to walk through by hand, other checks such as link or coverage checks, and any exercises with fresh agents.
 - **Open questions.** Ask each one in chat and record the owner's answer.
 
 Copy this template:
