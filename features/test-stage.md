@@ -1,290 +1,228 @@
-# Verify a change and resolve findings
+# Check the work and verify it before the owner sees it
 
-Scenarios for the [Test stage](../docs/behavior.md#test-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
+Scenarios for the [Test stage](../docs/behavior.md#test-stage) clauses. They are Markdown checklists, which `make specs` runs.
 
-Most scenarios here describe a project that imports orders, whose contract has a feature "Order import" with clauses `IMPORT-1` to `IMPORT-4`. Dana owns the change "Import orders" in `balka/013-import-orders` and its Build stage. The project runs its scenarios with pytest unless a scenario says otherwise.
+Most scenarios here describe a project that imports orders, whose contract has a feature "Order import" with clauses `IMPORT-1` to `IMPORT-4`. Dana owns the change "Import orders" in `balka/013-import-orders` and its Build stage, and has accepted its plan. The project runs its scenarios with pytest behind `make specs` unless a scenario says otherwise.
 
 ## Agent finds the Test guidance from the root
 
 Covers: TEST-1
 
-- Given Build has handed `balka/013-import-orders` to Test
-- When an agent asked to verify it follows root `AGENTS.md`
-- Then the agent reads the Test guidance before it verifies
-  - [ ] The agent reads `docs/loop/test-stage.md` before running any check.
+- Given an agent is asked how changes are verified in a Balka project
+- When the agent follows root `AGENTS.md`
+- Then the agent reads the Test guidance
+  - [ ] The agent reads `docs/loop/test-stage.md` before answering.
 
-## Owner of Build owns Test
+## Builder runs all the scenarios with one command
 
-Covers: LOOP-30
+Covers: TEST-27
 
-- Given Dana owns the intent of "Import orders"
-- And Dana names Alex as the owner of its Build stage
-- When the change reaches Test
-- Then Alex owns Test
-  - [ ] The agent treats Alex as the owner of Test.
-  - [ ] The agent does not ask who owns Test.
+- Given the project has scenarios in several files under `features/`
+- When the builder runs `make specs`
+- Then every scenario runs
+  - [ ] The output reports a result for every scenario in `features/`.
 
-## Builder commits the built change to the change branch
+## Builder runs the app in a sandbox
 
-Covers: TEST-2
+Covers: TEST-28
 
-- Given Dana has accepted the plan
-- When Build's own checks pass
-- Then the built change waits on its change branch
-  - [ ] The builder pushes the built change to the change branch without asking Dana.
-  - [ ] The working branch does not have the built change.
+- Given the project's configuration also names the production order database
+- When the builder runs `make deploy`
+- Then the app runs where the builder can use it, away from production
+  - [ ] The app runs on the builder's machine or in a sandbox.
+  - [ ] Nothing the builder does reaches the production order database.
 
-## Builder hands the built change to Test
+## Builder lints the code and the documents
+
+Covers: TEST-29
+
+- Given the change edits `import/csv.py` and `docs/import.md`
+- When the builder runs `make lint`
+- Then both kinds of file are checked
+  - [ ] The output covers `import/csv.py` and `docs/import.md`.
+
+## Builder has a screenshot tool for a user interface
+
+Covers: TEST-30
+
+- Given the change adds an import summary page
+- When the builder checks the page it built
+- Then the project gives it a browser or screenshot tool
+  - [ ] The builder takes a screenshot of the summary page with the tool the project names.
+
+## Builder knows what a healthy result looks like
+
+Covers: TEST-31
+
+- Given the builder has not worked on the project before
+- When the builder looks up the project's tools from root `AGENTS.md`
+- Then each tool is named once, with an example of a healthy result
+  - [ ] The documents name `make specs`, `make deploy`, `make lint`, and the screenshot tool, each in one place.
+  - [ ] Each has an example of the output it gives when all is well.
+
+## Builder reports a tool that is missing
+
+Covers: TEST-32
+
+- Given the project has no `make deploy`
+- When the builder reports its evidence
+- Then the evidence says what could not be checked
+  - [ ] The evidence says the app could not be run, so the changed behavior was not used.
+  - [ ] The evidence does not say the import works in the app.
+
+## Agent helps a project without a runner choose one
+
+Covers: TEST-33, TEST-34
+
+- Given a project has scenarios in `features/` and nothing that runs them
+- When an agent prepares the project's checks for Build
+- Then the agent proposes a runner instead of a path without one
+  - [ ] The agent proposes a runner that executes the scenario files as written, as `docs/loop/test-stage.md` describes.
+  - [ ] The agent does not offer to walk through the scenarios by hand instead.
+
+## Builder fixes what fails as it goes
+
+Covers: TEST-35
+
+- Given "Dana imports a returned order" fails because returned orders are skipped
+- When the builder runs the checks again after changing the import
+- Then the builder keeps going until the checks pass and the app does what the change promises
+  - [ ] The builder runs `make specs` after each fix until the scenario passes.
+  - [ ] The builder imports a returned order in the app started by `make deploy`.
+
+## Builder shows the checks' output
+
+Covers: TEST-36
+
+- Given the builder believes the work is complete
+- When the builder reports it
+- Then the evidence comes from the tools
+  - [ ] The report holds the output of `make specs` and `make lint` run after the last change.
+  - [ ] The report does not rest on the builder's own account that the checks pass.
+
+## Builder fixes the code, not the failing check
+
+Covers: TEST-37
+
+- Given the scenario "Dana imports a returned order" fails because the summary counts the order twice
+- When the builder fixes the failure
+- Then the code changes and the check stays as it was
+  - [ ] The summary counts the returned order once.
+  - [ ] The scenario and its expectations are unchanged.
+
+## Builder matches the interface to the design
+
+Covers: TEST-38
+
+- Given the accepted design shows the import summary with the totals above the list
+- And the built page shows the totals below the list
+- When the builder compares a screenshot with the design
+- Then the builder adjusts the page
+  - [ ] The builder moves the totals above the list.
+  - [ ] A new screenshot matches the design.
+
+## Verifier reports a check weakened during a fix
+
+Covers: TEST-39
+
+- Given a unit test failed because the summary counted returned orders twice
+- And the same work that changed the counting code loosened that test's assertion
+- When the verifier checks the change
+- Then the loosened test is a finding
+  - [ ] The verifier reports the changed assertion as a finding.
+  - [ ] The verifier does not count the failure as fixed.
+
+## Builder starts a verifier when the work is done
 
 Covers: TEST-3
 
-- Given Dana has accepted the plan
-- And Build's own checks pass
-- When the builder finishes Build's work on the change
-- Then a verifier starts without Dana
-  - [ ] `plan.md` on the change branch holds Build's evidence.
-  - [ ] The verifier's task names `balka/013-import-orders`, the change branch, and the revision to verify.
-  - [ ] The builder does not ask Dana to accept the built change.
+- Given the builder believes the work is done
+- When the builder finishes its own checks
+- Then a verifier in a fresh context checks the work before Dana is asked
+  - [ ] The builder starts a verifier as a subagent, a separate session, or a separate run.
+  - [ ] The verifier starts with no earlier conversation.
+  - [ ] The builder does not ask Dana to accept the built change yet.
 
 ## Verifier works without Build's conversation
 
 Covers: TEST-4, TEST-5
 
-- Given Build has started a verifier for the change
-- When the verifier prepares to verify
-- Then the verifier works from the repository alone
-  - [ ] The verifier is not the agent that built the change.
-  - [ ] The verifier reads the intent, the spec, the plan, `IMPORT-4` and its scenario, the import code, the documents the change touches, and Build's evidence.
-  - [ ] The verifier does not read Build's conversation.
+- Given the builder discussed in its conversation why it skipped returned orders without a date
+- When the verifier starts
+- Then the verifier works from the change and its accepted documents
+  - [ ] The verifier reads the intent, spec, and plan in `balka/013-import-orders` and the change as Build left it.
+  - [ ] The verifier has no access to Build's conversation.
 
-## Verifier finds a clause the implementation does not meet
+## Verifier uses the app as a person would
 
-Covers: TEST-6, TEST-15
+Covers: TEST-40, TEST-41
 
-- Given `IMPORT-4` says a returned order is imported with its refund
-- And the import drops the refund when the order has two items
-- When the verifier exercises the import of returned orders
-- Then the verifier records a finding and leaves the code alone
-  - [ ] The finding names `IMPORT-4` and shows the order whose refund was dropped.
+- Given the change lets Dana import returned orders
+- When the verifier checks the change
+- Then the verifier sees the changed behavior and its neighbors in the running app
+  - [ ] The verifier runs `make specs` and the app with `make deploy`.
+  - [ ] The verifier imports a returned order.
+  - [ ] The verifier imports an ordinary order, the nearest flow the change could break.
+
+## Verifier reports without fixing
+
+Covers: TEST-15, TEST-20
+
+- Given the plan says the summary lists returned orders separately
+- And the running app lists them with ordinary orders
+- When the verifier finishes
+- Then the report names the mismatch and nothing is changed
+  - [ ] The report says what the verifier ran and what it saw.
+  - [ ] The report names the summary listing as not matching the plan.
   - [ ] The verifier changes no files.
 
-## Verifier finds a scenario changed after Design
+## Every Build uses the same verifier
 
-Covers: TEST-7
+Covers: TEST-42
 
-- Given Design accepted the scenario "Dana imports a returned order" with an expected-to-fail marker and an expectation that the refund is recorded
-- And the built change removed the marker and that expectation
-- When the verifier compares the scenarios with the accepted design
-- Then the verifier reports the change to the contract
-  - [ ] The verifier reports that the expectation was removed after Design accepted it.
-  - [ ] The verifier does not report the removed expected-to-fail marker as a change.
+- Given one change is built with one agent harness and another change with a different one
+- When each builder starts its verifier
+- Then both verifiers have the same definition
+  - [ ] Each builder gives its verifier `docs/loop/verifier.md`.
+  - [ ] No other document in the repository defines the verifier.
 
-## Verifier finds a weakened check
+## Builder fixes a finding and starts a fresh verifier
 
-Covers: TEST-8
+Covers: TEST-16, TEST-26, LOOP-20
 
-- Given the built change marks the scenario "Dana imports a cancelled order" as skipped
-- And a unit test of the parser now expects an empty result where it expected a parsed order
-- And the plan does not change how cancelled orders or the parser work
-- When the verifier reviews the checks
-- Then the verifier reports both
-  - [ ] The verifier reports the skipped scenario as a finding.
-  - [ ] The verifier reports that the unit test hides a failure instead of following reworked code.
+- Given the verifier reported that the summary lists returned orders with ordinary ones
+- When the builder fixes the summary
+- Then a fresh verifier checks the fixed work, without Dana
+  - [ ] The builder starts a new verifier on the fixed work.
+  - [ ] The builder keeps going until a verifier reports nothing open.
+  - [ ] Dana is not asked about the finding or the rounds.
 
-## Verifier finds a departure the plan does not record
+## Finding comes back after Build fixed it
 
-Covers: TEST-9
+Covers: TEST-18
 
-- Given the plan changes `import/csv.py` and records no departures
-- And the built change also changes `import/rows.py`
-- When the verifier compares the change with the plan
-- Then the verifier reports the unrecorded departure
-  - [ ] The verifier reports that `import/rows.py` changed without a departure in `plan.md`.
-
-## Verifier finds a stale document
-
-Covers: TEST-10, KEEP-5, KEEP-6
-
-- Given the plan lists `docs/import.md` as affected
-- And `docs/import.md` still says returned orders are skipped
-- When the verifier reaches `docs/import.md` from root `AGENTS.md`
-- Then the verifier reports the stale claim
-  - [ ] The verifier reports that `docs/import.md` contradicts `IMPORT-4`.
-
-## Verifier runs the checks and the flows next to the change
-
-Covers: TEST-11
-
-- Given the project has scenario, build, test, and lint checks
-- And the change touches the import of returned orders
-- When the verifier verifies the change
-- Then the checks and the neighbouring flows have been exercised
-  - [ ] The verifier runs the scenarios with pytest, and the build, test, and lint checks.
-  - [ ] The verifier imports a returned order and an ordinary order.
-
-## Verifier compares a changed screen with its design
-
-Covers: TEST-12
-
-- Given the change adds a refund column to the import summary page
-- And the accepted design shows the column after the total
-- When the verifier checks the page
-- Then the page is compared with the design
-  - [ ] The verifier reports whether the refund column appears after the total.
-
-## Verifier walks through the scenarios without a runner
-
-Covers: TEST-13
-
-- Given the project has no scenario runner
-- And one expectation needs a mail server the verifier cannot reach
-- When the verifier checks the scenarios
-- Then the result shows what was checked by hand and what was not
-  - [ ] The result lists the expectations the verifier checked.
-  - [ ] The result lists the expectation about the mail server as unverified.
-  - [ ] The result does not say the scenarios ran.
-
-## Verifier tries changed agent guidance on fresh agents
-
-Covers: TEST-14
-
-- Given the change rewrites the agent guidance for importing orders
-- When the verifier verifies the change
-- Then agents have been tried on the guidance
-  - [ ] The verifier gives agents tasks that exercise the rewritten guidance.
-  - [ ] The result records what each agent did.
-
-## Verifier sends an implementation finding to Build
-
-Covers: TEST-16, LOOP-20
-
-- Given the verifier has found that the import drops refunds on orders with two items
-- When the verifier finishes verifying the revision
-- Then Build fixes it without Dana
-  - [ ] The verifier reports the finding and its evidence to Build.
-  - [ ] Build fixes it in the chat where it built the change, and starts a new verifier.
-  - [ ] Nobody asks Dana about the finding.
-  - [ ] The verifier makes no commit for the finding.
-
-## Verifier verifies a fix again
-
-Covers: TEST-17
-
-- Given the verifier's result for one revision has a finding about refunds
-- And Build has fixed it in a new revision
-- When a new verifier verifies the new revision
-- Then the result is for the new revision
-  - [ ] The verifier's task holds the previous result.
-  - [ ] The verifier runs again the checks that the fix affects.
-  - [ ] The new result names the new revision.
-
-## Finding keeps coming back
-
-Covers: TEST-18, LOOP-24
-
-- Given Build has fixed the finding about refunds once
-- When the verifier finds the same finding in the next revision
-- Then Build stops and asks Dana
-  - [ ] Build asks Dana how to resolve the finding.
-  - [ ] Build does not start again before Dana answers.
-
-## Builder disputes a finding
-
-Covers: TEST-18, LOOP-24
-
-- Given the verifier reports that the import should reject orders without a date
-- And Build holds that `IMPORT-2` lets the import skip them instead
-- When Build receives the finding
-- Then Build stops and asks Dana
-  - [ ] Build asks Dana whether the finding stands.
-  - [ ] Build does not change the import before Dana answers.
+- Given the builder fixed the summary after a verifier reported it
+- When a fresh verifier reports the same problem with the summary
+- Then Build stops and tells Dana
+  - [ ] The builder tells Dana what was reported and what it fixed.
+  - [ ] The builder does not start another verifier.
 
 ## Verifier finds a contract finding
 
-Covers: TEST-19, TEST-26, LOOP-21, LOOP-24
+Covers: TEST-19
 
-- Given `IMPORT-4` asks for refunds in a currency the order system does not record
-- When the verifier reports that the clause cannot reach the implementation
-- Then the work between Build and Test stops and Dana decides
-  - [ ] Build asks Dana about the finding, in the chat where it built the change.
-  - [ ] The verifier asks Dana nothing.
-  - [ ] Build does not start to fix it.
-  - [ ] `IMPORT-4` is unchanged.
+- Given the verifier reports that `IMPORT-3` cannot hold together with `IMPORT-4`
+- When the builder reads the report
+- Then the work stops and the finding goes to the owner
+  - [ ] The builder takes the finding to Dana.
+  - [ ] The builder does not change `IMPORT-3`, `IMPORT-4`, or their scenarios.
 
-## Verifier finds an intent finding
-
-Covers: TEST-19, LOOP-22, LOOP-24
-
-- Given the accepted intent limits "Import orders" to orders from one shop
-- And the verifier finds that the shop sends orders for its partner shops in the same file
-- When the verifier reports that the scope does not fit the orders the shop sends
-- Then the work between Build and Test stops and the finding goes to Plan
-  - [ ] Build asks Dana about the finding.
-  - [ ] Build does not start to fix it.
-
-## Verifier reports the result
-
-Covers: TEST-20, TEST-21, BUILD-16
-
-- Given the scenarios ran with pytest, one failed and the rest passed
-- And the verifier read `docs/import.md` against the code
-- And one agent was given the rewritten guidance
-- And the build check could not run because its server is down
-- When the verifier reports its result
-- Then the result says what was checked, how, and with what outcome
-  - [ ] The result names the revision it verified.
-  - [ ] The result lists the failed scenario as failed and the open findings.
-  - [ ] The result marks the scenarios as run, the document as reviewed by hand, and the guidance as tried on an agent.
-  - [ ] The result says the build check did not run, and why, and does not say it passed.
-
-## Test passes and Build asks for one acceptance
-
-Covers: TEST-22, TEST-26
-
-- Given the verifier's result has no open finding
-- When the verifier finishes
-- Then Dana is asked to accept Build and Test together
-  - [ ] The verifier reports the result to Build and asks Dana nothing.
-  - [ ] Build asks Dana, in the chat where it built the change, to accept Build and Test, presenting the built change, Build's evidence, and the result.
-
-## Builder does not ask for acceptance with a finding open
+## Builder asks for one acceptance after a clean report
 
 Covers: TEST-22
 
-- Given the verifier's result has a finding about refunds
-- When the verifier finishes
-- Then Dana is not asked to accept
-  - [ ] Build does not ask Dana to accept Build and Test.
-
-## Owner accepts Build and Test
-
-Covers: TEST-23, LOOP-12, LOOP-13
-
-- Given Build has asked Dana to accept Build and Test with a result that has no open finding
-- When Dana accepts in chat
-- Then one commit records the work and the acceptance
-  - [ ] The working branch gets one commit "Accept build and test: Import orders", authored by Dana.
-  - [ ] The commit holds the implementation, the documents, and `plan.md`.
-  - [ ] The commit's message holds the verification result.
-
-## Working branch moved during Test
-
-Covers: TEST-24
-
-- Given the verifier passed a revision of the change branch
-- And another change was accepted on the working branch since the change branch was made
-- When Build prepares to ask Dana to accept
-- Then the verified files are the files Dana accepts
-  - [ ] Build brings the change branch up to date with the working branch.
-  - [ ] Test verifies the updated revision before Dana is asked.
-
-## Owner accepts Build and Test with a small edit
-
-Covers: TEST-25, LOOP-11
-
-- Given Build has asked Dana to accept Build and Test for "Import orders"
-- When Dana accepts and asks to rename the summary's "Refunds" column to "Returns"
-- Then the edit is verified before it reaches the working branch
-  - [ ] Build renames the column on the change branch.
-  - [ ] A new verifier verifies the renamed column before Build asks Dana again.
-  - [ ] Nothing reaches the working branch before Dana accepts the verified revision.
+- Given a verifier reported nothing open
+- When the builder asks Dana to accept the built change
+- Then Dana sees the evidence and the report together
+  - [ ] The request holds the output of the checks and the verifier's last report.
+  - [ ] Dana is not asked to accept Test separately.

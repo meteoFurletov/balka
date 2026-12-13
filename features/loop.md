@@ -1,6 +1,6 @@
 # Carry a change through the loop
 
-Scenarios for the [Loop](../docs/behavior.md#loop) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
+Scenarios for the [Loop](../docs/behavior.md#loop) clauses. They are Markdown checklists, which `make specs` runs.
 
 ## Agent finds the loop guidance from the root
 
@@ -33,15 +33,26 @@ Covers: LOOP-6, LOOP-12, LOOP-13
   - [ ] The agent commits "Accept design: Import orders" with Alex as the commit's author.
   - [ ] Build starts without Dana accepting the spec.
 
-## Builder hands the built change to Test without acceptance
+## Builder runs Test before asking for acceptance
 
-Covers: LOOP-5, LOOP-9, TEST-3
+Covers: LOOP-3, LOOP-9, LOOP-30
 
 - Given the owner of Build has accepted `plan.md`
 - When the agent finishes the change and its checks pass
-- Then Test starts before the built change is accepted
-  - [ ] The agent starts a verifier that does not see its conversation.
-  - [ ] The agent does not ask the owner of Build to accept the built change.
+- Then Test runs inside Build before the owner is asked
+  - [ ] The agent starts a verifier without asking the owner.
+  - [ ] The agent asks the owner to accept the built change only after a verifier reports nothing open.
+  - [ ] The owner is not asked to accept Test on its own.
+
+## Owner accepts with a small edit
+
+Covers: LOOP-11
+
+- Given the agent has asked Dana to accept the built change for "Import orders"
+- When Dana accepts it on condition that the summary's heading says "Imported" instead of "Done"
+- Then the agent applies the edit and commits without asking again
+  - [ ] The summary's heading says "Imported".
+  - [ ] The agent commits "Accept build: Import orders" without asking Dana again.
 
 ## Intent's owner accepts the whole change
 
@@ -98,7 +109,7 @@ Covers: LOOP-21, LOOP-23, LOOP-24
 Covers: LOOP-27
 
 - Given an accepted spec states that the change does not affect how the project is deployed or maintained
-- And the owner has accepted Build and Test
+- And the owner has accepted the built change
 - When Deploy and Maintain start
 - Then each stage records that nothing in its procedures changes
   - [ ] Each records that the change affects nothing in its procedures.
@@ -117,13 +128,13 @@ Covers: LOOP-9, LOOP-28, LOOP-29
 
 ## Owner sends a built change back without a fix
 
-Covers: LOOP-28, LOOP-29, TEST-25
+Covers: LOOP-28, LOOP-29, TEST-22
 
-- Given the agent has asked Dana to accept Build and Test for "Import orders"
+- Given the agent has asked Dana to accept the built change for "Import orders"
 - When Dana says the import summary is hard to read and does not say how to fix it
 - Then the agent finds the fix itself, and Build continues instead of ending in a rejection
   - [ ] The agent revises the summary without asking Dana how to fix it.
-  - [ ] Test verifies the revised summary before the agent asks Dana to accept again.
+  - [ ] A fresh verifier reports nothing open on the revised summary before the agent asks Dana to accept again.
   - [ ] The agent makes no rejection commit.
 
 ## Builder finds that the scope is wrong

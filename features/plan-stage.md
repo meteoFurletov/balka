@@ -1,6 +1,6 @@
 # Capture and accept a change's intent
 
-Scenarios for the [Plan stage](../docs/behavior.md#plan-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
+Scenarios for the [Plan stage](../docs/behavior.md#plan-stage) clauses. They are Markdown checklists, which `make specs` runs.
 
 ## Agent finds the Plan guidance from the root
 

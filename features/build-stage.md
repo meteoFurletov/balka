@@ -1,6 +1,6 @@
 # Plan and build a change against the contract
 
-Scenarios for the [Build stage](../docs/behavior.md#build-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
+Scenarios for the [Build stage](../docs/behavior.md#build-stage) clauses. They are Markdown checklists, which `make specs` runs.
 
 Most scenarios here describe a project that imports orders, whose contract has a feature "Order import" with clauses `IMPORT-1` to `IMPORT-4`. Dana owns the change "Import orders" in `balka/013-import-orders` and its Build stage.
 
@@ -87,18 +87,6 @@ Covers: BUILD-10
   - [ ] "Dana imports a returned order" passes.
   - [ ] The project's applicable build, test, and lint checks pass.
 
-## Builder walks through the scenarios without a runner
-
-Covers: BUILD-11
-
-- Given the project has no scenario runner
-- And one expectation of a new scenario needs a mail server the builder cannot reach
-- When the builder checks the built change
-- Then the record shows what was checked by hand and what was not
-  - [ ] The record lists the expectations the builder checked.
-  - [ ] The record lists the expectation about the mail server as unchecked.
-  - [ ] The record does not say the scenarios ran.
-
 ## Builder has passing unit tests and a scenario that did not run
 
 Covers: BUILD-12
@@ -134,25 +122,25 @@ Covers: BUILD-14
 
 Covers: BUILD-15, BUILD-16
 
-- Given the project has no scenario runner
-- And the lint check passes
-- And the builder walked through the new scenario by hand
+- Given `make specs` and `make lint` pass
 - And the build check cannot run because its server is down
 - When the builder records its evidence
 - Then the evidence shows what each check showed
-  - [ ] The evidence lists the checks that ran and their results.
-  - [ ] The evidence says the new scenario was walked through by hand.
+  - [ ] The evidence holds the output of `make specs` and `make lint`.
   - [ ] The evidence says the build check did not run, and why, and does not say it passed.
 
-## Builder leaves the evidence for Test
+## Builder records the evidence and the verifier's report
 
 Covers: BUILD-19
 
 - Given the lint check passed and the build check could not run
-- When the builder hands the built change to Test
-- Then Test can read the evidence without the conversation
-  - [ ] `plan.md` says the lint check passed.
+- And the last verifier reported nothing open
+- When Dana accepts the built change
+- Then the acceptance commit holds the evidence and the report
+  - [ ] `plan.md` holds the output of the lint check.
   - [ ] `plan.md` says the build check did not run, and why.
+  - [ ] `plan.md` holds the verifier's last report.
+  - [ ] The acceptance commit holds `plan.md`.
 
 ## Builder's checks pass without verifying the change
 
@@ -162,4 +150,4 @@ Covers: BUILD-17
 - When Build's own checks pass
 - Then the change still needs independent verification
   - [ ] The agent does not call the change verified.
-  - [ ] The change goes to Test.
+  - [ ] The agent starts a verifier.
