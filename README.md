@@ -7,6 +7,7 @@ Balka is a harness-independent development process for AI agents, based on Anthr
 - [`docs/piecemeal-growth.md`](docs/piecemeal-growth.md): designing for present needs.
 - [`docs/behavior.md`](docs/behavior.md): the behavior contract, Balka's accepted requirements as clauses.
 - [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md): how a change moves through the loop and who accepts each stage.
+- [`docs/deploy.md`](docs/deploy.md): how Balka's changes are delivered.
 
 ## Development
 

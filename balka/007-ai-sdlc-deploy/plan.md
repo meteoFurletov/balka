@@ -91,4 +91,96 @@ Nothing here is executed by a runner.
 
 ## Departures
 
+- **Root `AGENTS.md`, "Where to start".** The route "Delivering a change" is placed after "Verifying a change", in the loop's order. The plan did not say where.
+- **`docs/loop/deploy-stage.md`.** "The revision" and "Delivering" are separate sections, and the section on the procedure says to read it before delivering. The content is the plan's.
+
 ## Evidence
+
+Build's own checks, on 2026-12-13. Balka has no scenario runner: **no scenario was run**.
+
+### Scenarios walked through by hand
+
+Each expectation was compared with what the guidance tells the agent to do. This shows that the guidance says it, not that an agent does it.
+
+All 34 expectations of the 14 scenarios in `features/deploy-stage.md` were checked against the guidance:
+
+- "Agent finds the Deploy guidance from the root": root `AGENTS.md`, "Delivering a change".
+- "Agent finds how to deliver to a target": "The delivery procedure" in `docs/loop/deploy-stage.md` says what a procedure names. The scenario's project is an example and has no `docs/deploy.md` to read; Balka's `docs/deploy.md` was read instead and names the command, the check, the rollback, and that `1.0` needs no release authorization.
+- "Agent delivers to an open target without the owner" and "Agent delivers a change that leaves the procedure as it is": the opening, "The revision", and "Delivering"; `docs/loop/AGENTS.md` names no `Accept deploy` step.
+- "Agent records a delivery that worked": "Checking and recording".
+- "Agent finds the change altered after Build": "The revision".
+- "Agent stops at the release gate", "Release manager authorizes the release", and "Agent brings a new revision to the release gate": "The release gate".
+- "Agent's delivery fails", "Agent cannot check a delivery", and "Agent lacks the access a delivery needs": "When a delivery fails or cannot be checked".
+- "Agent ends Deploy and starts Maintain": "Ending Deploy", and "Starting the next stage" in `docs/loop/AGENTS.md`.
+- "Agent delivers a change to Balka": `docs/deploy.md`.
+
+The changed scenarios:
+
+- "Maintain records a change that does not affect maintenance" in `features/loop.md`: both expectations checked against "Delivery and maintenance" in `docs/loop/AGENTS.md`.
+- "Fresh agent tells an accepted intent from built guidance" in `features/project-knowledge.md`: its Given holds, since `docs/product.md` and `docs/loop/AGENTS.md` say Maintain has no document. Its expectations describe a fresh agent's answer and were not exercised: unchecked.
+
+### Checks that ran
+
+- `git diff --check`: no output.
+- Relative links and their anchors in root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/deploy.md`, `docs/loop/AGENTS.md`, `docs/loop/deploy-stage.md`, and this plan, with a throwaway script: 107 links checked, 0 broken.
+- Coverage, with `grep`: each of DEPLOY-1 to DEPLOY-18 is a clause in `docs/behavior.md` and is in a `Covers` line of `features/deploy-stage.md`; every ID in those `Covers` lines is a clause. LOOP-5, LOOP-7, and LOOP-12 are covered in `features/deploy-stage.md` and `features/loop.md`; LOOP-10 and LOOP-27 in `features/loop.md`.
+- The route: root `AGENTS.md`, "Delivering a change", links to `docs/loop/deploy-stage.md` and `docs/deploy.md`, and both exist.
+- A search of root `AGENTS.md`, `README.md`, and `docs/` for "Accept deploy", "Deploy and Maintain", and "acceptance commit": no remaining statement that Deploy is accepted or has no guidance. The copy of the playbook was left out of the search.
+- The check in `docs/deploy.md`, in a clone that does not track `1.0`:
+
+```
+$ git fetch origin 1.0:refs/remotes/origin/1.0
+From https://github.com/meteoFurletov/balka
+   981f560..86d579b  1.0        -> origin/1.0
+$ git branch -r --contains 86d579b
+  origin/1.0
+$ git branch -r --contains 90f575a
+  origin/HEAD -> origin/main
+  origin/main
+```
+
+`86d579b` is this change's `Accept plan` commit, pushed to `1.0`. `90f575a` is only on `main`.
+
+### Checks that could not run
+
+- The scenarios, by a runner: Balka has none.
+- The delivery, the `Deliver` commit, the rollback, and the handoff to Maintain: they first run in this change's own Deploy, after the built change is accepted.
+- Whether a fresh agent follows the new guidance as written: not exercised.
+
+### Verifier's last report
+
+A verifier in a fresh context, given `docs/loop/verifier.md` and `balka/007-ai-sdlc-deploy`, on 2026-12-13. It was the first round. It changed no files in the repository.
+
+**What it ran and saw**
+
+- `git diff --check`: no output.
+- Links and anchors, with its own script over the changed files and the neighboring loop guidance and feature files: 151 links, 0 broken.
+- Coverage, with `grep`: each of DEPLOY-1 to DEPLOY-18 is a clause and is in a `Covers` line of `features/deploy-stage.md`; every ID in those lines is a clause; LOOP-5, LOOP-7, and LOOP-12 are covered in `features/deploy-stage.md` and `features/loop.md`, LOOP-10 and LOOP-27 in `features/loop.md`.
+- A search of root `AGENTS.md`, `README.md`, and `docs/`, without the playbook: no remaining statement that Deploy is accepted, has an acceptance commit, or has no guidance.
+- The check in `docs/deploy.md`, in this clone: it listed `origin/1.0` for `86d579b` and not for `90f575a`.
+- In a scratch origin and a clone that tracks only `main`: a plain `git fetch origin 1.0` left `origin/1.0` unset and the check listed nothing; the fetch from `docs/deploy.md` made the check list `origin/1.0`. There too, `git log -1 --grep "Accept build: <title>"` found the commit, `git commit --allow-empty` made a `Deliver` commit that changes no files and pushed, and a `git revert` pushed without a force-push.
+
+**Route and claims**
+
+- The route from root `AGENTS.md`, "Delivering a change", reaches `docs/loop/deploy-stage.md` and then `docs/deploy.md`.
+- Each claim in the changed documents matches its clause: `docs/loop/deploy-stage.md` with DEPLOY-2 to DEPLOY-4 and DEPLOY-6 to DEPLOY-18, `docs/deploy.md` with DEPLOY-5, and `docs/loop/AGENTS.md` with LOOP-5, LOOP-7, LOOP-10, LOOP-12, LOOP-27, and DEPLOY-15.
+- Every item under "Files that change" is present as described, and the two departures are accurate.
+
+**Scenarios, walked through by hand and not run**
+
+- All 14 scenarios and 34 expectations in `features/deploy-stage.md`: the guidance tells the agent to do what each expectation checks.
+- "Maintain records a change that does not affect maintenance": both expectations match.
+- "Fresh agent tells an accepted intent from built guidance": its Given holds; its expectations were not exercised.
+
+**Behavior that does not match the plan:** none.
+
+**Findings for Design or Plan:** none. One note it did not count as a finding: DEPLOY-15 cites LOOP-19, which hands the owner a task to paste when the harness cannot start a chat, and also says the owner is told nothing about a delivery that worked. The guidance repeats both.
+
+**Unverified**
+
+- The scenarios, by a runner.
+- A real delivery of this change: the push, the first `Deliver` commit, a rollback at the origin, and the handoff to Maintain.
+- Whether a fresh agent follows the guidance as written.
+- This plan's figure of 107 links, since it checked a different set of files.
+
+It ended: "Nothing open."
