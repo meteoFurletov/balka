@@ -8,16 +8,16 @@ How a change moves through the stages, who accepts each one, and where findings 
 
 - **LOOP-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/AGENTS.md` for any work on a change.
 - **LOOP-2.** `docs/loop/AGENTS.md` links to the document of each stage that has one. For a stage without one, it says to follow `docs/loop/AGENTS.md` and root `AGENTS.md`.
-- **LOOP-3.** A change moves through six stages in this order: Plan, Design, Build, Test, Deploy, and Maintain. Test runs inside Build, as LOOP-30 says.
+- **LOOP-3.** A change moves through six stages in this order: Plan, Design, Build, Test, Deploy, and Maintain.
 - **LOOP-4.** The loop guidance names what each stage produces.
 - **LOOP-5.** A change moves to the next stage only once its current stage is accepted.
 - **LOOP-6.** Each stage has one owner: the intent's owner, unless the intent's owner names someone else for that stage.
 - **LOOP-7.** A stage ends only when its owner accepts it by an explicit decision in chat.
 - **LOOP-8.** Drafts, silence, and answers to individual questions are not acceptance.
-- **LOOP-9.** Build is accepted twice: its plan before implementation, and the built change once the verifier reports nothing open, as TEST-22 says.
+- **LOOP-9.** Build is accepted twice: its plan before implementation, and the built change after it.
 - **LOOP-10.** Once the stages a change needs are accepted, the intent's owner accepts the change as a whole.
 - **LOOP-11.** If an owner accepts with a small edit, such as a word or a string, the agent applies it and commits. For a larger edit, the agent shows the result and asks again.
-- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` for Build's plan, `build` for the built change, `deploy` or `maintain` for the later stages, and `change` for the change as a whole.
+- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, `test`, `deploy`, or `maintain` for the later stages, and `change` for the change as a whole.
 - **LOOP-13.** The author of an acceptance commit is the person who accepted.
 - **LOOP-14.** If the commit or the push fails, the agent reports it and does not move on.
 - **LOOP-15.** If the owner accepts and says to wait, the agent commits and does not start the next stage.
@@ -25,17 +25,16 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-17.** The next stage reads the accepted artifacts from the repository, not the previous conversation.
 - **LOOP-18.** The agent tells the owner where the next stage is running, then stops.
 - **LOOP-19.** If the harness cannot start a new chat, the agent gives the owner the task to paste into one.
-- **LOOP-20.** Implementation findings return to Build, which fixes them and runs a fresh verifier, as TEST-16 says.
+- **LOOP-20.** Implementation findings return to Build, and then to Test.
 - **LOOP-21.** Any change to an accepted clause or scenario, including one a finding calls for, goes back to Design and its owner. Until Design changes it, the clause or scenario stays as accepted.
 - **LOOP-22.** A finding that changes the problem, the outcome, or the scope goes back to Plan.
-- **LOOP-23.** When a finding goes back to Design or Plan, the agent starts that stage in a new chat with the findings and their evidence in its task. It does not commit the findings.
+- **LOOP-23.** The agent commits the findings, then starts the earlier stage in a new chat with the findings in its task.
 - **LOOP-24.** When a stage needs a decision only an owner can make, the agent asks in chat and waits. It does not guess to keep moving.
 - **LOOP-25.** The spec states whether the change affects how the project is deployed or maintained.
 - **LOOP-26.** `plan.md` names what changes in the project's deployment and maintenance procedures, or says why nothing does.
 - **LOOP-27.** When a change affects neither deployment nor maintenance, Deploy and Maintain each record that, and each stage's owner accepts it.
 - **LOOP-28.** Only an intent is rejected, as PLAN-18 says. The work of every other stage, including Build's plan and built change, is accepted or worked on further.
 - **LOOP-29.** When the owner sends work back, they say what is wrong and, if they choose, how to fix it. The agent revises the work, working out the fix itself when the owner gives none, and asks again.
-- **LOOP-30.** Test runs inside Build, without the owner. The owner's acceptance of the built change ends Test as well as Build, so Test has no owner or acceptance of its own.
 
 ## Plan stage
 
@@ -79,14 +78,16 @@ How Design agrees on the vocabulary, the clauses, and the scenarios before any c
 - **DESIGN-10.** A scenario is both readable and executable as written. There is no separate scenario text and no step code.
 - **DESIGN-11.** A scenario has a name with the actor and the action, `Given`, exactly one `When`, a `Then` that states the promise, the IDs of the clauses it covers, and the expectations that check its `Then`.
 - **DESIGN-12.** A scenario's expectations assert only what proves its `Then`, so behavior a change adds gets new scenarios instead of breaking accepted ones.
-- **DESIGN-13.** The project's runner rejects a scenario that covers an unknown clause ID, and lists the clauses that no scenario covers.
+- **DESIGN-13.** Where the project's runner can, it rejects a scenario that covers an unknown clause ID, and it lists the clauses that no scenario covers.
+- **DESIGN-14.** A project without a runner writes its scenarios in the same shape, as a Markdown checklist.
+- **DESIGN-15.** In a project without a runner, the spec says that its scenarios have not been run.
 - **DESIGN-16.** Design edits `docs/product.md`, `docs/behavior.md`, and `features/` directly. The change's spec holds no copies of clauses or scenarios.
 - **DESIGN-17.** The spec links to the intent and to each clause and scenario the change adds, changes, or retires.
 - **DESIGN-18.** For each clause or scenario the change changes or retires, the spec says why.
 - **DESIGN-19.** The spec names the scenarios that cover behavior the change keeps.
 - **DESIGN-20.** When behavior the change must keep has no scenario, the agent reports the missing coverage to the owner. It does not invent a scenario to fill the gap.
 - **DESIGN-21.** The spec holds the design that Build plans against.
-- **DESIGN-22.** The agent runs the new scenarios before asking for acceptance, and shows that each fails because the behavior is missing, not because of a setup error.
+- **DESIGN-22.** Where there is a runner, the agent runs the new scenarios before asking for acceptance, and shows that each fails because the behavior is missing, not because of a setup error.
 - **DESIGN-23.** A new scenario that already passes is listed for the owner with the reason it passes.
 - **DESIGN-24.** Scenarios that fail on purpose do not break the project's shared checks before Build makes them pass. The project chooses how, for example a separate branch or an "expected to fail" marker.
 - **DESIGN-25.** Before asking for acceptance, an agent with no prior context compares the intent with the changed clauses and scenarios, and reports requirements that are missing or were added without being asked for.
@@ -109,64 +110,16 @@ How Build agrees on a plan with its owner, then makes the change against the acc
 - **BUILD-7.** When a change adds or changes no scenarios, the plan says so.
 - **BUILD-8.** The agent asks for acceptance of the plan only once another agent could implement it without the conversation.
 - **BUILD-9.** When the project's documents name a reviewer that a plan needs, the owner consults them. The agent's request for acceptance names that reviewer.
-- **BUILD-10.** The agent implements the plan, starting from the new scenarios that fail because the behavior is missing, until the scenarios and the project's other applicable checks pass. BUILD-16 covers a check that cannot run.
+- **BUILD-10.** The agent implements the plan until the project's applicable build, test, and lint checks pass. Where there is a runner, Build starts from the new scenarios that fail because the behavior is missing, and the scenarios must pass too. BUILD-16 covers a check that cannot run.
+- **BUILD-11.** Without a runner, the agent walks through the scenarios by hand and records which expectations it checked and which remain unchecked. It does not claim that the scenarios ran.
 - **BUILD-12.** Passing unit tests do not replace scenario evidence.
 - **BUILD-13.** When a clause or a scenario is wrong, missing, or cannot reach the implementation, the agent stops and returns the finding to Design, as LOOP-21 and LOOP-23 say. It does not work around it.
 - **BUILD-14.** The agent records in `plan.md` where and why the work departed from the plan. Work that would go beyond the accepted intent or spec is not a departure: it returns to Plan or Design.
-- **BUILD-15.** Build's evidence is the output of the checks that ran, and names the checks that could not run and why.
+- **BUILD-15.** The request to accept the built change presents the checks that ran and their results, the scenarios walked through by hand, and the checks that could not run and why.
 - **BUILD-16.** A blocked or unrun check is reported as such, never as passed.
-- **BUILD-17.** Build's own checks do not make the built change verified. It is verified only when a verifier reports nothing open.
+- **BUILD-17.** Neither Build's own checks nor the owner's acceptance makes the built change verified. Test verifies it independently.
 - **BUILD-18.** Once the plan is accepted, Build continues with the implementation in the same chat, unless the owner says to wait. Accepting the plan does not end the stage, so LOOP-16 does not apply.
-- **BUILD-19.** Build records its evidence and the verifier's last report in `plan.md`, and the commit that accepts the built change holds them.
-
-## Test stage
-
-How Build checks its own work as it goes, and how a verifier in a fresh context checks it before the owner sees it. Test runs inside Build. Scenarios: [`features/test-stage.md`](../features/test-stage.md).
-
-- **TEST-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/test-stage.md` for verifying a change.
-- **TEST-27.** Every project provides `make specs`, which runs all its scenarios.
-- **TEST-28.** Every project provides `make deploy`, which runs the app on the agent's machine or in a sandbox. Agents in Build and Test never use the app in production.
-- **TEST-29.** Every project provides `make lint`, which checks the code and the documents.
-- **TEST-30.** A project with a user interface gives its agents a browser or screenshot tool.
-- **TEST-31.** The project's documents name each tool TEST-27 to TEST-30 list once, with an example of a healthy result.
-- **TEST-32.** When a tool is missing, the agent says what it could not check, as BUILD-16 says.
-- **TEST-33.** Every project runs its scenarios with a runner. There is no path for a project without one.
-- **TEST-34.** `docs/loop/test-stage.md` helps a project choose a runner that meets DESIGN-13 and RUN-1 to RUN-3.
-- **TEST-35.** While building, the agent runs the checks, uses the app through `make deploy`, and fixes what fails, as many times as the work needs.
-- **TEST-36.** Before reporting the work complete, Build runs the checks and shows their output.
-- **TEST-37.** When a check fails, Build fixes the code, not the check.
-- **TEST-38.** For a user interface, Build takes a screenshot, compares it with the accepted design, and adjusts the implementation until they match.
-- **TEST-39.** A change that touches a scenario or a check while fixing the code that check tests is a finding, not a fix.
-- **TEST-3.** When Build believes the work is done, it starts a verifier in a fresh context, as a subagent, a separate session, or a separate run, as the harness allows. Every built change has one before the owner is asked to accept it.
-- **TEST-4.** The verifier does not see Build's conversation.
-- **TEST-5.** The verifier reads the change's accepted intent, spec, and plan, and the change as Build left it.
-- **TEST-40.** The verifier uses the same tools as Build: it runs the checks and the app, and exercises the changed behavior and the nearest neighboring flows.
-- **TEST-41.** The verifier works out what to check from the change. Its definition gives it no further scope.
-- **TEST-15.** The verifier fixes nothing and changes no files.
-- **TEST-20.** The verifier reports what it ran, what it saw, and each behavior that does not match the plan.
-- **TEST-42.** The verifier is defined once, in `docs/loop/verifier.md`, and Build gives that definition to every verifier it starts, whatever runs the agents.
-- **TEST-16.** Build fixes the implementation findings the verifier reports and starts a fresh verifier on the fixed work, until a verifier reports nothing open.
-- **TEST-18.** If a fresh verifier reports a problem that Build has already fixed, Build stops and tells the owner what was reported and what it fixed. It does not start another verifier.
-- **TEST-19.** A contract finding or an intent finding stops the work, and Build takes it to the owner, as LOOP-21, LOOP-22, and LOOP-24 say.
-- **TEST-26.** The owner does not manage the verifier or the rounds between Build and the verifier. The verifier asks the owner nothing.
-- **TEST-22.** When a verifier reports nothing open, Build asks the owner to accept the built change, presenting Build's evidence and the verifier's last report. Build does not ask before.
-
-## Scenario runner
-
-How a project's runner executes its scenarios and reports them. Scenarios: [`features/scenario-runner.md`](../features/scenario-runner.md).
-
-- **RUN-1.** A project's runner executes its scenario files as written. Where the scenarios are code, as in most software, the runner runs them as tests.
-- **RUN-2.** The runner reports each scenario as passed, failed, or not run because of an error in its setup.
-- **RUN-3.** For a failed scenario, the runner reports each expectation that was not met.
-
-## Continuous evals
-
-How a project tests the configuration that steers its agents. Scenarios: [`features/continuous-evals.md`](../features/continuous-evals.md).
-
-- **EVAL-1.** A project whose agents are steered by configuration keeps an eval suite: real tasks, each with its accepted outcome.
-- **EVAL-2.** CI runs the eval suite on every change to the agent configuration and on a schedule.
-- **EVAL-3.** A change that lowers the suite's pass rate is reviewed before it merges. It does not merge without that review.
-- **EVAL-4.** Each incident adds a task to the eval suite, and the task stays.
+- **BUILD-19.** Build records the evidence BUILD-15 names in `plan.md`, so that Test can read it from the repository.
 
 ## Project knowledge
 

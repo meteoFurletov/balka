@@ -1,6 +1,6 @@
 # Find project knowledge from the repository root
 
-Scenarios for the [Project knowledge](../docs/behavior.md#project-knowledge) clauses. They are Markdown checklists, which `make specs` runs.
+Scenarios for the [Project knowledge](../docs/behavior.md#project-knowledge) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
 ## Fresh agent looks up a term from `AGENTS.md`
 

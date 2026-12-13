@@ -1,6 +1,6 @@
 # Agree on the behavior contract and its scenarios
 
-Scenarios for the [Design stage](../docs/behavior.md#design-stage) clauses. They are Markdown checklists, which `make specs` runs.
+Scenarios for the [Design stage](../docs/behavior.md#design-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
 Most scenarios here describe a project that imports orders, whose contract has a feature "Order import" with clauses `IMPORT-1` to `IMPORT-3`. Dana owns the change "Import orders" and its Design stage.
 
@@ -131,6 +131,16 @@ Covers: DESIGN-13
 - Then the run reports both coverage problems
   - [ ] The run rejects the scenario that covers `IMPORT-9`.
   - [ ] The run lists `IMPORT-1` as covered by no scenario.
+
+## Agent writes scenarios as a checklist without a runner
+
+Covers: DESIGN-14, DESIGN-15
+
+- Given the project has no scenario runner
+- When the agent writes the scenarios for a change
+- Then the scenarios are a checklist that nobody has run
+  - [ ] Each scenario is a Markdown checklist in its feature's file in `features/`, with the parts DESIGN-11 names.
+  - [ ] The spec says the scenarios have not been run.
 
 ## Agent links the spec to the contract
 
