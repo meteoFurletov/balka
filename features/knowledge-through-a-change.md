@@ -50,9 +50,9 @@ Covers: KEEP-7
 - Given the guidance says the service starts with "make run"
 - And the verifier's environment cannot start the service
 - When the verifier reviews the change
-- Then the result marks the check as unverified
-  - [ ] The verification result lists "make run" as unverified.
-  - [ ] The verification result does not say the service starts.
+- Then the verifier's report marks the check as unverified
+  - [ ] The verifier's report lists "make run" as unverified.
+  - [ ] The verifier's report does not say the service starts.
 
 ## Agent reports a contradiction with an accepted scenario
 

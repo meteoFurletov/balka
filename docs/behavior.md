@@ -17,7 +17,7 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-9.** Build is accepted twice: its plan before implementation, and the built change after it.
 - **LOOP-10.** Once the stages a change needs are accepted, the intent's owner accepts the change as a whole.
 - **LOOP-11.** If an owner accepts with a small edit, such as a word or a string, the agent applies it and commits. For a larger edit, the agent shows the result and asks again.
-- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, `test`, `deploy`, or `maintain` for the later stages, and `change` for the change as a whole.
+- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, `deploy` or `maintain` for the later stages, and `change` for the change as a whole.
 - **LOOP-13.** The author of an acceptance commit is the person who accepted.
 - **LOOP-14.** If the commit or the push fails, the agent reports it and does not move on.
 - **LOOP-15.** If the owner accepts and says to wait, the agent commits and does not start the next stage.
@@ -25,7 +25,7 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-17.** The next stage reads the accepted artifacts from the repository, not the previous conversation.
 - **LOOP-18.** The agent tells the owner where the next stage is running, then stops.
 - **LOOP-19.** If the harness cannot start a new chat, the agent gives the owner the task to paste into one.
-- **LOOP-20.** Implementation findings return to Build, and then to Test.
+- **LOOP-20.** Implementation findings return to Build, which fixes them and has the fixed work verified again, as TEST-16 says.
 - **LOOP-21.** Any change to an accepted clause or scenario, including one a finding calls for, goes back to Design and its owner. Until Design changes it, the clause or scenario stays as accepted.
 - **LOOP-22.** A finding that changes the problem, the outcome, or the scope goes back to Plan.
 - **LOOP-23.** The agent commits the findings, then starts the earlier stage in a new chat with the findings in its task.
@@ -35,6 +35,7 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-27.** When a change affects neither deployment nor maintenance, Deploy and Maintain each record that, and each stage's owner accepts it.
 - **LOOP-28.** Only an intent is rejected, as PLAN-18 says. The work of every other stage, including Build's plan and built change, is accepted or worked on further.
 - **LOOP-29.** When the owner sends work back, they say what is wrong and, if they choose, how to fix it. The agent revises the work, working out the fix itself when the owner gives none, and asks again.
+- **LOOP-30.** Test runs inside Build, and Build's owner is its owner. The acceptance of the built change ends Test as well as Build, so Test has no acceptance of its own, and the next stage is Deploy.
 
 ## Plan stage
 
@@ -115,11 +116,32 @@ How Build agrees on a plan with its owner, then makes the change against the acc
 - **BUILD-12.** Passing unit tests do not replace scenario evidence.
 - **BUILD-13.** When a clause or a scenario is wrong, missing, or cannot reach the implementation, the agent stops and returns the finding to Design, as LOOP-21 and LOOP-23 say. It does not work around it.
 - **BUILD-14.** The agent records in `plan.md` where and why the work departed from the plan. Work that would go beyond the accepted intent or spec is not a departure: it returns to Plan or Design.
-- **BUILD-15.** The request to accept the built change presents the checks that ran and their results, the scenarios walked through by hand, and the checks that could not run and why.
+- **BUILD-15.** The request to accept the built change presents the checks that ran and their output, the scenarios walked through by hand, and the checks that could not run and why.
 - **BUILD-16.** A blocked or unrun check is reported as such, never as passed.
-- **BUILD-17.** Neither Build's own checks nor the owner's acceptance makes the built change verified. Test verifies it independently.
+- **BUILD-17.** Neither Build's own checks nor the owner's acceptance makes the built change verified. It is verified only when a verifier reports nothing open, as TEST-16 says.
 - **BUILD-18.** Once the plan is accepted, Build continues with the implementation in the same chat, unless the owner says to wait. Accepting the plan does not end the stage, so LOOP-16 does not apply.
-- **BUILD-19.** Build records the evidence BUILD-15 names in `plan.md`, so that Test can read it from the repository.
+- **BUILD-19.** Build records in `plan.md` the evidence BUILD-15 names and the verifier's last report, so the change's record holds what the owner accepted.
+
+## Test stage
+
+How Build checks its own work as it goes, and how a verifier in a fresh context checks it before the owner sees it. Test runs inside Build, as LOOP-30 says. Scenarios: [`features/test-stage.md`](../features/test-stage.md).
+
+- **TEST-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/test-stage.md` for verifying a change.
+- **TEST-35.** While building, Build runs the project's checks and fixes what fails, as many times as the work needs.
+- **TEST-37.** When a check fails, Build fixes the code, not the check: it does not weaken, skip, or remove the check to make it pass. BUILD-12 and BUILD-13 cover a unit test or a scenario that is itself wrong.
+- **TEST-3.** Once Build's checks pass and it believes the work is done, it starts a verifier in a fresh context: a subagent, a separate session, or a separate run, as the harness allows. Every built change has a verifier before the owner is asked to accept it.
+- **TEST-4.** The verifier does not see Build's conversation.
+- **TEST-5.** The verifier reads the change's accepted intent, spec, and plan, and the change as Build left it.
+- **TEST-40.** The verifier exercises the changed behavior and the nearest neighboring flows with the checks the project has.
+- **TEST-41.** The verifier works out what to check from the change. Beyond KEEP-5 to KEEP-7 for the documents it checks, its definition gives it no further scope.
+- **TEST-15.** The verifier fixes nothing and changes no files in the repository.
+- **TEST-20.** The verifier reports what it ran, what it saw, and each behavior that does not match the plan.
+- **TEST-42.** The verifier is defined once, in `docs/loop/verifier.md`, and Build gives that definition to every verifier it starts, whatever runs the agents.
+- **TEST-16.** Build fixes the implementation findings a verifier reports, then starts a fresh verifier on the fixed work, until a verifier reports nothing open.
+- **TEST-18.** If a fresh verifier reports a problem that Build has already fixed, Build stops and tells the owner what was reported and what it fixed. It does not start another verifier or ask for acceptance.
+- **TEST-19.** When a verifier reports that a clause or a scenario is wrong, or that the problem, the outcome, or the scope must change, Build does not fix it. It stops and returns the finding to Design or Plan, as BUILD-13 and LOOP-21 to LOOP-23 say.
+- **TEST-26.** The owner does not manage the verifier or the rounds between Build and the verifier. The verifier asks the owner nothing.
+- **TEST-22.** Build asks the owner to accept the built change only once a verifier reports nothing open. The request presents Build's evidence and the verifier's last report.
 
 ## Project knowledge
 

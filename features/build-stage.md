@@ -140,26 +140,29 @@ Covers: BUILD-15, BUILD-16
 - And the build check cannot run because its server is down
 - When the builder asks Dana to accept the built change
 - Then Dana sees what each check showed
-  - [ ] The request lists the checks that ran and their results.
+  - [ ] The request lists the checks that ran and their output.
   - [ ] The request says the new scenario was walked through by hand.
   - [ ] The request says the build check did not run, and why, and does not say it passed.
 
-## Builder leaves the evidence for Test
+## Builder records the evidence and the verifier's report
 
 Covers: BUILD-19
 
 - Given the lint check passed and the build check could not run
+- And the last verifier reported nothing open
 - When the builder commits the built change Dana accepted
-- Then Test can read the evidence without the conversation
+- Then the change's record holds what Dana accepted
   - [ ] `plan.md` says the lint check passed.
   - [ ] `plan.md` says the build check did not run, and why.
+  - [ ] `plan.md` holds the last verifier's report.
 
-## Owner accepts a built change that is not yet verified
+## Builder's checks pass before a verifier has run
 
 Covers: BUILD-17
 
-- Given Build's own checks pass and the agent has asked Dana to accept the built change
-- When Dana accepts it
-- Then the change still needs independent verification
-  - [ ] The agent does not call the change verified.
-  - [ ] The change goes to Test.
+- Given Build's own checks pass on the change "Import orders"
+- And no verifier has run on it
+- When the builder reports on the state of the change
+- Then the change is not yet verified
+  - [ ] The builder does not call the change verified.
+  - [ ] The builder does not offer its own checks as verification.

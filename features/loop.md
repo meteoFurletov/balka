@@ -38,10 +38,11 @@ Covers: LOOP-6, LOOP-12, LOOP-13
 Covers: LOOP-5, LOOP-9
 
 - Given the owner of Build has accepted `plan.md`
-- When the agent finishes the change and its checks pass
+- And the agent has finished the change, its checks pass, and a verifier has reported nothing open
+- When the agent reports the built change to the owner of Build
 - Then Build needs a second acceptance
   - [ ] The agent asks the owner of Build to accept the built change.
-  - [ ] Test does not start before that acceptance.
+  - [ ] Deploy does not start before that acceptance.
 
 ## Intent's owner accepts the whole change
 
@@ -86,7 +87,7 @@ Covers: LOOP-15
 Covers: LOOP-21, LOOP-23, LOOP-24
 
 - Given an accepted scenario says a repeated reservation records no new event
-- And Test finds that the intent requires every reservation to be recorded
+- And a verifier finds that the intent requires every reservation to be recorded
 - When the verifier reports the finding
 - Then the finding goes back to Design
   - [ ] The scenario is unchanged.
@@ -98,7 +99,7 @@ Covers: LOOP-21, LOOP-23, LOOP-24
 Covers: LOOP-27
 
 - Given an accepted spec states that the change does not affect how the project is deployed or maintained
-- And the owner has accepted Test
+- And the owner has accepted the built change
 - When Deploy and Maintain start
 - Then each stage records that nothing in its procedures changes
   - [ ] Each records that the change affects nothing in its procedures.
@@ -124,7 +125,7 @@ Covers: LOOP-5, LOOP-28, LOOP-29
 - Then the agent finds the fix itself, and Build continues instead of ending in a rejection
   - [ ] The agent revises the summary without asking Dana how to fix it, and asks Dana to accept the result.
   - [ ] The agent makes no rejection commit.
-  - [ ] Test does not start.
+  - [ ] Deploy does not start.
 
 ## Builder finds that the scope is wrong
 
@@ -147,3 +148,15 @@ Covers: LOOP-26
 - Then the plan covers the procedures that change
   - [ ] `plan.md` names the nightly job as a change to the procedure in `docs/deploy.md`.
   - [ ] `plan.md` names what changes in the maintenance procedures, or says why nothing does.
+
+## Owner accepts the built change and Test ends with it
+
+Covers: LOOP-12, LOOP-16, LOOP-30
+
+- Given Dana owns the change "Import orders" and its Build stage
+- And a verifier has reported nothing open on the built change
+- When Dana accepts the built change
+- Then Build and Test end with one acceptance, and Deploy is next
+  - [ ] The agent commits "Accept build: Import orders" with Dana as the commit's author.
+  - [ ] The agent makes no "Accept test" commit and does not ask Dana to accept Test.
+  - [ ] The agent starts Deploy, not Test, as the next stage.

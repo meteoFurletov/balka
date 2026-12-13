@@ -43,7 +43,7 @@ Covers: KNOW-7
 - Given the project's Makefile has a "check" target that runs the tests and the linter
 - When an agent documents how to check a change
 - Then the guidance names the target
-  - [ ] The guidance says to run "make check" before handing a change to Test.
+  - [ ] The guidance says to run "make check" before asking for acceptance of a built change.
   - [ ] The guidance does not list the commands the target runs.
 
 ## Agent opens only the records of the change it works on
