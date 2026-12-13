@@ -94,16 +94,16 @@ Covers: LOOP-21, LOOP-23, LOOP-24
   - [ ] The work returns to Design with the finding in its task.
   - [ ] The agent asks the owner of Design to decide.
 
-## Deploy and Maintain record a change that affects neither
+## Maintain records a change that does not affect maintenance
 
 Covers: LOOP-27
 
-- Given an accepted spec states that the change does not affect how the project is deployed or maintained
-- And the owner has accepted the built change
-- When Deploy and Maintain start
-- Then each stage records that nothing in its procedures changes
-  - [ ] Each records that the change affects nothing in its procedures.
-  - [ ] Each asks its owner to accept that.
+- Given an accepted spec states that the change does not affect how the project is maintained
+- And the change has been delivered
+- When Maintain starts
+- Then Maintain records that nothing in its procedures changes
+  - [ ] The agent records that the change affects nothing in the maintenance procedures.
+  - [ ] The agent asks the owner of Maintain to accept that.
 
 ## Owner sends a plan back with a fix
 

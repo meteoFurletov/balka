@@ -16,10 +16,13 @@ Project owners use Balka to decide what to build and to accept each step. Contri
 - A **plan** (`plan.md`) states how Build implements an accepted spec: the clauses and scenarios it proves, the files that change, the order of work, risks and rollback, alternatives, verification, and later the departures from the plan.
 - A **built change** is the implementation of an accepted plan, with the documents it updates, the evidence from Build's own checks, and the verifier's last report. It is verified only when a verifier reports nothing open.
 - A **verifier** is an agent that Build starts in a fresh context once it believes the work is done. It does not see Build's conversation, exercises the built change and the flows next to it with the project's checks, and reports what does not match the plan without fixing anything. Every verifier follows the one definition in the repository.
-- A **stage** is one step of the loop: Plan, Design, Build, Test, Deploy, or Maintain. Test runs inside Build, without the owner, and has no acceptance of its own. [`docs/loop/AGENTS.md`](loop/AGENTS.md) describes how a change moves between them.
+- A **stage** is one step of the loop: Plan, Design, Build, Test, Deploy, or Maintain. Test runs inside Build, without the owner, and has no acceptance of its own. Deploy is the agent's work and has no acceptance either. [`docs/loop/AGENTS.md`](loop/AGENTS.md) describes how a change moves between them.
+- A **delivery procedure** is the document in a project's `docs/` that says how its changes are delivered: its targets, the command that delivers to each, the check that shows a delivery worked, how to roll back, and which targets need a release authorization and who gives it.
+- A **target** is a place a change is delivered to, such as an environment or a branch.
+- A **release authorization** is the explicit decision of the person the delivery procedure names to release one revision to one target. An acceptance, a verifier's report, or a passing check is not one.
 - **Acceptance** is the stage owner's explicit decision in chat, recorded in Git as a commit authored by that owner. Drafts, silence, and answers to individual questions are not acceptance.
 - A **record** is a document that shows what was proposed or decided at the time, such as a change's intent, spec, or plan. Records are not kept in sync with the project.
-- **Evidence** shows that a claim holds. A change is **verified** when an independent check of its revision passes, **delivered** when that revision reaches its target, and **observed** when it is seen working in use. Each establishes only itself. An accepted intent or any other record is a proposal, not evidence.
+- **Evidence** shows that a claim holds. A change is **verified** when an independent check of its revision passes, **delivered** when the delivery procedure's check shows that revision at its target, and **observed** when it is seen working in use. Each establishes only itself. An accepted intent or any other record is a proposal, not evidence.
 
 ## Current scope
 

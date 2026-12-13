@@ -60,12 +60,12 @@ Covers: KNOW-10
 
 Covers: KNOW-11, KNOW-13
 
-- Given intent 007 for Deploy is accepted
-- And `docs/` describes no Deploy guidance
-- When a fresh agent is asked what Balka's Deploy stage does today
-- Then the agent describes Deploy as planned, not built
-  - [ ] The agent answers that Deploy is planned in a record but not built.
-  - [ ] The agent does not describe intent 007 as current behavior.
+- Given intent 008 for Maintain is accepted
+- And `docs/` describes no Maintain guidance
+- When a fresh agent is asked what Balka's Maintain stage does today
+- Then the agent describes Maintain as planned, not built
+  - [ ] The agent answers that Maintain is planned in a record but not built.
+  - [ ] The agent does not describe intent 008 as current behavior.
 
 ## Agent treats a record as no evidence
 

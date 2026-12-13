@@ -10,14 +10,14 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-2.** `docs/loop/AGENTS.md` links to the document of each stage that has one. For a stage without one, it says to follow `docs/loop/AGENTS.md` and root `AGENTS.md`.
 - **LOOP-3.** A change moves through six stages in this order: Plan, Design, Build, Test, Deploy, and Maintain.
 - **LOOP-4.** The loop guidance names what each stage produces.
-- **LOOP-5.** A change moves to the next stage only once its current stage is accepted.
+- **LOOP-5.** A change moves to the next stage only once its current stage is accepted or, for Deploy, has ended as DEPLOY-15 says.
 - **LOOP-6.** Each stage has one owner: the intent's owner, unless the intent's owner names someone else for that stage.
-- **LOOP-7.** A stage ends only when its owner accepts it by an explicit decision in chat.
+- **LOOP-7.** A stage ends only when its owner accepts it by an explicit decision in chat, except Deploy, which ends as DEPLOY-15 says.
 - **LOOP-8.** Drafts, silence, and answers to individual questions are not acceptance.
 - **LOOP-9.** Build is accepted twice: its plan before implementation, and the built change after it.
-- **LOOP-10.** Once the stages a change needs are accepted, the intent's owner accepts the change as a whole.
+- **LOOP-10.** Once the stages a change needs have ended, the intent's owner accepts the change as a whole.
 - **LOOP-11.** If an owner accepts with a small edit, such as a word or a string, the agent applies it and commits. For a larger edit, the agent shows the result and asks again.
-- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, `deploy` or `maintain` for the later stages, and `change` for the change as a whole.
+- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, `maintain` for Maintain, and `change` for the change as a whole. Deploy has no acceptance commit; DEPLOY-14 covers its record.
 - **LOOP-13.** The author of an acceptance commit is the person who accepted.
 - **LOOP-14.** If the commit or the push fails, the agent reports it and does not move on.
 - **LOOP-15.** If the owner accepts and says to wait, the agent commits and does not start the next stage.
@@ -32,7 +32,7 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-24.** When a stage needs a decision only an owner can make, the agent asks in chat and waits. It does not guess to keep moving.
 - **LOOP-25.** The spec states whether the change affects how the project is deployed or maintained.
 - **LOOP-26.** `plan.md` names what changes in the project's deployment and maintenance procedures, or says why nothing does.
-- **LOOP-27.** When a change affects neither deployment nor maintenance, Deploy and Maintain each record that, and each stage's owner accepts it.
+- **LOOP-27.** When a change does not affect maintenance, Maintain records that, and its owner accepts it. Deploy delivers every change, as DEPLOY-6 says.
 - **LOOP-28.** Only an intent is rejected, as PLAN-18 says. The work of every other stage, including Build's plan and built change, is accepted or worked on further.
 - **LOOP-29.** When the owner sends work back, they say what is wrong and, if they choose, how to fix it. The agent revises the work, working out the fix itself when the owner gives none, and asks again.
 - **LOOP-30.** Test runs inside Build, and Build's owner is its owner. The acceptance of the built change ends Test as well as Build, so Test has no acceptance of its own, and the next stage is Deploy.
@@ -142,6 +142,29 @@ How Build checks its own work as it goes, and how a verifier in a fresh context 
 - **TEST-19.** When a verifier reports that a clause or a scenario is wrong, or that the problem, the outcome, or the scope must change, Build does not fix it. It stops and returns the finding to Design or Plan, as BUILD-13 and LOOP-21 to LOOP-23 say.
 - **TEST-26.** The owner does not manage the verifier or the rounds between Build and the verifier. The verifier asks the owner nothing.
 - **TEST-22.** Build asks the owner to accept the built change only once a verifier reports nothing open. The request presents Build's evidence and the verifier's last report.
+
+## Deploy stage
+
+How the agent delivers a verified change by the project's delivery procedure, and stops where a person must authorize the release. Scenarios: [`features/deploy-stage.md`](../features/deploy-stage.md).
+
+- **DEPLOY-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/deploy-stage.md` for delivering a change.
+- **DEPLOY-2.** A project keeps its delivery procedure in its `docs/`, and its root `AGENTS.md` routes delivering a change to it.
+- **DEPLOY-3.** The delivery procedure names each target, the command that delivers to it, the check that shows a delivery to it worked, and how to roll it back.
+- **DEPLOY-4.** The delivery procedure says which targets need a release authorization and who gives it. The agent delivers on its own to the others.
+- **DEPLOY-5.** Balka's own delivery procedure is `docs/deploy.md`. Its one target is the branch `1.0`, which the agent delivers to by pushing the accepted commits, and which needs no release authorization.
+- **DEPLOY-6.** Deploy starts once the built change is accepted. Every change goes through it and is delivered by it, including one that leaves the delivery procedure as it is.
+- **DEPLOY-7.** Deploy is the agent's work: it delivers, watches the delivery to its end, and records the result without the owner. Deploy has no acceptance of its own.
+- **DEPLOY-8.** Deploy delivers the revision Build ended with: the `Accept build` commit, which holds what the last verifier reported nothing open on and the owner accepted.
+- **DEPLOY-9.** When the change has been changed after that revision, the agent delivers nothing and returns the change to Build.
+- **DEPLOY-10.** For a target that needs a release authorization, the agent prepares the release, stops, and asks the person the delivery procedure names. It does not deliver to that target without the authorization.
+- **DEPLOY-11.** A release authorization is an explicit decision for one revision and one target. It does not cover a later revision or another target.
+- **DEPLOY-12.** An accepted intent, plan, or built change, a verifier's report, or a passing check is not a release authorization.
+- **DEPLOY-13.** After delivering to a target, the agent runs the delivery procedure's check for it. The delivery worked only when the check shows the revision at the target.
+- **DEPLOY-14.** The agent records each delivery that worked in a commit `Deliver: <change title>` that changes no files. Its message names the revision, the target, and the check's output, and the agent pushes it to the current working branch.
+- **DEPLOY-15.** Deploy ends once the change is delivered to the delivery procedure's targets and each delivery is recorded. The agent then starts Maintain in a new chat, as LOOP-16, LOOP-17, and LOOP-19 say for the stage after an acceptance commit, and tells the owner nothing about a delivery that worked.
+- **DEPLOY-16.** When a delivery fails or the agent cannot check it, the agent rolls back as the delivery procedure says and notifies Deploy's owner of what happened.
+- **DEPLOY-17.** A delivery that failed or could not be checked is not reported as delivered and gets no `Deliver` commit, and the change does not pass to Maintain.
+- **DEPLOY-18.** The agent delivers only by the delivery procedure's commands and with the access it already has. When those are not enough, it does not try another route or use wider access; DEPLOY-16 applies.
 
 ## Project knowledge
 
