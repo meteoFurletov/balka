@@ -1,6 +1,6 @@
 # The loop
 
-Every change moves through one loop, taken from Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). This document says:
+Every change moves through one loop, taken from Anthropic's AI-native SDLC playbook, kept in [`docs/ai-native-sdlc-playbook.md`](../ai-native-sdlc-playbook.md). This document says:
 
 - what each stage produces;
 - who accepts each stage;

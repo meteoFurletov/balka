@@ -1,6 +1,6 @@
 # Balka
 
-Balka is a harness-independent development process for AI agents, based on Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
+Balka is a harness-independent development process for AI agents, based on Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). A copy is in [`docs/ai-native-sdlc-playbook.md`](docs/ai-native-sdlc-playbook.md), so it sits next to the process built on it.
 
 - [`docs/product.md`](docs/product.md): what Balka provides today, its concepts, and its boundaries.
 - [`docs/project-knowledge.md`](docs/project-knowledge.md): how project knowledge is found, written, and kept current.

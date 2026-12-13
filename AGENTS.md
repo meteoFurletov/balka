@@ -6,6 +6,7 @@ At the start, run `tree docs` to see the maintained documents; if `tree` is not 
 
 ## Where to start
 
+- Any work on the loop or one of its stages: first read that stage in [`docs/ai-native-sdlc-playbook.md`](docs/ai-native-sdlc-playbook.md), Anthropic's playbook that Balka's loop follows.
 - What Balka provides now, what a term means, or whether something is built or only planned: [`docs/product.md`](docs/product.md).
 - Editing documentation, including this file and the README: [`docs/project-knowledge.md`](docs/project-knowledge.md). Its writing rules apply to intents and specs too.
 - Designing or building anything: [`docs/piecemeal-growth.md`](docs/piecemeal-growth.md).
@@ -24,5 +25,7 @@ At the start, run `tree docs` to see the maintained documents; if `tree` is not 
 - Git is the history. Edit files in place; never delete, recreate, or rename a file to bypass a rule or control.
 - Each stage's owner accepts it only by an explicit decision in chat, and the agent records the decision in Git. Only an intent can also be rejected, the same way. [`docs/loop/AGENTS.md`](docs/loop/AGENTS.md) says who owns each stage and how acceptance is recorded. Explicit acceptance authorizes committing and pushing the accepted changes to the current working branch without another confirmation. Answers to open questions do not by themselves accept anything.
 - The accepted clauses in [`docs/behavior.md`](docs/behavior.md) and the scenarios in [`features/`](features/) are the contract agreed in Design. Build changes only the implementation to satisfy it. Any change to a clause or a scenario, however small, returns to Design and its owner; Build's only edit to a scenario file is removing an expected-to-fail marker. Unit tests belong to the implementation and may change with it; they are not part of the contract. Distinguish executed scenarios from manual acceptance review when no runner exists.
+- Keep each change to the smallest version that meets the present need, as [`docs/piecemeal-growth.md`](docs/piecemeal-growth.md) says. When the owner adds scope, say that it is a separate change and propose an item in [`balka/todo.md`](balka/todo.md) instead of folding it in.
+- Keep messages to the owner short: what changed, the decisions only the owner can make, and the question. Agree on a term before acting on it, and ask one short question when the owner's words are ambiguous.
 - When a stage has open questions, whether in an intent, a spec, a plan, or verification, ask the owner in chat; do not leave them only in the document.
-- Apply the owner's explicit corrections consistently. When a correction establishes a reusable project preference, update the rule's home in place during the same chat: this file, or the document in [`docs/`](docs/) for its topic. Record the general rule, not the conversation; keep task-specific edits in their own documents.
+- Apply the owner's explicit corrections consistently. When a correction establishes a reusable project preference, update the rule's home in place during the same chat: this file, or the document in [`docs/`](docs/) for its topic. Record the general rule, not the conversation; keep task-specific edits in their own documents. Lessons and preferences go into the repository, never into an agent's private memory, so every agent reads the same rules.
