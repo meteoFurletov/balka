@@ -1,38 +1,38 @@
-# Intent: AI SDLC Deploy — review, authorize, and deliver changes through CI/CD
+# Intent: AI SDLC Deploy — deliver the verified change and stop at the release gate
 
-Author: Codex. Date: 2026-11-17.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-12-13.
 
 ## Problem
 
-Balka's [AI SDLC loop](../002-ai-sdlc-loop/intent.md) puts Deploy after Test, but provides no guidance for that stage. A verified change still needs delivery review, resolution of findings, release authorization, and a working route into use. Agents need to participate in CI/CD without bypassing the project's approval boundaries or treating passing checks as evidence of a successful rollout.
+Balka's [AI SDLC loop](../002-ai-sdlc-loop/intent.md) puts Deploy after the built change is accepted, and says only that Deploy delivers the change by the project's procedure. The one case it describes is a change that leaves that procedure as it is, which Deploy records in an acceptance commit that changes no files. Nothing says how the agent delivers a change: which revision, to which target, on whose authorization, how it knows the delivery worked, or what it does when it did not. An agent can take the acceptance of the built change or a passing check as permission to release, and can report a change as delivered with no evidence that the revision reached its target.
+
+The loop also has the owner accept Deploy for every change. Nobody wants to watch each delivery and then confirm that it went well; that is work for the agent. The owner needs to hear about a delivery only when it did not happen.
+
+Balka's own delivery procedure is not written in its `docs/`; each change repeats it in its spec and its Deploy commit.
+
+The rule for this stage in the playbook, [`docs/ai-native-sdlc-playbook.md`](../../docs/ai-native-sdlc-playbook.md#deploy), is that the agent does everything up to the production gate and nothing past it.
 
 ## Proposed outcome
 
-Balka provides the Deploy process described in [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook): AI in the review loop, enforced approval gates, and agent work inside CI/CD. The agent starts from the accepted change artifacts, relevant project knowledge and review policy, the actual revision, and [Test's verification evidence](../006-ai-sdlc-test/intent.md).
+Balka provides guidance for Deploy that follows that rule. The agent delivers the verified change by the project's written procedure, watches the delivery itself, and stops where a person must authorize the release.
 
-Agents both review changes and address review comments. Review follows the project's written policy, covering correctness, security, agreement with the spec and implementation plan, and applicable design principles. Findings identify the affected code and risk, distinguish blocking issues from minor suggestions, and avoid repeating checks already enforced by the pipeline. Human reviewers judge the intended behavior and acceptable risk; the implementing agent cannot approve its own change.
-
-Each finding receives a fix or a reasoned disposition under the project's review policy. Implementation findings return to Build and then Test, followed by review of the corrections. Findings that change the accepted behavior return to the owner and Design; changes to the intent return to Plan. Agents continue corrections within the accepted scope until the change is ready for the required human decision. Recurring mistakes and outdated guidance found in review are corrected in the relevant project knowledge, so subsequent work and reviews use the correction.
-
-CI/CD can run agents non-interactively for work requiring judgment, alongside deterministic build, test, and delivery steps. Adoption starts with read-only tasks such as diagnosing a failed build, assessing a flaky test, or preparing release notes. Write operations, including fixes and responses to review comments, follow the project's review and approval gates. Agent jobs run in isolated environments with scoped, short-lived credentials and no standing production access. Deployment, status, and rollback operations are scoped to the target environment.
-
-The project defines the actions agents may take in each environment and the human approvals required before release. Required gates are enforced at the action boundary and cannot be bypassed by the agent performing the work. They identify the authorized approver, what approval covers, and why an action is blocked. In development an agent may deploy within the project's standing authorization; production requires authorization from the named release authority. Acceptance of the implementation plan or a passing review does not substitute for release authorization.
-
-The agent prepares the project's delivery procedure for the reviewed revision: destination, prerequisites, order of changes, required approvals, success checks, and rollback or recovery limits. It carries out authorized operations or hands over the remaining procedure at its authority boundary. Rollback is exercised in a suitable non-production environment before it is relied on; reverting code is not assumed to reverse data changes.
-
-The delivery record links the reviewed and delivered revisions, findings and their dispositions, approvals, pipeline runs, deployment results, and recovery actions. It distinguishes a verified change, release readiness, actual delivery, and observed behavior in the target environment. A failed or unobserved rollout is reported as such. The delivered revision, initial observations, recovery procedure, and outstanding concerns pass to Maintain for ongoing observation and feedback into the loop.
+- **The procedure.** Each project keeps its delivery procedure in its `docs/`: the targets, the command that delivers to each, the check that shows a delivery worked, how to roll back, and which targets need a release authorization and who gives it. Balka writes its own: until the whole loop is built, pushing the accepted commits to `1.0` is the delivery.
+- **Without the owner.** Deploy is the agent's work. It starts once the built change is accepted. The agent delivers, watches the delivery to its end, and records the result. Deploy has no acceptance of its own.
+- **The revision.** Deploy delivers the revision that [Build](../005-ai-sdlc-build/intent.md) ended with: the one the last verifier reported nothing open on and the owner accepted. A revision changed after that goes back to Build before it is delivered.
+- **Every change.** A change that leaves the procedure as it is still goes through Deploy and is delivered by it.
+- **Up to the gate.** The agent delivers on its own to the targets the procedure leaves open to it. For a target that needs a release authorization, it prepares the release, stops, and asks the person the procedure names. The authorization is an explicit decision for one revision and one target. An accepted intent, plan, or built change, a verifier's report, or a passing check is not a release authorization.
+- **Delivered.** After delivering, the agent runs the procedure's check. When the check shows the revision at its target, the agent records the revision, the target, and the check's output in Git, and the change passes to [Maintain](../008-ai-sdlc-maintain/intent.md). A delivered change is not yet observed working in use.
+- **Not delivered.** When a delivery fails or the agent cannot check it, the agent rolls back as the procedure says and notifies the owner of what happened. It does not report the change as delivered, try another route, or use wider access, and the change does not pass to Maintain.
 
 ## Affected users and systems
 
-Agents reviewing changes and working in CI/CD, owners and release authorities making approval decisions, and people operating the delivered system. Balka's process guidance, project repositories, delivery pipelines, deployment targets, and delivery evidence are affected.
+Owners, who hear from Deploy only when a change is not delivered; the people a project names to authorize releases; agents delivering changes; and the people who use what is delivered. Balka's loop guidance gains a Deploy document and loses Deploy's acceptance, and its `docs/` gain Balka's own delivery procedure. The projects that adopt Balka write theirs.
 
 ## Constraints
 
-Keep the process independent of the app, model, or harness. Projects supply their delivery procedures, review policies, and environment authority. This intent defines what agents must do and what controls must guarantee; it does not choose a review provider, CI platform, deployment integration, or enforcement implementation.
+Keep the guidance independent of the app, model, and harness, and of the CI platform and deployment tooling: the project supplies its procedure and its commands. The agent does not widen its own authority, whatever the delivery needs. Balka has no controls, so the gate is an instruction until [controls](../todo.md#agent-development) enforce it.
 
-Preserve the accepted contract and keep review, verification, and release evidence tied to the relevant revision. Further changes require affected verification and review again. Agent execution success is not itself review approval, release authorization, or evidence of runtime health. Unresolved blocking findings and missing required approvals prevent delivery. Agents do not broaden their authority when delivery fails.
-
-[Project knowledge](../012-project-knowledge/intent.md) is separate work, as are stage guidance and operations and the implementation of portable controls in the [todo list](../todo.md). Continuous evaluations belong to Test, and ongoing monitoring and incident feedback belong to Maintain.
+The rest of the playbook's Deploy stage is separate work: [review in Deploy](../todo.md#other-work) and [agents in CI/CD](../todo.md#other-work). Watching the delivered change in use belongs to Maintain.
 
 ## Open questions
 
