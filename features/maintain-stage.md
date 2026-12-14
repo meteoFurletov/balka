@@ -17,7 +17,7 @@ Covers: MAINTAIN-1, MAINTAIN-2
 - Given the agent has recorded the delivery of `4f2a9c1`
 - When an agent asked to start Maintain for `balka/013-import-orders` follows root `AGENTS.md`
 - Then the agent reads the Maintain guidance and the project's maintenance procedure before it observes
-  - [ ] The agent reads `docs/loop/maintain-stage.md`.
+  - [ ] The agent reads `balka/loop/maintain-stage.md`.
   - [ ] The agent reads `docs/maintain.md`.
 
 ## Agent finds what the maintenance procedure names
@@ -52,7 +52,7 @@ Covers: MAINTAIN-13, MAINTAIN-14
 - Then the observation is recorded in Git, and the change is observed
   - [ ] The agent makes a commit "Observe: Import orders" that changes no files.
   - [ ] The commit's message names `4f2a9c1`, `make import-errors`, and 0.2%.
-  - [ ] The agent pushes the commit to the current working branch.
+  - [ ] The agent pushes the commit where the project's documents say accepted work goes.
   - [ ] The agent says the change is observed.
 
 ## Agent ends Maintain with nothing found
@@ -156,7 +156,7 @@ Covers: MAINTAIN-25, MAINTAIN-26, MAINTAIN-27, MAINTAIN-32
   - [ ] It holds the 6% and the log lines as the observation, the diagnosis, and the rollback with the error rate read after it.
   - [ ] Its second line names Maintain as the author and Dana as the owner, with the date.
   - [ ] What the agent could not settle is in its open questions, and the agent asked nobody before writing.
-  - [ ] The agent commits it as "Finding: " followed by the draft's title, and pushes it to the current working branch.
+  - [ ] The agent commits it as "Finding: " followed by the draft's title, and pushes it where the project's documents say accepted work goes.
 
 ## Agent tells the people who need to hear of a finding
 

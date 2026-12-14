@@ -9,7 +9,7 @@ Covers: LOOP-1
 - Given an agent is asked to start Design for `balka/004-ai-sdlc-design`
 - When the agent follows root `AGENTS.md`
 - Then the agent reads the loop guidance before it designs
-  - [ ] The agent reads `docs/loop/AGENTS.md` before writing `spec.md`.
+  - [ ] The agent reads `balka/loop/AGENTS.md` before writing `spec.md`.
 
 ## Owner answers an open question without accepting
 

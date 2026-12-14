@@ -14,7 +14,7 @@ Covers: DEPLOY-1, DEPLOY-2
 - Given Dana has accepted the built change
 - When an agent asked to start Deploy for `balka/013-import-orders` follows root `AGENTS.md`
 - Then the agent reads the Deploy guidance and the project's delivery procedure before it delivers
-  - [ ] The agent reads `docs/loop/deploy-stage.md`.
+  - [ ] The agent reads `balka/loop/deploy-stage.md`.
   - [ ] The agent reads `docs/deploy.md`.
 
 ## Agent finds how to deliver to a target
@@ -46,7 +46,7 @@ Covers: DEPLOY-7, DEPLOY-13, DEPLOY-14
 - Then the delivery is recorded in Git, without Dana
   - [ ] The agent makes a commit "Deliver: Import orders" that changes no files.
   - [ ] The commit's message names `4f2a9c1`, `staging`, and the output of `make status-staging`.
-  - [ ] The agent pushes the commit to the current working branch.
+  - [ ] The agent pushes the commit where the project's documents say accepted work goes.
   - [ ] The agent does not ask Dana to confirm the delivery.
 
 ## Agent delivers a change that leaves the procedure as it is
@@ -153,8 +153,9 @@ Covers: DEPLOY-15, LOOP-5, LOOP-7
 
 Covers: DEPLOY-5
 
-- Given the owner has accepted the built change of a change to Balka's own repository
+- Given the owner has accepted the built change of a change to Balka's own repository that leaves the core as it is
+- And the version in `balka/VERSION` is already released
 - When the agent delivers it as `docs/deploy.md` says
-- Then the accepted commits are on `1.0` at the origin, with no release authorization
-  - [ ] The agent pushes the accepted commits to `1.0`.
+- Then the accepted commits are on `main` at the origin, with no release authorization
+  - [ ] The agent pushes the accepted commits to `main`.
   - [ ] The agent asks nobody for a release authorization.

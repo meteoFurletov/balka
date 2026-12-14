@@ -1,13 +1,13 @@
 # Behavior
 
-This is Balka's behavior contract: the requirements it has accepted, as clauses grouped by feature. Each feature's scenarios are in its file in [`features/`](../features/), and each scenario names the clauses it covers. A clause keeps its ID when its text changes, and an ID is never reused. Only Design changes a clause, and its owner accepts the change, as [`docs/loop/AGENTS.md`](loop/AGENTS.md) describes.
+This is Balka's behavior contract: the requirements it has accepted, as clauses grouped by feature. Each feature's scenarios are in its file in [`features/`](../features/), and each scenario names the clauses it covers. A clause keeps its ID when its text changes, and an ID is never reused. Only Design changes a clause, and its owner accepts the change, as LOOP-21 says.
 
 ## Loop
 
 How a change moves through the stages, who accepts each one, and where findings go. Scenarios: [`features/loop.md`](../features/loop.md).
 
-- **LOOP-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/AGENTS.md` for any work on a change.
-- **LOOP-2.** `docs/loop/AGENTS.md` links to the document of each stage.
+- **LOOP-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/AGENTS.md` for any work on a change.
+- **LOOP-2.** `balka/loop/AGENTS.md` links to the document of each stage.
 - **LOOP-3.** A change moves through six stages in this order: Plan, Design, Build, Test, Deploy, and Maintain.
 - **LOOP-4.** The loop guidance names what each stage produces.
 - **LOOP-5.** A change moves to the next stage only once its current stage is accepted or, for Deploy, has ended as DEPLOY-15 says.
@@ -17,7 +17,7 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-9.** Build is accepted twice: its plan before implementation, and the built change after it.
 - **LOOP-10.** A change is complete once Maintain has ended for it, or once Deploy has ended when MAINTAIN-11 gives Maintain nothing to do. Nobody accepts the change as a whole, and the agent asks nobody to.
 - **LOOP-11.** If an owner accepts with a small edit, such as a word or a string, the agent applies it and commits. For a larger edit, the agent shows the result and asks again.
-- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, and `plan` and then `build` for Build's two acceptances. Deploy and Maintain have no acceptance commit; DEPLOY-14 and MAINTAIN-13 cover their records.
+- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it where the project's documents say accepted work goes. The core names no branch and no way of landing work: a project may keep one branch, a branch for each change, or pull requests. The step is `intent` for Plan, `design` for Design, and `plan` and then `build` for Build's two acceptances. Deploy and Maintain have no acceptance commit; DEPLOY-14 and MAINTAIN-13 cover their records.
 - **LOOP-13.** The author of an acceptance commit is the person who accepted.
 - **LOOP-14.** If the commit or the push fails, the agent reports it and does not move on.
 - **LOOP-15.** If the owner accepts and says to wait, the agent commits and does not start the next stage.
@@ -40,8 +40,8 @@ How a change moves through the stages, who accepts each one, and where findings 
 
 How Plan turns an idea into an intent that its owner accepts. Scenarios: [`features/plan-stage.md`](../features/plan-stage.md).
 
-- **PLAN-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/plan-stage.md` for drafting or revising an intent.
-- **PLAN-2.** `docs/loop/plan-stage.md` holds the intent template, so the agent loads one document for Plan.
+- **PLAN-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/plan-stage.md` for drafting or revising an intent.
+- **PLAN-2.** `balka/loop/plan-stage.md` holds the intent template, so the agent loads one document for Plan.
 - **PLAN-3.** Plan starts from an idea, a ticket, or a finding from Maintain that its originator describes in ordinary language.
 - **PLAN-4.** Before writing `intent.md`, the agent asks about whatever is not yet clear among the problem, the affected users, the scope, the constraints, and what success looks like.
 - **PLAN-5.** The agent does not ask again about what the originator has already said.
@@ -66,7 +66,7 @@ How Plan turns an idea into an intent that its owner accepts. Scenarios: [`featu
 
 How Design agrees on the vocabulary, the clauses, and the scenarios before any code is written. Scenarios: [`features/design-stage.md`](../features/design-stage.md).
 
-- **DESIGN-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/design-stage.md` for designing a change.
+- **DESIGN-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/design-stage.md` for designing a change.
 - **DESIGN-2.** New or renamed terms go into `docs/product.md` before any clause uses them, and the clauses use those terms.
 - **DESIGN-3.** Clauses are written before the scenarios that cover them, and the scenarios before any implementation code.
 - **DESIGN-4.** A project's accepted requirements are clauses in one `docs/behavior.md`, grouped by feature.
@@ -101,7 +101,7 @@ How Design agrees on the vocabulary, the clauses, and the scenarios before any c
 
 How Build agrees on a plan with its owner, then makes the change against the accepted contract. Scenarios: [`features/build-stage.md`](../features/build-stage.md).
 
-- **BUILD-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/build-stage.md` for planning or building a change.
+- **BUILD-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/build-stage.md` for planning or building a change.
 - **BUILD-2.** Before planning, the agent reads the accepted intent and spec, the clauses the change adds, changes, or retires, and their scenarios. It inspects the repository and loads the project knowledge the work needs.
 - **BUILD-3.** The plan is `plan.md`, in the change's directory next to the intent and the spec.
 - **BUILD-4.** Until the plan is accepted, the agent changes nothing except `plan.md`.
@@ -125,7 +125,7 @@ How Build agrees on a plan with its owner, then makes the change against the acc
 
 How Build checks its own work as it goes, and how a verifier in a fresh context checks it before the owner sees it. Test runs inside Build, as LOOP-30 says. Scenarios: [`features/test-stage.md`](../features/test-stage.md).
 
-- **TEST-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/test-stage.md` for verifying a change.
+- **TEST-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/test-stage.md` for verifying a change.
 - **TEST-35.** While building, Build runs the project's checks and fixes what fails, as many times as the work needs.
 - **TEST-37.** When a check fails, Build fixes the code, not the check: it does not weaken, skip, or remove the check to make it pass. BUILD-12 and BUILD-13 cover a unit test or a scenario that is itself wrong.
 - **TEST-3.** Once Build's checks pass and it believes the work is done, it starts a verifier in a fresh context: a subagent, a separate session, or a separate run, as the harness allows. Every built change has a verifier before the owner is asked to accept it.
@@ -135,7 +135,7 @@ How Build checks its own work as it goes, and how a verifier in a fresh context 
 - **TEST-41.** The verifier works out what to check from the change. Beyond KEEP-5 to KEEP-7 for the documents it checks, its definition gives it no further scope.
 - **TEST-15.** The verifier fixes nothing and changes no files in the repository.
 - **TEST-20.** The verifier reports what it ran, what it saw, and each behavior that does not match the plan.
-- **TEST-42.** The verifier is defined once, in `docs/loop/verifier.md`, and Build gives that definition to every verifier it starts, whatever runs the agents.
+- **TEST-42.** The verifier is defined once, in `balka/loop/verifier.md`, and Build gives that definition to every verifier it starts, whatever runs the agents.
 - **TEST-16.** Build fixes the implementation findings a verifier reports, then starts a fresh verifier on the fixed work, until a verifier reports nothing open.
 - **TEST-18.** If a fresh verifier reports a problem that Build has already fixed, Build stops and tells the owner what was reported and what it fixed. It does not start another verifier or ask for acceptance.
 - **TEST-19.** When a verifier reports that a clause or a scenario is wrong, or that the problem, the outcome, or the scope must change, Build does not fix it. It stops and returns the finding to Design or Plan, as BUILD-13 and LOOP-21 to LOOP-23 say.
@@ -146,11 +146,11 @@ How Build checks its own work as it goes, and how a verifier in a fresh context 
 
 How the agent delivers a verified change by the project's delivery procedure, and stops where a person must authorize the release. Scenarios: [`features/deploy-stage.md`](../features/deploy-stage.md).
 
-- **DEPLOY-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/deploy-stage.md` for delivering a change.
-- **DEPLOY-2.** A project keeps its delivery procedure in its `docs/`, and its root `AGENTS.md` routes delivering a change to it.
+- **DEPLOY-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/deploy-stage.md` for delivering a change.
+- **DEPLOY-2.** A project keeps its delivery procedure in `docs/deploy.md`, and an agent starting at its root `AGENTS.md` reaches it for delivering a change.
 - **DEPLOY-3.** The delivery procedure names each target, the command that delivers to it, the check that shows a delivery to it worked, and how to roll it back.
 - **DEPLOY-4.** The delivery procedure says which targets need a release authorization and who gives it. The agent delivers on its own to the others.
-- **DEPLOY-5.** Balka's own delivery procedure is `docs/deploy.md`. Its one target is the branch `1.0`, which the agent delivers to by pushing the accepted commits, and which needs no release authorization.
+- **DEPLOY-5.** Balka's own delivery procedure is `docs/deploy.md`. It names two targets: the branch `main`, which the agent delivers to by pushing the accepted commits and which needs no release authorization, and the release, as RELEASE-5 to RELEASE-7 say.
 - **DEPLOY-6.** Deploy starts once the built change is accepted. Every change goes through it and is delivered by it, including one that leaves the delivery procedure as it is.
 - **DEPLOY-7.** Deploy is the agent's work: it delivers, watches the delivery to its end, and records the result without the owner. Deploy has no acceptance of its own.
 - **DEPLOY-8.** Deploy delivers the revision Build ended with: the `Accept build` commit, which holds what the last verifier reported nothing open on and the owner accepted.
@@ -159,7 +159,7 @@ How the agent delivers a verified change by the project's delivery procedure, an
 - **DEPLOY-11.** A release authorization is an explicit decision for one revision and one target. It does not cover a later revision or another target.
 - **DEPLOY-12.** An accepted intent, plan, or built change, a verifier's report, or a passing check is not a release authorization.
 - **DEPLOY-13.** After delivering to a target, the agent runs the delivery procedure's check for it. The delivery worked only when the check shows the revision at the target.
-- **DEPLOY-14.** The agent records each delivery that worked in a commit `Deliver: <change title>` that changes no files. Its message names the revision, the target, and the check's output, and the agent pushes it to the current working branch.
+- **DEPLOY-14.** The agent records each delivery that worked in a commit `Deliver: <change title>` that changes no files. Its message names the revision, the target, and the check's output, and the agent pushes it as LOOP-12 says.
 - **DEPLOY-15.** Deploy ends once the change is delivered to the delivery procedure's targets and each delivery is recorded. When MAINTAIN-11 gives Maintain something to do, the agent then starts it in a new chat, as LOOP-16, LOOP-17, and LOOP-19 say for the stage after an acceptance commit. It tells the owner nothing about a delivery that worked.
 - **DEPLOY-16.** When a delivery fails or the agent cannot check it, the agent rolls back as the delivery procedure says and notifies Deploy's owner of what happened.
 - **DEPLOY-17.** A delivery that failed or could not be checked is not reported as delivered and gets no `Deliver` commit, and the change does not pass to Maintain.
@@ -169,8 +169,8 @@ How the agent delivers a verified change by the project's delivery procedure, an
 
 How the agent observes a delivered change by the project's maintenance procedure, investigates what it sees, and returns each finding to Plan as a draft intent. Scenarios: [`features/maintain-stage.md`](../features/maintain-stage.md).
 
-- **MAINTAIN-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/maintain-stage.md` for observing a delivered change or investigating what is observed.
-- **MAINTAIN-2.** A project keeps its maintenance procedure in its `docs/`, and its root `AGENTS.md` routes maintaining the project to it.
+- **MAINTAIN-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/maintain-stage.md` for observing a delivered change or investigating what is observed.
+- **MAINTAIN-2.** A project keeps its maintenance procedure in `docs/maintain.md`, and an agent starting at its root `AGENTS.md` reaches it for maintaining the project.
 - **MAINTAIN-3.** The maintenance procedure names what is observed after a delivery, where to read it, and what it shows when the change is working.
 - **MAINTAIN-4.** The maintenance procedure names what starts an investigation.
 - **MAINTAIN-5.** The maintenance procedure names what the agent may read and run while investigating.
@@ -181,7 +181,7 @@ How the agent observes a delivered change by the project's maintenance procedure
 - **MAINTAIN-10.** Maintain is the agent's work: it observes, investigates, and records without the owner. Maintain has no acceptance of its own.
 - **MAINTAIN-11.** Maintain starts for a change once Deploy ends, including a change that leaves the maintenance procedure as it is. When the procedure names nothing to observe after a delivery, Maintain has nothing to do for the change: it does not start, and nothing is recorded.
 - **MAINTAIN-12.** After a delivery, the agent makes each observation the maintenance procedure names for a delivered change.
-- **MAINTAIN-13.** The agent records what it saw in a commit `Observe: <change title>` that changes no files, and pushes it to the current working branch. Its message names the delivered revision, each observation made and what it showed, and each observation that could not be made.
+- **MAINTAIN-13.** The agent records what it saw in a commit `Observe: <change title>` that changes no files, and pushes it as LOOP-12 says. Its message names the delivered revision, each observation made and what it showed, and each observation that could not be made.
 - **MAINTAIN-14.** A change is observed only when every observation the procedure names for it was made after the delivery and shows it working in use. A recorded delivery or a passing check does not make it observed.
 - **MAINTAIN-15.** A change is not observed when an observation could not be made, or when the procedure names nothing to observe. The agent does not report it as observed, or state what a missing observation would have shown. It tells Maintain's owner of an observation it could not make.
 - **MAINTAIN-16.** Maintain ends for a change once its `Observe` commit is pushed and each finding that came from its observations is written as MAINTAIN-25 says. Nothing follows it: LOOP-10 applies.
@@ -195,7 +195,7 @@ How the agent observes a delivered change by the project's maintenance procedure
 - **MAINTAIN-24.** The agent does not widen its own authority, whatever it finds and however urgent it is: it uses no command, route, or access that the maintenance procedure does not give it.
 - **MAINTAIN-25.** The agent writes each finding as a draft intent in a new change directory, in the form PLAN-6 to PLAN-12 give. The draft holds the observation and its evidence, the diagnosis, and any recovery action taken with the observation that followed it.
 - **MAINTAIN-26.** The draft names as its owner the owner of the intent of the change whose observation led to the finding, or the person who triages findings when Maintain started without a change. It names Maintain as its author. This is in place of what PLAN-9 and PLAN-10 say about who the owner and the author are.
-- **MAINTAIN-27.** The agent commits the draft as `Finding: <change title>` and pushes it to the current working branch.
+- **MAINTAIN-27.** The agent commits the draft as `Finding: <change title>` and pushes it as LOOP-12 says.
 - **MAINTAIN-28.** The agent tells the person who triages findings of each finding, and also Maintain's owner when the finding comes from observing a delivered change. Apart from that and what MAINTAIN-15 and MAINTAIN-31 say, Maintain sends its owner nothing.
 - **MAINTAIN-29.** The person who triages a finding accepts its draft intent, leaves it for later, or rejects it with the reason, in place of the owner PLAN-9 names. Once it is accepted, the draft's owner owns the change as with any intent. Accepting and rejecting are recorded as LOOP-12 and PLAN-18 say; the rejection commit changes no files, because the draft is already committed, and its message holds the reason.
 - **MAINTAIN-30.** A draft intent left for later stays as committed: there is no commit for the decision, and Design does not start.
@@ -208,7 +208,7 @@ Where a project's knowledge lives and how a reader finds it. Scenarios: [`featur
 
 - **KNOW-1.** A reader starting at the repository root reaches the knowledge a task needs without reading every document.
 - **KNOW-2.** The README is the front page: it says what the project is in a few lines and how to run and develop it, and it links into `docs/`. It keeps no second copy of what `docs/` says.
-- **KNOW-3.** Root `AGENTS.md` maps each kind of work to the source to start from, and does not copy those sources.
+- **KNOW-3.** Root `AGENTS.md` is short. It says what the project is, how to find its documents, and where work on a change starts, which is the core entry, and it holds the few rules every task needs. Everything else is in the document for its topic, and root `AGENTS.md` copies none of it.
 - **KNOW-4.** `docs/` holds the project's maintained knowledge: its purpose, users, vocabulary, boundaries, architecture, conventions, and procedures.
 - **KNOW-5.** Each fact has one home in `docs/`, and other documents refer to it instead of copying it.
 - **KNOW-6.** Conventions, working commands, and lessons from past mistakes are recorded in the document for the topic they inform.
@@ -232,3 +232,67 @@ How a change keeps the project's knowledge current from planning to verification
 - **KEEP-6.** The verifier checks that each claim matches its source. A link that resolves is not a verified claim.
 - **KEEP-7.** The verifier reports each check it could not run as unverified, and does not state what the check would have shown.
 - **KEEP-8.** When evidence contradicts an accepted clause or scenario, the agent reports the discrepancy to the owner. It does not rewrite the guidance to match the code or describe the contradicting behavior as intended. The clause or scenario stays as LOOP-21 says.
+
+## Core
+
+What every project receives from Balka, how it reads in the project it is in, and where a project changes the loop for itself. Scenarios: [`features/core.md`](../features/core.md).
+
+- **CORE-1.** The core is everything in the directory `balka/` except the project's numbered change directories and `balka/todo.md`, which are the project's own. A project receives the core whole, and receives nothing else from Balka's repository.
+- **CORE-2.** The core holds `balka/README.md`, which says what Balka is and what the directory holds, the core entry, the concepts every project uses in `balka/concepts.md`, the loop guidance with the verifier's definition, the rules for project knowledge and for designing for present needs, the adoption and update procedures, and its version and release notes.
+- **CORE-3.** The core entry is `balka/AGENTS.md`. It maps each kind of work on a change to its guidance in the core and to the project's own document at its standard path, and it holds the rules for work on a change that root `AGENTS.md` does not.
+- **CORE-4.** Where the core names a document of the project, it names a standard path and means the document of the project it is in. The standard paths are root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the numbered change directories under `balka/`, and `balka/todo.md`.
+- **CORE-5.** The core holds no fact about Balka's own project: not its scope, its clauses or their IDs, its scenarios, its delivery or maintenance procedure, or its change records. It links to no file outside the core except by a standard path.
+- **CORE-6.** Balka's own repository is a project that uses the core as any project does: its root `AGENTS.md` is as KNOW-3 says, and its own product knowledge, behavior contract, scenarios, procedures, and records are at the standard paths, outside the core.
+- **CORE-7.** Only a change in Balka's repository changes the core. In any other project nothing in the core is edited: it changes only by an update, as UPDATE-5 says.
+- **CORE-8.** A project changes or extends the loop for itself in its own documents, where KNOW-3 and KNOW-4 put its rules: the few every task needs in root `AGENTS.md`, and the rest in the document in `docs/` for their topic. It needs no other file for them, and an update leaves them alone, as UPDATE-5 says.
+- **CORE-9.** Where a project's own documents differ from the core, they apply in that project, and the core entry says so.
+- **CORE-10.** A reader tells whose a rule is by where it is: in the core it is Balka's, and anywhere else it is the project's.
+- **CORE-11.** Balka's own documents say that a term every project uses goes into `balka/concepts.md`, in place of the `docs/product.md` that DESIGN-2 names.
+- **CORE-12.** Balka's own documents say that a change to the core follows RELEASE-2 and RELEASE-3.
+
+## Adopting
+
+How a project takes in the core and sets up the documents it writes itself. Scenarios: [`features/adopting.md`](../features/adopting.md).
+
+- **ADOPT-1.** A project adopts Balka by one procedure, `balka/adopt.md`, which Balka's root README and `balka/README.md` link to. Following it needs only Git and the files of the two repositories: no plugin, marketplace, or client-specific installation.
+- **ADOPT-2.** Adoption takes the core from a released version, as RELEASE-4 defines one: the newest. It does not take the core from a revision that is not released.
+- **ADOPT-3.** Before writing anything, the agent reports to the project's owner what the project will receive, which of the project's existing documents it will reuse and where each will go, what the project has to write itself, and each conflict.
+- **ADOPT-4.** A conflict is a file or directory of the project at a standard path that holds something other than what Balka keeps there, such as a `docs/behavior.md` that is not a behavior contract, or anything in `balka/` that is neither a numbered change directory, `balka/todo.md`, nor the core. The project's own root `AGENTS.md` and README, its existing scenarios, and its existing change records are not conflicts; ADOPT-7, ADOPT-11, and ADOPT-12 cover them. The owner decides each conflict, and the agent writes nothing while one is undecided.
+- **ADOPT-5.** The project receives the core exactly as the released version has it.
+- **ADOPT-6.** The project writes its own documents at the standard paths: its root `AGENTS.md` and README, its product knowledge, its behavior contract and scenarios, its delivery and maintenance procedures, and `balka/todo.md`. Adoption copies nothing of Balka's own project into them.
+- **ADOPT-7.** After adoption the project's root `AGENTS.md` is as KNOW-3 says. The adoption procedure gives the short passage that adoption adds to it: how to find the project's documents, where its product knowledge and its contract are, the core entry for work on a change, that the contract changes only in Design, and that a question is not permission to change files. Adoption keeps what the project wrote there, except as ADOPT-10 and ADOPT-17 say.
+- **ADOPT-8.** Where the project already maintains a document that holds what a standard path holds, the agent moves that document, or that part of it, to the standard path. It does not write that knowledge a second time.
+- **ADOPT-9.** After moving a document, the agent updates the links to it in the project's maintained documents and code.
+- **ADOPT-10.** Where the project's existing documents say how its changes move and that differs from the core, the agent asks the owner, for each difference, whether the project keeps it as CORE-8 says or drops it. It decides neither on its own.
+- **ADOPT-11.** Existing scenarios that are in a usable state, which means each is readable, has one consistent shape, and can be run or walked through as written, stay in their files and their format and remain the project's contract. `docs/behavior.md` names each such feature and links to its scenario file, and adoption writes no clauses for them: a feature gets its clauses when a change next designs it. This is in place of what DESIGN-4, DESIGN-10, and DESIGN-11 say, for those scenarios only.
+- **ADOPT-16.** Where the project's scenarios are not in that state, or it has none, the agent says so in the report ADOPT-3 names. On the owner's decision it brings them into the shape DESIGN-11 gives or writes the project's scenarios from scratch, and the owner accepts them as a design, as DESIGN-26 says. It does not treat unusable scenarios as the contract.
+- **ADOPT-17.** Where the project's root `AGENTS.md` holds more than KNOW-3 gives it, the agent proposes to the owner which parts move to the document in `docs/` for their topic, and moves them on the owner's decision. Nothing it moves is lost or written twice.
+- **ADOPT-12.** The project's existing change records stay where they are, with their numbers and their format. The agent does not rewrite them or the links inside them, and the next change takes the next unused number, as PLAN-6 says.
+- **ADOPT-13.** The agent writes a document the project lacks from the project's files and its owner's answers. What neither says it asks the owner, as LOOP-24 says, and does not fill in.
+- **ADOPT-14.** Running the procedure again in a project that has adopted changes nothing that is in place: a core that matches its version, and each project document at its standard path, stay as they are. The agent reports what it found in place and does only what is missing.
+- **ADOPT-15.** When it has finished, the agent tells the owner the version the project received, what it moved, what it wrote, and what is left for the project to write.
+
+## Updating
+
+How a project tells which version of the core it has and takes a newer one. Scenarios: [`features/updating.md`](../features/updating.md).
+
+- **UPDATE-1.** The core entry sends an agent asked which Balka the project has, or to take a newer one, to `balka/update.md`. Following it needs only what ADOPT-1 names.
+- **UPDATE-2.** The version of the core a project has is the one its `balka/VERSION` names, as RELEASE-1 says.
+- **UPDATE-3.** The agent tells the owner which released versions are newer than the project's and, from the release notes of each, what it changes and what the project has to do when it takes it.
+- **UPDATE-4.** An update goes to a released version, as RELEASE-4 defines one: the newest. The agent follows the update procedure of the version it is taking, not the one the project has.
+- **UPDATE-5.** An update replaces the core whole with that of the version taken, including removing what that version no longer has. It changes nothing else of the project: not its numbered change directories, `balka/todo.md`, or anything outside `balka/`.
+- **UPDATE-6.** Before replacing anything, the agent compares the project's core with that of the released version its `VERSION` names. When they differ, or that version cannot be found, the update cannot be applied cleanly: the agent reports each difference to the owner and replaces nothing.
+- **UPDATE-7.** The agent reports to the owner what the release notes say a project has to do, for each version between the project's and the one taken. It does none of it on its own: what the project wrote changes only by the project's own decision.
+- **UPDATE-8.** When it has finished, the agent tells the owner the version the project had, the version it has now, and what it reported as UPDATE-6 and UPDATE-7 say.
+
+## Release
+
+How the core gets its versions and how a version becomes available to projects. Scenarios: [`features/release.md`](../features/release.md).
+
+- **RELEASE-1.** The core's version is the one line of `balka/VERSION`, in the form `<major>.<minor>`. The first version is `1.0`.
+- **RELEASE-2.** A change to Balka that changes anything in the core raises the version to the next minor one, in the same commit, unless the version there is not yet released. A change that leaves the core as it is leaves the version as it is.
+- **RELEASE-3.** `balka/release-notes.md` has a section for each version, which says what the version changes for a project and what a project has to do when it takes it. A change to the core writes its part of the section for the version RELEASE-2 gives it.
+- **RELEASE-4.** A released version is the tag `v<version>` at Balka's origin, on a revision of `main` whose `balka/VERSION` names that version. A version without that tag is not available to projects, whatever branch holds it.
+- **RELEASE-5.** Balka's delivery procedure names the release as a target that needs a release authorization from Nikita Furletov, as DEPLOY-10 to DEPLOY-12 say. The agent brings a change to it only when the version in the change's revision is not yet released, and its request shows the release notes for that version. Otherwise the target has nothing for that change, and DEPLOY-15 counts only the other target.
+- **RELEASE-6.** The agent delivers to the release by creating the tag RELEASE-4 names on the authorized revision and pushing it. The delivery worked when the origin shows that tag on that revision.
+- **RELEASE-7.** A release tag at the origin is never moved or deleted. A released version that turns out wrong is corrected by a later version, and that is the release's rollback.
