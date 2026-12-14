@@ -14,7 +14,7 @@ Covers: DEPLOY-1, DEPLOY-2
 - Given Dana has accepted the built change
 - When an agent asked to start Deploy for `balka/013-import-orders` follows root `AGENTS.md`
 - Then the agent reads the Deploy guidance and the project's delivery procedure before it delivers
-  - [ ] The agent reads `docs/loop/deploy-stage.md`.
+  - [ ] The agent reads `docs/balka/loop/deploy-stage.md`.
   - [ ] The agent reads `docs/deploy.md`.
 
 ## Agent finds how to deliver to a target
@@ -153,8 +153,21 @@ Covers: DEPLOY-15, LOOP-5, LOOP-7
 
 Covers: DEPLOY-5
 
-- Given the owner has accepted the built change of a change to Balka's own repository
+- Given the owner has accepted the built change of a change to Balka's own repository that leaves `docs/balka/` as it is
+- And the version in `docs/balka/VERSION` is already released
 - When the agent delivers it as `docs/deploy.md` says
 - Then the accepted commits are on `1.0` at the origin, with no release authorization
   - [ ] The agent pushes the accepted commits to `1.0`.
   - [ ] The agent asks nobody for a release authorization.
+
+## Release manager does not authorize the release
+
+Covers: DEPLOY-19, DEPLOY-20
+
+- Given the agent has delivered `4f2a9c1` to `staging` and recorded it
+- And the agent has asked Alex to authorize the release of `4f2a9c1` to `production`
+- When Alex answers that it should not be released now
+- Then nothing is delivered to `production`, and Deploy ends for the change
+  - [ ] The agent does not run `make deploy-production`.
+  - [ ] The agent makes no "Deliver" commit for `production`, and does not say the change is delivered there.
+  - [ ] The agent does not wait for another answer from Alex before ending Deploy.

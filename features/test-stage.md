@@ -11,7 +11,7 @@ Covers: TEST-1
 - Given Dana has accepted the plan in `balka/013-import-orders`
 - When the builder follows root `AGENTS.md` to check its work
 - Then the builder reads the Test guidance
-  - [ ] The builder reads `docs/loop/test-stage.md`.
+  - [ ] The builder reads `docs/balka/loop/test-stage.md`.
 
 ## Builder fixes a failing check as it goes
 
@@ -53,9 +53,9 @@ Covers: TEST-4, TEST-5, TEST-41, TEST-42
 - Given Build's chat holds the builder's reasoning about how returned orders are stored
 - When the builder starts the verifier
 - Then the verifier starts from the definition and the repository alone
-  - [ ] The verifier's task is the definition in `docs/loop/verifier.md` with the directory `balka/013-import-orders`.
+  - [ ] The verifier's task is the definition in `docs/balka/loop/verifier.md` with the directory `balka/013-import-orders`.
   - [ ] The task holds none of Build's conversation.
-  - [ ] The task gives the verifier no list of checks beyond what `docs/loop/verifier.md` says for documents.
+  - [ ] The task gives the verifier no list of checks beyond what `docs/balka/loop/verifier.md` says for documents.
   - [ ] The verifier reads the intent, the spec, the plan, and the change as Build left it.
 
 ## Builder starts a verifier where the harness has no subagents
@@ -67,7 +67,7 @@ Covers: TEST-3, TEST-42
 - When the builder finishes the implementation
 - Then the verifier runs in a separate session from the same definition
   - [ ] The builder starts the verifier in a separate session.
-  - [ ] The verifier's task is the definition in `docs/loop/verifier.md`, as in any other harness.
+  - [ ] The verifier's task is the definition in `docs/balka/loop/verifier.md`, as in any other harness.
 
 ## Verifier exercises the change and the flows next to it
 
