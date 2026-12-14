@@ -26,6 +26,7 @@ No `CORE`, `ADOPT`, `UPDATE`, or `RELEASE` ID was used before.
 ### Changed
 
 - LOOP-1, LOOP-2, PLAN-1, PLAN-2, DESIGN-1, BUILD-1, TEST-1, TEST-42, DEPLOY-1, and MAINTAIN-1: the path `docs/loop/` becomes `balka/loop/`, because the loop guidance moves into the core. Nothing else in them changes.
+- LOOP-12: accepted work is pushed where the project's documents say it goes, and the core names no branch and no way of landing work. It said "to the current working branch". The owner decided on 2026-12-14 that Balka should not tie a project to a working branch. DEPLOY-14, MAINTAIN-13, and MAINTAIN-27 refer to LOOP-12 where they repeated the phrase.
 - DEPLOY-2 and MAINTAIN-2: the procedures are at `docs/deploy.md` and `docs/maintain.md`, where they said "in its `docs/`", because the core has to name them by a path that is the same in every project (CORE-4). An agent "reaches" them from root `AGENTS.md`, where they said root `AGENTS.md` routes to them, because the route now passes through the core entry.
 - DEPLOY-5: Balka's delivery procedure names two targets, the branch `main` and the release. It said the branch `1.0` was the one target; the owner said on 2026-12-14 that `main` is the working branch.
 - KNOW-3: root `AGENTS.md` sends every task to the core entry, which maps the work on a change, and maps the project's other work itself. It said root `AGENTS.md` maps each kind of work.
@@ -57,7 +58,9 @@ Balka has no scenario runner: **these scenarios have not been run**. They are Ma
   - "Reader finds a link in `AGENTS.md` instead of a copy" follows `AGENTS.md` to the core entry, which links to `balka/project-knowledge.md`, because of the new KNOW-3.
   - "Reader opens the README as the front page" has a Given that `docs/product.md` says what Balka provides, because the vocabulary is no longer there. Its expectations are unchanged.
   - "Reader looks up exact behavior from the guidance" checks that `docs/product.md` points to the contract, where it checked `docs/project-knowledge.md`, because the core no longer links to Balka's clauses and scenarios (CORE-5).
+  - \"Agent treats a record as no evidence\" names the capability review at its new path, `balka/000-capability-review/capability-review.md`.
 - In [`features/deploy-stage.md`](../../features/deploy-stage.md), "Agent delivers a change to Balka" gains two Givens, that the change leaves the core as it is and that the version is released, because only then does the agent still ask nobody for a release authorization (RELEASE-5). It names the branch `main` where it named `1.0`.
+- In `features/deploy-stage.md` and [`features/maintain-stage.md`](../../features/maintain-stage.md), the three expectations that a commit is pushed \"to the current working branch\" say \"where the project's documents say accepted work goes\", following LOOP-12.
 
 ### Retired
 
@@ -112,7 +115,7 @@ For the core to read correctly in any project (CORE-4, CORE-5):
 - **`docs/product.md`.** What Balka is and its current scope, with the core, adoption, update, and release in it. The vocabulary is a link to `balka/concepts.md`.
 - **`docs/loop.md` (new), Balka's loop rules (CORE-11).** A term every project uses goes into `balka/concepts.md`, in place of `docs/product.md` in the Design guidance. A change that changes `balka/` raises the version and writes its release notes in Build, as RELEASE-2 and RELEASE-3 say, and its plan names both.
 - **`docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the change directories, and `balka/todo.md`.** Stay where they are; they are at the standard paths already.
-- **`balka/capability-review.md`.** A record of Balka's own that is neither a numbered directory nor `todo.md`, so it would travel to projects with the core. It has to move; where is an open question.
+- **`balka/capability-review.md`.** Moves with `git mv` to `balka/000-capability-review/capability-review.md`, so that Balka's own record is in a numbered directory and does not travel with the core. The links to it follow.
 - **Root `README.md`.** Links to `balka/README.md` and to `balka/adopt.md` for a project that wants to adopt Balka, and its other links follow the moves.
 
 Existing change records keep their links to the old paths, which will no longer resolve. They are records and are not rewritten.
@@ -155,7 +158,7 @@ Against Steppe, this gives: `docs/estate.md` moves into `docs/product.md` (Names
   - **Deliver.** `git tag -a v<version> <revision>`, then `git push origin v<version>`.
   - **Check.** `git ls-remote --tags origin v<version>` shows the tag on that revision.
   - **Roll back.** None: the tag stays, and a wrong version is corrected by a later one. When the push failed, nothing was released.
-- The working branch is `main`: the first target in `docs/deploy.md` becomes `main`, with the same command, check, and rollback. `main` at the origin has to be brought up to `1.0` first, which is a fast-forward. Tags are named `v<version>`.
+- Balka's accepted work goes to `main`: the first target in `docs/deploy.md` becomes `main`, with the same command, check, and rollback. `main` at the origin has to be brought up to `1.0` first, which is a fast-forward. Tags are named `v<version>`.
 
 This change is the first release: Build writes `VERSION` as `1.0`, and its Deploy asks Nikita to authorize `v1.0`.
 
@@ -211,11 +214,11 @@ The owner answered these in chat on 2026-12-14:
 1. **Where the core lives.** In `balka/`, with a README that explains the whole directory, and the loop guidance in `balka/loop/`. The numbered change directories and `balka/todo.md` are the project's; everything else in `balka/` is the core (CORE-1).
 2. **Clause IDs in the guidance.** The core's guidance stops citing Balka's clause IDs and linking to Balka's contract: the core has to explain itself without depending on anything outside it (CORE-5).
 3. **Existing scenarios in an adopting project.** It depends on their state. Usable scenarios stay as they are (ADOPT-11). Where they are unstructured or missing, adoption brings the structure or writes the scenarios from scratch, on the owner's decision (ADOPT-16).
-4. **Versions and the working branch.** `<major>.<minor>`. The working branch is `main` (DEPLOY-5).
+4. **Versions and branches.** `<major>.<minor>`. Balka's accepted work goes to `main` (DEPLOY-5), which was fast-forwarded to `1.0` at the origin on the owner's word. The core names no working branch: where accepted work lands is the project's to say (LOOP-12).
 5. **A release that is not authorized.** No clause: it is self-explanatory. DEPLOY-19 and DEPLOY-20 were removed from the draft.
 6. **What the release notes ask of a project.** The update reports it and changes nothing in the project's files (UPDATE-7).
+7. **The capability review.** It moves to `balka/000-capability-review/`.
 
 Still open:
 
-1. **A project's own loop rules.** The draft has one file, `docs/loop.md`, which applies in place of the core where they differ (CORE-8 to CORE-12). The owner is thinking about it, and has said the core should not tie a project to a working branch.
-2. **`balka/capability-review.md`.** Where Balka's own record moves, so that it does not travel with the core.
+1. **A project's own loop rules.** The draft has one file, `docs/loop.md`, which applies in place of the core where they differ (CORE-8 to CORE-12). The owner has not accepted this part. The scenarios that use a pull-request rule as their example of a loop rule change with the answer, since landing by pull request no longer differs from the core.

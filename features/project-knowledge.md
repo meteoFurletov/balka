@@ -72,7 +72,7 @@ Covers: KNOW-11, KNOW-13
 
 Covers: KNOW-11
 
-- Given `balka/capability-review.md` says the old watcher detected CI drift
+- Given `balka/000-capability-review/capability-review.md` says the old watcher detected CI drift
 - And no current guidance or check covers CI drift
 - When an agent is asked whether Balka detects CI drift
 - Then the agent answers from current knowledge, not the record

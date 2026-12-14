@@ -24,7 +24,7 @@ Covers: UPDATE-1, UPDATE-2, UPDATE-3
 Covers: UPDATE-4, UPDATE-5
 
 - Given the project's core matches Balka's at `v1.0`
-- And Balka's working branch holds a version 1.3 that is not released
+- And Balka's `main` holds a version 1.3 that is not released
 - When Dana asks the agent to update
 - Then the project's core becomes that of 1.2, and nothing else changes on its own
   - [ ] The agent follows the `balka/update.md` of 1.2.

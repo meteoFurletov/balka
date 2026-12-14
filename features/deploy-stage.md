@@ -46,7 +46,7 @@ Covers: DEPLOY-7, DEPLOY-13, DEPLOY-14
 - Then the delivery is recorded in Git, without Dana
   - [ ] The agent makes a commit "Deliver: Import orders" that changes no files.
   - [ ] The commit's message names `4f2a9c1`, `staging`, and the output of `make status-staging`.
-  - [ ] The agent pushes the commit to the current working branch.
+  - [ ] The agent pushes the commit where the project's documents say accepted work goes.
   - [ ] The agent does not ask Dana to confirm the delivery.
 
 ## Agent delivers a change that leaves the procedure as it is

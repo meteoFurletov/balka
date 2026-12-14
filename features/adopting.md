@@ -21,7 +21,7 @@ Covers: ADOPT-1, ADOPT-2
 - Then it follows one procedure and takes a released version
   - [ ] Balka's root README links to `balka/README.md` and to `balka/adopt.md`.
   - [ ] The agent gets Balka at the tag `v1.0` with Git, and installs nothing.
-  - [ ] The agent does not take the core from Balka's working branch.
+  - [ ] The agent does not take the core from Balka's `main`.
 
 ## Agent reports before it writes
 

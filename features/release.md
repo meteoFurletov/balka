@@ -2,7 +2,7 @@
 
 Scenarios for the [Release](../docs/behavior.md#release) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
-These scenarios describe Balka's own repository. Its working branch is `main`, and Nikita Furletov authorizes its releases.
+These scenarios describe Balka's own repository. Its accepted work goes to the branch `main`, and Nikita Furletov authorizes its releases.
 
 ## Build raises the version for a change to the core
 
