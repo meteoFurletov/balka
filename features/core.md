@@ -27,15 +27,17 @@ Covers: CORE-3, CORE-4
   - [ ] The `docs/deploy.md` the agent reads is the orders project's, with its targets `staging` and `production`.
   - [ ] The agent reads nothing about Balka's own targets.
 
-## Agent in a project finds the rules for every task
+## Reader opens a project's root `AGENTS.md`
 
-Covers: CORE-3
+Covers: KNOW-3, CORE-3
 
-- Given the orders project's root `AGENTS.md` holds only what the project wrote
-- When an agent starts any task in the orders project
-- Then the agent has Balka's rules for every task from the core entry
-  - [ ] The agent reads the rules for every task in `balka/AGENTS.md`.
-  - [ ] Root `AGENTS.md` holds no copy of them.
+- Given the orders project has adopted Balka
+- When a reader opens its root `AGENTS.md`
+- Then the reader finds a short route, not the process
+  - [ ] It says what the orders project is and how to find its documents.
+  - [ ] It names the few rules every task needs, such as that a question is not permission to change files.
+  - [ ] It sends work on a change to `balka/AGENTS.md`.
+  - [ ] It does not describe the stages, who accepts them, or how a stage ends; `balka/AGENTS.md` and the guidance it routes to do.
 
 ## Reader checks that the core reads the same in any project
 
@@ -62,33 +64,33 @@ Covers: CORE-6
 
 Covers: CORE-7, CORE-8
 
-- Given the orders project has no `docs/loop.md`
-- When Dana asks the agent to make every change of the project land by a pull request
-- Then the rule goes into the project's loop rules, and the core stays as it is
-  - [ ] The agent writes the rule in `docs/loop.md`.
+- Given the core says Build's plan is accepted before implementation
+- When Dana asks the agent to make the orders project build small fixes without an accepted plan
+- Then the rule goes into the project's own documents, and the core stays as it is
+  - [ ] The agent writes the rule in the project's document in `docs/` for how it develops, or in root `AGENTS.md` if every task needs it.
+  - [ ] The agent creates no special file for it.
   - [ ] The agent changes no file of the core.
 
-## Agent follows a loop rule that differs from the core
+## Agent follows a project rule that differs from the core
 
 Covers: CORE-9
 
-- Given the orders project's `docs/loop.md` says that an accepted change lands by a pull request into `main`, in place of the push to the working branch in `balka/loop/AGENTS.md`
-- And Dana has accepted a design
-- When the agent ends the stage
-- Then the agent lands the accepted work as the project's rule says
-  - [ ] The agent read `docs/loop.md` before working on the change, sent there by the core entry.
-  - [ ] The agent opens a pull request into `main` with the `Accept design` commit, and does not push it to `main` directly.
-  - [ ] Everything else about ending the stage follows `balka/loop/AGENTS.md`.
+- Given the orders project's `docs/development.md` says that a small fix is built without an accepted plan
+- And Dana has accepted the design of a small fix
+- When the agent starts Build for it
+- Then the agent builds as the project's rule says
+  - [ ] The agent writes no `plan.md` for acceptance and asks Dana for none.
+  - [ ] Everything else in Build follows `balka/loop/build-stage.md`.
 
 ## Reader tells Balka's rules from the project's
 
 Covers: CORE-10
 
-- Given the orders project's `docs/loop.md` holds the pull-request rule
-- When a reader asks whose rule it is that accepted work lands by a pull request
+- Given the orders project's `docs/development.md` holds the rule about small fixes
+- When a reader asks whose rule it is
 - Then the reader can tell from where the rule is
-  - [ ] The rule is in `docs/loop.md`, outside the core, so it is the project's.
-  - [ ] The rule names `balka/loop/AGENTS.md` as the core document it replaces.
+  - [ ] The rule is in `docs/development.md`, outside the core, so it is the project's.
+  - [ ] The rule that a plan is accepted before implementation is in `balka/loop/build-stage.md`, in the core, so it is Balka's.
 
 ## Agent adds a term every project uses to Balka
 
@@ -96,7 +98,7 @@ Covers: CORE-11, CORE-12
 
 - Given a change to Balka in Design adds a term that every project will use
 - When the agent writes the term down
-- Then the term goes into the core's concepts, as Balka's loop rules say, which also cover the version
-  - [ ] Balka's `docs/loop.md` names the core's concepts as the place, in place of `docs/product.md`.
+- Then the term goes into the core's concepts, as Balka's own documents say, which also cover the version
+  - [ ] Balka's documents outside the core name `balka/concepts.md` as the place, in place of `docs/product.md`.
   - [ ] The agent defines the term in `balka/concepts.md` before any clause uses it.
-  - [ ] Balka's `docs/loop.md` also says that a change to the core raises the version and writes its release notes.
+  - [ ] Balka's documents outside the core also say that a change to the core raises the version and writes its release notes.

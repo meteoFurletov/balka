@@ -6,7 +6,7 @@ The problem and outcome are in [intent.md](intent.md). The guidance every projec
 
 ## Vocabulary
 
-In [`docs/product.md`](../../docs/product.md), all new: **core**, **core entry**, **standard path**, **loop rules**, **adopt**, **version** and **release notes**, **released version**, and **update**.
+In [`docs/product.md`](../../docs/product.md), all new: **core**, **core entry**, **standard path**, **adopt**, **version** and **release notes**, **released version**, and **update**.
 
 Build moves the concepts every project uses, these included, into the core's `balka/concepts.md`. They are in `docs/product.md` now because Design writes terms there.
 
@@ -16,9 +16,9 @@ All are in [`docs/behavior.md`](../../docs/behavior.md).
 
 ### Added
 
-- [Core](../../docs/behavior.md#core), a new feature. CORE-1 and CORE-2: what the core is and holds. CORE-3: the core entry. CORE-4 and CORE-5: standard paths, and nothing of Balka's own project in the core. CORE-6: Balka's repository uses the core as any project does. CORE-7: only Balka's repository changes the core. CORE-8 to CORE-10: a project's loop rules. CORE-11 and CORE-12: Balka's own loop rules.
-- [Adopting](../../docs/behavior.md#adopting), a new feature. ADOPT-1 and ADOPT-2: one procedure, from a released version. ADOPT-3 and ADOPT-4: the report before writing, and conflicts. ADOPT-5: what the project receives. ADOPT-6 and ADOPT-7: what the project writes itself, and its root `AGENTS.md`. ADOPT-8 to ADOPT-10: reusing existing documents, their links, and existing rules that differ from the core. ADOPT-11 and ADOPT-16: existing scenarios, usable or not. ADOPT-12: existing change records. ADOPT-13: documents the project lacks. ADOPT-14: running it again. ADOPT-15: the closing report.
-- [Updating](../../docs/behavior.md#updating), a new feature. UPDATE-1 to UPDATE-3: which version a project has and what newer ones change. UPDATE-4 and UPDATE-5: what an update takes and replaces. UPDATE-6: an update that cannot be applied cleanly. UPDATE-7: what the release notes ask of a project. UPDATE-8: loop rules. UPDATE-9: the closing report.
+- [Core](../../docs/behavior.md#core), a new feature. CORE-1 and CORE-2: what the core is and holds. CORE-3: the core entry. CORE-4 and CORE-5: standard paths, and nothing of Balka's own project in the core. CORE-6: Balka's repository uses the core as any project does. CORE-7: only Balka's repository changes the core. CORE-8 to CORE-10: a project's own rules, in its own documents. CORE-11 and CORE-12: Balka's own rules.
+- [Adopting](../../docs/behavior.md#adopting), a new feature. ADOPT-1 and ADOPT-2: one procedure, from a released version. ADOPT-3 and ADOPT-4: the report before writing, and conflicts. ADOPT-5: what the project receives. ADOPT-6, ADOPT-7, and ADOPT-17: what the project writes itself, and its short root `AGENTS.md`. ADOPT-8 to ADOPT-10: reusing existing documents, their links, and existing rules that differ from the core. ADOPT-11 and ADOPT-16: existing scenarios, usable or not. ADOPT-12: existing change records. ADOPT-13: documents the project lacks. ADOPT-14: running it again. ADOPT-15: the closing report.
+- [Updating](../../docs/behavior.md#updating), a new feature. UPDATE-1 to UPDATE-3: which version a project has and what newer ones change. UPDATE-4 and UPDATE-5: what an update takes and replaces. UPDATE-6: an update that cannot be applied cleanly. UPDATE-7: what the release notes ask of a project. UPDATE-8: the closing report.
 - [Release](../../docs/behavior.md#release), a new feature. RELEASE-1 to RELEASE-3: the version and the release notes. RELEASE-4: what a released version is. RELEASE-5 to RELEASE-7: the release as a target of Balka's delivery procedure, its check, and its rollback.
 
 No `CORE`, `ADOPT`, `UPDATE`, or `RELEASE` ID was used before.
@@ -29,7 +29,7 @@ No `CORE`, `ADOPT`, `UPDATE`, or `RELEASE` ID was used before.
 - LOOP-12: accepted work is pushed where the project's documents say it goes, and the core names no branch and no way of landing work. It said "to the current working branch". The owner decided on 2026-12-14 that Balka should not tie a project to a working branch. DEPLOY-14, MAINTAIN-13, and MAINTAIN-27 refer to LOOP-12 where they repeated the phrase.
 - DEPLOY-2 and MAINTAIN-2: the procedures are at `docs/deploy.md` and `docs/maintain.md`, where they said "in its `docs/`", because the core has to name them by a path that is the same in every project (CORE-4). An agent "reaches" them from root `AGENTS.md`, where they said root `AGENTS.md` routes to them, because the route now passes through the core entry.
 - DEPLOY-5: Balka's delivery procedure names two targets, the branch `main` and the release. It said the branch `1.0` was the one target; the owner said on 2026-12-14 that `main` is the working branch.
-- KNOW-3: root `AGENTS.md` sends every task to the core entry, which maps the work on a change, and maps the project's other work itself. It said root `AGENTS.md` maps each kind of work.
+- KNOW-3: root `AGENTS.md` is short. It says what the project is, how to find its documents, and where work on a change starts, and holds the few rules every task needs; everything else is in the document for its topic. It said root `AGENTS.md` maps each kind of work to its source. The owner asked on 2026-12-14 for a laconic `AGENTS.md` that keeps only Balka's core ideas and the way to find documents.
 
 ### Retired
 
@@ -46,8 +46,8 @@ Balka has no scenario runner: **these scenarios have not been run**. They are Ma
 ### Added
 
 - [`features/core.md`](../../features/core.md), 9 scenarios covering every Core clause.
-- [`features/adopting.md`](../../features/adopting.md), 13 scenarios covering every Adopting clause.
-- [`features/updating.md`](../../features/updating.md), 6 scenarios covering every Updating clause.
+- [`features/adopting.md`](../../features/adopting.md), 14 scenarios covering every Adopting clause.
+- [`features/updating.md`](../../features/updating.md), 5 scenarios covering every Updating clause.
 - [`features/release.md`](../../features/release.md), 6 scenarios covering every Release clause.
 
 ### Changed
@@ -75,8 +75,8 @@ LOOP-2 and PLAN-2 change and have no scenario; they had none before this change.
 ### What the scenarios freeze
 
 - That the core is in `balka/`, next to the project's numbered change directories and `balka/todo.md`, and in it the paths `README.md`, `AGENTS.md`, `concepts.md`, `project-knowledge.md`, `loop/`, `adopt.md`, `update.md`, `VERSION`, and `release-notes.md`.
-- The standard paths, and `docs/loop.md` for a project's loop rules.
-- That root `AGENTS.md` holds no copy of the core's rules, so every task takes one more step, to the core entry.
+- The standard paths, and that a project's own rules need no special file.
+- That root `AGENTS.md` is short and does not describe the stages, so work on a change takes one more step, to the core entry.
 - That the core cites no clause ID and no scenario of Balka's.
 - That adoption and update take only a released version, and that the tag `v<version>` is what makes one.
 - That adoption reports before it writes, leaves usable scenarios and all change records untouched, writes no clauses for those scenarios, and asks the owner about scenarios that are not usable.
@@ -84,7 +84,7 @@ LOOP-2 and PLAN-2 change and have no scenario; they had none before this change.
 - That the version rises by a minor step in the commit that changes the core, and not while the version is unreleased.
 - That a release tag is never moved or deleted.
 
-They do not freeze the wording of the guidance or the procedures, the commands an agent uses to fetch Balka or compare directories, the layout of a report to the owner, the layout of `docs/loop.md` beyond naming the core document a rule replaces, or the layout of the release notes beyond a section for each version.
+They do not freeze the wording of the guidance or the procedures, the commands an agent uses to fetch Balka or compare directories, the layout of a report to the owner, which document in `docs/` a project puts a rule in, how short "short" is, or the layout of the release notes beyond a section for each version.
 
 ## Design
 
@@ -96,7 +96,7 @@ In Balka's repository, everything in `balka/` except the numbered change directo
 
 - **`README.md`.** What Balka is, what the directory holds, which parts are Balka's and which the project's, and where to start: the core entry for work, `adopt.md` and `update.md` for taking Balka in.
 
-- **`AGENTS.md`, the core entry.** It replaces today's `balka/AGENTS.md`, whose note on change records it keeps. "Where to start" for work on a change, taken from today's root `AGENTS.md`, with each route naming the core document and the project's document by its standard path; the route to adopting and updating; and the rules for every task that apply in any project. It tells the agent to read `docs/loop.md` before any work on a change, when the project has one, and that it applies where it differs from the core. It says that the core comes from Balka, is replaced by an update, and is not edited in a project.
+- **`AGENTS.md`, the core entry.** It replaces today's `balka/AGENTS.md`, whose note on change records it keeps. It holds "Where to start" for work on a change, taken from today's root `AGENTS.md`, with each route naming the core document and the project's document by its standard path; the route to adopting and updating; and the rules for work on a change that today's root `AGENTS.md` holds under "Every task" and that apply in any project. It says that what the project's own documents say applies where it differs from the core, that the core comes from Balka and is replaced by an update, and that it is not edited in a project.
 - **`concepts.md`.** The Concepts section of today's `docs/product.md`, without what is true only of Balka's own project, such as that Balka has no scenario runner.
 - **`loop/`.** Today's `docs/loop/`, moved with `git mv`: `AGENTS.md`, the six stage documents, and `verifier.md`.
 - **`project-knowledge.md` and `piecemeal-growth.md`.** Moved from `docs/`.
@@ -111,9 +111,9 @@ For the core to read correctly in any project (CORE-4, CORE-5):
 
 ### Balka's own project
 
-- **Root `AGENTS.md`.** What Balka is; a sentence sending every task to `balka/AGENTS.md`; Balka's own routes, which are the playbook for work on the loop and `docs/product.md` for what Balka provides; Balka's own rules, which are the rule to keep Balka independent of the app, model, or harness, and that in this repository `balka/` is the core's source and is changed through Balka's changes.
+- **Root `AGENTS.md`.** Laconic, in the shape of the owner's example: what Balka is in a line or two; how to find the documents (`tree docs`, then `docs/product.md` for what Balka provides, `docs/behavior.md` for the contract, and the playbook for work on the loop); `balka/AGENTS.md` for any work on a change; and the few rules every task needs: the contract changes only in Design, a question is not permission to change files, and Balka stays independent of the app, model, or harness. The rest of today's "Every task" moves to the core entry or to the document for its topic.
 - **`docs/product.md`.** What Balka is and its current scope, with the core, adoption, update, and release in it. The vocabulary is a link to `balka/concepts.md`.
-- **`docs/loop.md` (new), Balka's loop rules (CORE-11).** A term every project uses goes into `balka/concepts.md`, in place of `docs/product.md` in the Design guidance. A change that changes `balka/` raises the version and writes its release notes in Build, as RELEASE-2 and RELEASE-3 say, and its plan names both.
+- **Balka's own rules (CORE-11, CORE-12).** `docs/product.md` says that a term every project uses goes into `balka/concepts.md`, in place of `docs/product.md` in the Design guidance. `docs/deploy.md` says that a change to the core raises the version and writes its release notes in Build, as RELEASE-2 and RELEASE-3 say, and that its plan names both. There is no `docs/loop.md`.
 - **`docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the change directories, and `balka/todo.md`.** Stay where they are; they are at the standard paths already.
 - **`balka/capability-review.md`.** Moves with `git mv` to `balka/000-capability-review/capability-review.md`, so that Balka's own record is in a numbered directory and does not travel with the core. The links to it follow.
 - **Root `README.md`.** Links to `balka/README.md` and to `balka/adopt.md` for a project that wants to adopt Balka, and its other links follow the moves.
@@ -127,15 +127,15 @@ Existing change records keep their links to the old paths, which will no longer 
 1. **Get Balka.** Clone Balka at its newest release tag into a temporary directory outside the project, with Git.
 2. **Survey, read-only.** For the core's files in `balka/` and each standard path, find whether the project has nothing there, has what Balka keeps there, or has something else, which is a conflict. Find the documents the project already maintains that hold product knowledge, a delivery or maintenance procedure, or rules about how changes move, and whether its scenarios are in a usable state (ADOPT-11, ADOPT-16). Report to the owner as ADOPT-3 says, and wait while a conflict is undecided.
 3. **Take in the core.** Copy everything in the clone's `balka/` except its numbered directories and `todo.md`.
-4. **Root `AGENTS.md`.** Add the sentence that sends every task to the core entry. The procedure gives the sentence to copy.
+4. **Root `AGENTS.md`.** Add the short passage ADOPT-7 names, which the procedure gives to copy and adapt. Where the file holds more than a short route, propose to the owner what moves to `docs/` (ADOPT-17).
 5. **The project's documents.** For each of `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, `docs/maintain.md`, and `balka/todo.md`: move what the project has, with `git mv` when a whole file moves, or write it from the project's files and the owner's answers. The procedure says what each holds by linking to the core document that defines it, and gives no template. For `docs/behavior.md` in a project with usable scenarios, it lists each existing feature with a link to its scenario file and no clauses (ADOPT-11).
-6. **Rules that differ.** Ask the owner about each rule on how changes move that differs from the core, and write the ones kept into `docs/loop.md`.
+6. **Rules that differ.** Ask the owner about each rule on how changes move that differs from the core, and keep the ones kept in the project's own documents (CORE-8).
 7. **Links.** Update links to moved documents everywhere except the change records.
 8. **Report** as ADOPT-15 says.
 
 Each step first checks what is in place and skips it, which is what makes running it again safe (ADOPT-14). In a project that already lands its changes by a process, the adoption is carried as one of the project's changes, as Steppe's will be.
 
-Against Steppe, this gives: `docs/estate.md` moves into `docs/product.md` (Names, Facts) and `docs/deploy.md` (How changes land); the fifteen `.feature` files and their step code stay and keep running, and `docs/behavior.md` lists them; `balka/001` to `balka/020` stay, with `R`-numbered requirements in their specs, and the next change is `021`; the rules in root `AGENTS.md` that changes land by pull request and that the agent merges its own pull request are the ones the owner is asked about; `docs/maintain.md` is written from Nikita's answers. `balka/PROPOSALS.md` is reported as a conflict, since it is in `balka/` and is neither a change directory, `todo.md`, nor the core. What becomes of the plugin's block in `AGENTS.md`, `.claude/balka.json`, `REVIEW.md`, and the hooks is for Steppe's migration intent, and the procedure says nothing about them.
+Against Steppe, this gives: `docs/estate.md` moves into `docs/product.md` (Names, Facts) and `docs/deploy.md` (How changes land); the fifteen `.feature` files and their step code stay and keep running, and `docs/behavior.md` lists them; `balka/001` to `balka/020` stay, with `R`-numbered requirements in their specs, and the next change is `021`; the rules in root `AGENTS.md` that changes land by pull request and that the agent merges its own pull request stay the project's, since the core names no way of landing work; root `AGENTS.md` loses the plugin's long block only by Steppe's own decision; `docs/maintain.md` is written from Nikita's answers. `balka/PROPOSALS.md` is reported as a conflict, since it is in `balka/` and is neither a change directory, `todo.md`, nor the core. What becomes of the plugin's block in `AGENTS.md`, `.claude/balka.json`, `REVIEW.md`, and the hooks is for Steppe's migration intent, and the procedure says nothing about them.
 
 ### Updating
 
@@ -146,8 +146,8 @@ Against Steppe, this gives: `docs/estate.md` moves into `docs/product.md` (Names
 3. **Tell the owner** the project's version, the newer released versions, and what the release notes of each say (UPDATE-3). When asked only which Balka the project has, stop here.
 4. **Compare** the project's core with Balka's at the tag for the project's version, for example with `diff -r`, leaving out the numbered directories and `todo.md`. On any difference, report and stop (UPDATE-6).
 5. **Replace** the core with the newer version's, leaving the numbered directories and `todo.md`.
-6. **Report what the release notes ask of a project**, version by version, without doing it (UPDATE-7), and name the loop rules to look at again (UPDATE-8).
-7. **Report** as UPDATE-9 says.
+6. **Report what the release notes ask of a project**, version by version, without doing it (UPDATE-7).
+7. **Report** as UPDATE-8 says.
 
 ### Versions and the release
 
@@ -193,7 +193,7 @@ An agent with no prior context compared the intent with the diff of `docs/produc
 - **What a conflict is.** ADOPT-4 gives an example and says that the project's root `AGENTS.md`, README, existing scenarios, and existing records are not conflicts.
 - **A target with nothing for a change.** RELEASE-5 says DEPLOY-15 then counts only the other target, and that the request shows the release notes.
 - **`balka/concepts.md`** is named in CORE-2 and CORE-11.
-- **One rule in several clauses.** CORE-6 and ADOPT-7 refer to KNOW-3 for the root route, and KNOW-3 no longer has an unclear "itself".
+- **One rule in several clauses.** CORE-6 and ADOPT-7 refer to KNOW-3 for the root `AGENTS.md`.
 - **An option nobody asked for.** ADOPT-2 and UPDATE-4 take the newest released version, with no other version on the owner's word.
 - **Update's tools.** UPDATE-1 says updating needs only what adopting needs.
 - **Scenario shape.** Covers lines now match what the expectations check, two scenarios lost a second action, and the definitions of the core, a released version, and an update in `docs/product.md` agree with their clauses.
@@ -219,6 +219,4 @@ The owner answered these in chat on 2026-12-14:
 6. **What the release notes ask of a project.** The update reports it and changes nothing in the project's files (UPDATE-7).
 7. **The capability review.** It moves to `balka/000-capability-review/`.
 
-Still open:
-
-1. **A project's own loop rules.** The draft has one file, `docs/loop.md`, which applies in place of the core where they differ (CORE-8 to CORE-12). The owner has not accepted this part. The scenarios that use a pull-request rule as their example of a loop rule change with the answer, since landing by pull request no longer differs from the core.
+8. **A project's own rules, and root `AGENTS.md`.** Root `AGENTS.md` is laconic, like the example the owner gave: it keeps only Balka's core ideas and the way to find documents, and everything else is out of it (KNOW-3, ADOPT-7, ADOPT-17). A project's own rules follow the same rules as the rest of its knowledge: the few every task needs in root `AGENTS.md`, the rest in `docs/` (CORE-8). There is no `docs/loop.md`.

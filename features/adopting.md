@@ -4,7 +4,7 @@ Scenarios for the [Adopting](../docs/behavior.md#adopting) clauses. Balka has no
 
 The project in these scenarios imports orders and is modelled on Steppe, the project the adoption is designed against. Dana owns it. Before adoption it has:
 
-- a root `AGENTS.md` that says what the project is, names its commands, and says that every change lands in `main` by a pull request, which the agent merges once the checks pass;
+- a root `AGENTS.md` that says what the project is and names its commands, and also holds two long sections: one on how the earlier process ran, which says that a plan is never accepted separately, and one on the design system;
 - `docs/estate.md`, which holds the project's names and facts, and a section on how changes land: the targets, the deploy command, and the rollback;
 - `features/orders.feature` and `features/returns.feature`, Gherkin files with step code under `features/steps/`, which `npm run scenarios` runs;
 - the change records `balka/001-first-import` to `balka/020-returns`, written by an earlier process, each with an intent, a spec that numbers its requirements `R1`, `R2`, and so on, and a plan;
@@ -58,16 +58,29 @@ Covers: ADOPT-5, CORE-1
   - [ ] `balka/VERSION` in the project says `1.0`.
   - [ ] No other file of Balka's repository is in the project: not its `docs/behavior.md`, its `features/`, its `docs/deploy.md`, or its `balka/todo.md`.
 
-## Agent routes the project's root to the core
+## Agent adds the short passage to root `AGENTS.md`
 
 Covers: ADOPT-7, KNOW-3
 
 - Given the project has received the core
 - When the agent edits root `AGENTS.md`
-- Then every task reaches the core entry, and the project's own text stays
-  - [ ] Root `AGENTS.md` sends every task to `balka/AGENTS.md`.
+- Then the route to Balka is there in a few lines, and the project's own text stays
+  - [ ] Root `AGENTS.md` says how to find the project's documents and where its product knowledge and contract are.
+  - [ ] Root `AGENTS.md` sends work on a change to `balka/AGENTS.md`.
+  - [ ] Root `AGENTS.md` says that the contract changes only in Design and that a question is not permission to change files.
   - [ ] Root `AGENTS.md` still says what the project is and names its commands.
-  - [ ] Root `AGENTS.md` holds no copy of the core's rules.
+  - [ ] Root `AGENTS.md` does not describe the stages.
+
+## Agent shortens a long root `AGENTS.md`
+
+Covers: ADOPT-17
+
+- Given root `AGENTS.md` holds a long section on the design system
+- When the agent comes to root `AGENTS.md`
+- Then Dana decides what moves out, and nothing is lost
+  - [ ] The agent proposes to Dana to move the design-system section to a document in `docs/`.
+  - [ ] The agent does not move it before Dana answers.
+  - [ ] After Dana agrees, the section is in `docs/` with the wording it had, and root `AGENTS.md` no longer holds it.
 
 ## Agent reuses the project's documents
 
@@ -86,12 +99,12 @@ Covers: ADOPT-8, ADOPT-9
 
 Covers: ADOPT-10
 
-- Given root `AGENTS.md` says the agent merges a change's pull request once the checks pass
-- And the core says accepted work is pushed to the working branch
+- Given root `AGENTS.md` says that a plan is never accepted separately
+- And the core says Build's plan is accepted before implementation
 - When the agent comes to that rule
 - Then Dana decides what becomes of it
-  - [ ] The agent asks Dana whether the pull-request rule becomes a loop rule in `docs/loop.md` or is dropped.
-  - [ ] The agent neither drops the rule nor writes it into `docs/loop.md` before Dana answers.
+  - [ ] The agent asks Dana whether the project keeps the rule about plans, in its own documents, or drops it.
+  - [ ] The agent neither drops the rule nor moves it before Dana answers.
 
 ## Project keeps its scenarios
 
