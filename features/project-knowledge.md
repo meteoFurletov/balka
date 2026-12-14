@@ -6,23 +6,23 @@ Scenarios for the [Project knowledge](../docs/behavior.md#project-knowledge) cla
 
 Covers: KNOW-1, KNOW-3, KNOW-4, KNOW-13
 
-- Given `docs/balka/concepts.md` defines "owner" in Balka's vocabulary
+- Given `balka/concepts.md` defines "owner" in Balka's vocabulary
 - When a fresh agent is asked what "owner" means in Balka
 - Then the agent answers from the vocabulary it reached through the route
   - [ ] The agent starts from `AGENTS.md`.
-  - [ ] `AGENTS.md` leads it to the core entry, and the core entry to `docs/balka/concepts.md`.
-  - [ ] The agent answers from the definition in `docs/balka/concepts.md`.
+  - [ ] `AGENTS.md` leads it to the core entry, and the core entry to `balka/concepts.md`.
+  - [ ] The agent answers from the definition in `balka/concepts.md`.
   - [ ] The agent has not opened the change directories under `balka/`.
 
 ## Reader finds a link in `AGENTS.md` instead of a copy
 
 Covers: KNOW-3, KNOW-13
 
-- Given `docs/balka/project-knowledge.md` holds the documentation-writing rules
+- Given `balka/project-knowledge.md` holds the documentation-writing rules
 - When a reader follows `AGENTS.md` to the core entry
 - Then the route points to the rules instead of copying them
-  - [ ] `AGENTS.md` links to the core entry, `docs/balka/AGENTS.md`.
-  - [ ] The core entry links to `docs/balka/project-knowledge.md` for writing documentation.
+  - [ ] `AGENTS.md` links to the core entry, `balka/AGENTS.md`.
+  - [ ] The core entry links to `balka/project-knowledge.md` for writing documentation.
   - [ ] Neither `AGENTS.md` nor the core entry repeats those writing rules.
 
 ## Reader opens the README as the front page
@@ -89,4 +89,4 @@ Covers: KNOW-12, KNOW-13
 - Then `docs/product.md` points to the contract for exact behavior
   - [ ] `docs/product.md` links to `docs/behavior.md` and to `features/` for exact behavior.
   - [ ] `docs/product.md` does not restate the clauses or the scenarios' steps.
-  - [ ] `docs/balka/project-knowledge.md` does not restate them either.
+  - [ ] `balka/project-knowledge.md` does not restate them either.

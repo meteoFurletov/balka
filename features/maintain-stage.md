@@ -17,7 +17,7 @@ Covers: MAINTAIN-1, MAINTAIN-2
 - Given the agent has recorded the delivery of `4f2a9c1`
 - When an agent asked to start Maintain for `balka/013-import-orders` follows root `AGENTS.md`
 - Then the agent reads the Maintain guidance and the project's maintenance procedure before it observes
-  - [ ] The agent reads `docs/balka/loop/maintain-stage.md`.
+  - [ ] The agent reads `balka/loop/maintain-stage.md`.
   - [ ] The agent reads `docs/maintain.md`.
 
 ## Agent finds what the maintenance procedure names

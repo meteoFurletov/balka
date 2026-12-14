@@ -11,7 +11,7 @@ Covers: DESIGN-1
 - Given Dana has accepted the intent in `balka/013-import-orders`
 - When an agent asked to start Design for it follows root `AGENTS.md`
 - Then the agent reads the Design guidance before it designs
-  - [ ] The agent reads `docs/balka/loop/design-stage.md` before writing `spec.md`.
+  - [ ] The agent reads `balka/loop/design-stage.md` before writing `spec.md`.
 
 ## Agent defines a new term before a clause uses it
 

@@ -9,7 +9,7 @@ Covers: PLAN-1
 - Given Dana asks an agent to draft an intent for importing orders from CSV
 - When the agent follows root `AGENTS.md`
 - Then the agent reads the Plan guidance before it drafts
-  - [ ] The agent reads `docs/balka/loop/plan-stage.md` before writing `intent.md`.
+  - [ ] The agent reads `balka/loop/plan-stage.md` before writing `intent.md`.
 
 ## Agent clarifies an idea before writing it down
 

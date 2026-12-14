@@ -11,7 +11,7 @@ Covers: BUILD-1
 - Given Dana has accepted the design in `balka/013-import-orders`
 - When an agent asked to start Build for it follows root `AGENTS.md`
 - Then the agent reads the Build guidance before it plans
-  - [ ] The agent reads `docs/balka/loop/build-stage.md` before writing `plan.md`.
+  - [ ] The agent reads `balka/loop/build-stage.md` before writing `plan.md`.
 
 ## Agent reads the contract before planning
 

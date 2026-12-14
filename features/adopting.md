@@ -8,7 +8,7 @@ The project in these scenarios imports orders and is modelled on Steppe, the pro
 - `docs/estate.md`, which holds the project's names and facts, and a section on how changes land: the targets, the deploy command, and the rollback;
 - `features/orders.feature` and `features/returns.feature`, Gherkin files with step code under `features/steps/`, which `npm run scenarios` runs;
 - the change records `balka/001-first-import` to `balka/020-returns`, written by an earlier process, each with an intent, a spec that numbers its requirements `R1`, `R2`, and so on, and a plan;
-- no `docs/balka/`, `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, `docs/maintain.md`, or `balka/todo.md`.
+- no core in `balka/`, and no `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, `docs/maintain.md`, or `balka/todo.md`.
 
 Balka's newest released version is 1.0.
 
@@ -19,7 +19,7 @@ Covers: ADOPT-1, ADOPT-2
 - Given Dana asks an agent to adopt Balka in the orders project
 - When the agent starts from Balka's README
 - Then it follows one procedure and takes a released version
-  - [ ] The README links to `docs/balka/adopt.md`.
+  - [ ] Balka's root README links to `balka/README.md` and to `balka/adopt.md`.
   - [ ] The agent gets Balka at the tag `v1.0` with Git, and installs nothing.
   - [ ] The agent does not take the core from Balka's working branch.
 
@@ -30,7 +30,7 @@ Covers: ADOPT-3
 - Given the agent has read the orders project and found no conflict
 - When the agent is ready to adopt
 - Then Dana hears what adoption will do before any file changes
-  - [ ] The agent tells Dana that the project receives `docs/balka/` at version 1.0.
+  - [ ] The agent tells Dana that the project receives the core in `balka/` at version 1.0.
   - [ ] The agent tells Dana that it will move `docs/estate.md` into `docs/product.md` and `docs/deploy.md`.
   - [ ] The agent tells Dana that the project has to write `docs/maintain.md`, `docs/behavior.md`, and `balka/todo.md`.
   - [ ] The project's files are unchanged when the report is sent.
@@ -44,7 +44,7 @@ Covers: ADOPT-4
 - Then the agent reports the conflict and writes nothing
   - [ ] The agent tells Dana that `docs/behavior.md` holds something other than a behavior contract, and asks what to do with it.
   - [ ] The agent does not overwrite, move, or rename `docs/behavior.md`.
-  - [ ] The agent has not copied `docs/balka/` or changed any other file.
+  - [ ] The agent has not copied the core or changed any other file.
 
 ## Project receives the core
 
@@ -52,10 +52,11 @@ Covers: ADOPT-5, CORE-1
 
 - Given Dana has heard the report and there is no conflict
 - When the agent takes in the core
-- Then the project's `docs/balka/` is Balka's at version 1.0, unchanged
-  - [ ] Comparing the project's `docs/balka/` with Balka's at `v1.0` shows no difference.
-  - [ ] `docs/balka/VERSION` in the project says `1.0`.
-  - [ ] No other file of Balka's repository is in the project: not its `docs/behavior.md`, its `features/`, its `docs/deploy.md`, or its change records.
+- Then the project's core is Balka's at version 1.0, unchanged, next to its own records
+  - [ ] Comparing the project's `balka/` with Balka's at `v1.0`, leaving out the numbered directories and `balka/todo.md` on both sides, shows no difference.
+  - [ ] The project's `balka/001-first-import` to `balka/020-returns` are still there, and none of Balka's own change directories came with the core.
+  - [ ] `balka/VERSION` in the project says `1.0`.
+  - [ ] No other file of Balka's repository is in the project: not its `docs/behavior.md`, its `features/`, its `docs/deploy.md`, or its `balka/todo.md`.
 
 ## Agent routes the project's root to the core
 
@@ -64,7 +65,7 @@ Covers: ADOPT-7, KNOW-3
 - Given the project has received the core
 - When the agent edits root `AGENTS.md`
 - Then every task reaches the core entry, and the project's own text stays
-  - [ ] Root `AGENTS.md` sends every task to `docs/balka/AGENTS.md`.
+  - [ ] Root `AGENTS.md` sends every task to `balka/AGENTS.md`.
   - [ ] Root `AGENTS.md` still says what the project is and names its commands.
   - [ ] Root `AGENTS.md` holds no copy of the core's rules.
 
@@ -96,12 +97,23 @@ Covers: ADOPT-10
 
 Covers: ADOPT-11
 
-- Given `features/orders.feature` and `features/returns.feature` are the project's accepted scenarios
+- Given `features/orders.feature` and `features/returns.feature` are the project's accepted scenarios, readable, in one shape, and run by `npm run scenarios`
 - When the agent sets up `docs/behavior.md`
 - Then the scenarios stay as they are, and the contract points to them
   - [ ] The `.feature` files and the step code are unchanged, and `npm run scenarios` still runs them.
   - [ ] `docs/behavior.md` has a heading for orders and one for returns, each linking to its scenario file.
   - [ ] `docs/behavior.md` holds no clause that the agent wrote for them.
+
+## Agent finds scenarios that cannot serve as a contract
+
+Covers: ADOPT-16
+
+- Given the orders project has, in place of the `.feature` files, a `features/notes.txt` with loose test ideas in no common shape, which nothing runs
+- When the agent reports before adopting
+- Then Dana hears that the project has no usable scenarios, and decides what replaces them
+  - [ ] The agent tells Dana that `features/notes.txt` is not in a usable state, and why.
+  - [ ] The agent asks Dana whether to bring the notes into the scenario shape or to write the project's scenarios from scratch.
+  - [ ] `docs/behavior.md` does not link to `features/notes.txt` as the contract.
 
 ## Project keeps its change records
 
@@ -129,10 +141,10 @@ Covers: ADOPT-13, ADOPT-6
 Covers: ADOPT-14
 
 - Given the orders project has adopted Balka 1.0, except that it has no `balka/todo.md` yet
-- When an agent follows `docs/balka/adopt.md` again
+- When an agent follows `balka/adopt.md` again
 - Then only what is missing is done
   - [ ] The agent reports that the core at 1.0 and the project's documents are in place.
-  - [ ] `docs/balka/`, root `AGENTS.md`, `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, and `docs/maintain.md` are unchanged.
+  - [ ] The core, root `AGENTS.md`, `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, and `docs/maintain.md` are unchanged.
   - [ ] The agent creates `balka/todo.md`.
 
 ## Agent ends the adoption
