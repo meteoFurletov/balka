@@ -1,20 +1,21 @@
 # Project knowledge
 
-These rules cover how a Balka project keeps the knowledge its contributors and agents need: where it lives, how to write it, and how to keep it current through a change. They apply to any Balka project, and stage guidance links here instead of repeating them. The exact behavior is in the [Project knowledge](behavior.md#project-knowledge) and [Knowledge through a change](behavior.md#knowledge-through-a-change) clauses, and in [`features/project-knowledge.md`](../features/project-knowledge.md) and [`features/knowledge-through-a-change.md`](../features/knowledge-through-a-change.md).
+These rules cover how a Balka project keeps the knowledge its contributors and agents need: where it lives, how to write it, and how to keep it current through a change. They apply to any Balka project, and stage guidance links here instead of repeating them.
 
 ## Where knowledge lives
 
 - [`README.md`](../README.md) is the front page. It says what the project is in a few lines and how to run and develop it, and it links into `docs/`. It keeps no second copy of what `docs/` says.
-- Root [`AGENTS.md`](../AGENTS.md) is the route. It says what the project is, which source to start from for each kind of work, and the rules for every task. It holds enough to start, points to its sources instead of copying them, and lets the agent load the guidance for its task once it understands the request.
-- [`docs/`](.) holds the project's maintained knowledge: its purpose, users, vocabulary, and boundaries, and the architecture, conventions, and procedures needed to work on it. Each fact has one home there. [`docs/loop/`](loop/) holds the loop guidance: how a change moves through the stages.
-- [`docs/behavior.md`](behavior.md) is the behavior contract: the project's accepted requirements as clauses, grouped by feature.
+- Root [`AGENTS.md`](../AGENTS.md) is the route, and it is short. It says what the project is, how to find its documents, and where work on a change starts, which is the core entry, [`balka/AGENTS.md`](AGENTS.md). It holds the few rules every task needs. Everything else is in the document for its topic, and root `AGENTS.md` copies none of it.
+- `docs/` holds the project's maintained knowledge: its purpose, users, vocabulary, and boundaries, and the architecture, conventions, and procedures needed to work on it. Each fact has one home there. [`docs/product.md`](../docs/product.md) says what the project is and defines its terms, and [`docs/deploy.md`](../docs/deploy.md) and [`docs/maintain.md`](../docs/maintain.md) are its delivery and maintenance procedures.
+- [`docs/behavior.md`](../docs/behavior.md) is the behavior contract: the project's accepted requirements as clauses, grouped by feature.
 - [`features/`](../features/) holds the scenarios that cover those clauses, one file per feature. The clauses and the scenarios are the precise behavior the project promises.
 - `tests/` holds unit tests and other automated tests, where the project has them.
-- [`balka/`](../balka/) holds one directory per change with its intent, spec, and plan, and the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.
+- `balka/` holds one numbered directory per change with its intent, spec, and plan, and [`balka/todo.md`](todo.md), the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.
+- Everything else in `balka/` is the core: Balka's guidance, the same in every project, which [`balka/README.md`](README.md) describes. It comes from Balka and is replaced by an update; it is not edited in a project.
 
-Start by running `tree docs` to see the maintained documents, read the headings before choosing sections, and follow the links from [`AGENTS.md`](../AGENTS.md).
+Start by running `tree docs` to see the maintained documents, read the headings before choosing sections, and follow the links from root [`AGENTS.md`](../AGENTS.md).
 
-Shared operating rules have one authoritative home in Balka, organized so an agent can load the rules for its task directly. Project-specific choices stay in the project that adopts Balka. Propose broadly useful improvements to Balka.
+Shared operating rules have one authoritative home, the core, organized so an agent can load the rules for its task directly. A project's own choices and rules stay in its own documents: the few every task needs in root `AGENTS.md`, and the rest in the document in `docs/` for their topic. Where they differ from the core, they apply in that project.
 
 ## Writing it
 

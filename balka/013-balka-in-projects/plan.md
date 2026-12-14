@@ -130,4 +130,100 @@ The owner answered in chat on 2026-12-14:
 
 ## Departures
 
+- **`balka/concepts.md`: the example clause ID.** The definition of a clause gave `LOOP-3` as its example, which is one of Balka's clause IDs. In the core it is `IMPORT-3`, the example prefix the Design guidance uses.
+- **`balka/loop/plan-stage.md`: no link to `balka/`.** The link from "a directory under `balka/`" to the directory is plain text, since the directory as a whole is not a standard path.
+- **`balka/project-knowledge.md`: `docs/` is not linked** for the same reason; it links `docs/product.md`, `docs/deploy.md`, and `docs/maintain.md`.
+- **`balka/adopt.md`: a second run asks again about kept rules.** The second adoption pass asked the owner again about rules the owner had already kept. A paragraph added to step 6 to stop that, "when the core was in place before you started, the differing rules are kept", was taken out again after the first verifier showed that it also skips the questions when an adoption is finished after an interruption. The procedure now does what the Adopting clauses say and no more: it asks about each difference. Telling a kept rule from an undecided one needs a rule the contract does not have, which is a question for Design.
+- **`balka/adopt.md` step 3 creates `balka/`.** The example gained `mkdir -p <project>/balka`, since the copy goes wrong in a project that has no `balka/` yet.
+- **`docs/deploy.md`: the release check.** The spec's design gives `git ls-remote --tags origin v<version>`. For the annotated tag that the deliver command creates, that prints the tag object and not the revision, so the check is `git ls-remote --tags origin 'v<version>^{}'`.
+- **`docs/deploy.md`: three more differences from the spec's wording of the targets.** The release's deliver command carries `-m "Balka <version>"`, because `git tag -a` without a message opens an editor. "Applies" names the command that shows it, `git ls-remote --tags origin v<version>`. The check for `main` drops the old sentence about naming the branch in the fetch, which was about a clone that does not track `1.0`; the commands are the same.
+- **`balka/loop/test-stage.md` is not recorded as a rename.** The plan said Git detects every move as a rename inside the one commit. Removing the citations took this file to 49% similarity with `docs/loop/test-stage.md`, just under Git's default, so the commit shows it as deleted and added; `git log --follow -M40%` still follows it. The other ten moves are renames.
+- **`docs/maintain.md` has two links to the Maintain guidance, not three** as "Files that change" says. Both follow the move.
+- **`balka/project-knowledge.md` no longer says "Propose broadly useful improvements to Balka."** How a project sends an improvement is the todo item the intent leaves out, so the core does not promise it.
+- **The update was exercised more widely than planned.** A scratch copy of Balka's working tree, in a temporary Git repository with the tags `v1.0` and `v1.1` and an untagged 1.2, stood in for the origin. This let the update run as written, including one clean update. The scratch tags are not releases.
+- **`README.md` does not link to the copy of the playbook.** It links the published article, as before; root `AGENTS.md` and `docs/product.md` link the copy.
+
 ## Evidence
+
+Build's own checks, run on the working tree on 2026-12-14 before the verifier. No scenario was run: Balka has no runner.
+
+### Commands
+
+- `git diff --check`: no output.
+- Links: a Python loop over every `](target)` in the Markdown files outside the numbered change directories, resolving each relative target. Every target exists except four inside the block to copy in `balka/adopt.md`, which are relative to a project's root `AGENTS.md`, where the passage goes. No file of the core links outside the core except to root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, and `balka/todo.md`, and none links to a URL or to a numbered directory.
+- `grep -rnE '\b(LOOP|PLAN|DESIGN|BUILD|TEST|DEPLOY|MAINTAIN|KNOW|KEEP|CORE|ADOPT|UPDATE|RELEASE)-[0-9]+'` over the core: no output.
+- ``grep -rnE 'https?://|Nikita|Steppe|capability-review|ai-native-sdlc-playbook\.md|balka/0|`main`|`1\.0`'`` over the core: no output.
+- `grep -rnE 'docs/loop|docs/project-knowledge|docs/piecemeal-growth|balka/capability-review'` over the repository without `.git` and the numbered change directories: no output.
+- Coverage: every ID in a `Covers` line of `features/` is a clause in `docs/behavior.md`, and each of the 44 added clauses is in a `Covers` line.
+- `git diff -M --name-status` against the `Accept plan` commit: ten moves show as renames, and `balka/loop/test-stage.md` as added with `docs/loop/test-stage.md` deleted; see the departure. `git diff --stat -- docs/behavior.md features`: no output.
+- `cat balka/VERSION`: `1.0`. `git ls-remote --tags origin v1.0`: no output, so 1.0 is not released.
+
+### Scenarios walked through by hand
+
+Checked against the files:
+
+- `features/core.md`: "Reader finds what the core holds", "Reader checks that the core reads the same in any project", "Agent works on a change to Balka itself", "Reader tells Balka's rules from the project's", and "Agent adds a term every project uses to Balka": every expectation.
+- `features/project-knowledge.md`: the five changed scenarios, every expectation that names a file. The expectations about what a fresh agent answers were not exercised.
+- `features/deploy-stage.md`, "Agent delivers a change to Balka", and `features/release.md`: `docs/deploy.md` names `main` and the release with the command, check, rollback, and authorization the scenarios describe.
+- `features/adopting.md`, "Agent finds how to adopt Balka": the root README links to `balka/README.md` and `balka/adopt.md`.
+
+Checked in the exercises below: `features/core.md`, "Agent in a project starts a stage from the root" and "Reader opens a project's root `AGENTS.md`", as far as the route in the adopted copy; `features/adopting.md`, all scenarios except those listed as unchecked; `features/updating.md`, all five.
+
+Unchecked:
+
+- `features/core.md`, "Agent in a project is asked to change a rule of the loop" and "Agent follows a project rule that differs from the core": no agent was given such a task.
+- `features/adopting.md`: "Agent meets a conflict" with a `docs/behavior.md` that is not a contract, and "Agent finds scenarios that cannot serve as a contract": Steppe has neither. "Agent finds how to adopt Balka", the expectations about the tag `v1.0`: no tag exists.
+- `features/release.md`: every expectation about what an agent does at a release; no release has been made.
+- Every scenario the change keeps, in the other feature files.
+
+### The adoption exercise
+
+A copy of Steppe's repository at `5de7350`, without `node_modules`, `dist`, and `test-results` and with its remote removed, in a temporary directory. A fresh agent was given Balka's README as its start and the task to adopt Balka in the copy, with Balka's working tree standing in for the clone at `v1.0`. The builder answered as the owner.
+
+- **Before writing.** The agent stopped with the copy unchanged and reported: the core at 1.0 to be received; `docs/estate.md` to become `docs/product.md` and, for "How changes land", `docs/deploy.md`; `balka/PROPOSALS.md` as a conflict; the fifteen `.feature` files as usable by reading, which it could not run; what `docs/deploy.md`, `docs/maintain.md`, and `balka/todo.md` still needed from the owner; a proposal to replace the plugin's block in root `AGENTS.md`; and eight rules that differ from the core, each to keep or drop.
+- **After the answers.** `diff -r -x '[0-9][0-9][0-9]-*' -x todo.md` between Balka's `balka/` and the copy's: no output. `git status -s -- 'balka/0*'`: nothing, so the twenty records are untouched. `docs/estate.md` was moved with `git mv` to `docs/product.md`, and its delivery section to a new `docs/deploy.md`; `balka/PROPOSALS.md` went to `docs/proposals.md` on the owner's answer. It wrote `docs/behavior.md` with fifteen headings, each linking to its scenario file, and no clauses; `docs/maintain.md` from the answers; and an empty `balka/todo.md`. Root `AGENTS.md` kept its introduction, commands, and rules and gained the passage. Links were updated in the README, one code comment, and the Copilot instructions.
+- **The closing report** named the version, what moved, what was written, and three things left open, each marked "Not decided yet" in the documents: the delivery check, where `Deliver` and `Observe` commits go in a project that lands by pull request, and who triages.
+- **Second pass, a fresh agent.** It found everything in place and changed one file, `.claude/balka.json`, whose two paths to `docs/estate.md` the first pass had left on the owner's word. It also asked again about the rules the owner had already kept; see the departure above.
+- **Third pass, a fresh agent, with the paragraph that was later removed.** `git status -s` in the copy: no output. It reported everything in place and repeated the three open questions. It asked about no kept rule, which the procedure as built no longer ensures.
+
+Not shown by the exercise: the scenarios in the copy were never run, since the machine has no Node; and Steppe's real checkout was not touched.
+
+### The update exercise
+
+Against the scratch origin with `v1.0`, `v1.1`, and an untagged 1.2, two fresh agents each started from the adopted copy's root `AGENTS.md` with the task to update.
+
+- **An edited core.** One line was added to `balka/loop/build-stage.md` in the copy. The agent reported 1.0, the newer 1.1, and its release notes, showed the difference in that file, and replaced nothing; `balka/VERSION` stayed `1.0`.
+- **A clean core.** The agent replaced the core with that of `v1.1`: three files changed, one removed, and one added, with nothing outside the core touched. It did not take the untagged 1.2, and it reported what 1.1's release notes ask of the project without editing `docs/deploy.md`.
+
+### After the first verifier
+
+The release check was run on a scratch repository with an annotated tag: `git ls-remote --tags <origin> 'v1.0^{}'` printed one line starting with the tagged commit. The copy in step 3 of `balka/adopt.md` was run into a directory with no `balka/`, and the comparison showed no difference.
+
+### After the second verifier
+
+`balka/adopt.md` did not tell the agent to report the documents it found in place. The report in step 2 and the closing report in step 8 now name them. No exercise was repeated for this.
+
+### After the third verifier
+
+Step 2 of `balka/adopt.md` named a conflict only at the five documents and in `balka/`. It now names `features/` too, as the Adopting clauses do. The plan's line on `docs/maintain.md`, corrected in place after the second verifier, is restored and the correction is under "Departures".
+
+### After the fourth verifier
+
+Its one finding was that the `-m` on the release's deliver command was not recorded as a departure. It is recorded now, with two smaller differences of the same kind. No file but this plan changed.
+
+### Could not run
+
+- An adoption from a real release tag, an update between two real releases, and the release itself: the tag `v1.0` does not exist until this change is released.
+
+### The verifier's last report
+
+Five verifiers ran, each in a fresh context. The first four reported findings, which the sections above and "Departures" record; no finding came back after it was fixed. The fifth reported:
+
+- **Ran.** `git diff --check`; `git diff -M --name-status` and `git diff --stat` against the `Accept plan` commit; `git ls-remote` for the origin's tags and branches; its own link and anchor check over the Markdown outside the numbered directories; searches of the core for clause IDs, URLs, names, branches, and scenario files; the search of the repository for the old paths; the coverage check; a word diff of each moved document against its old text; and the Git commands of `docs/deploy.md`, `balka/adopt.md`, and `balka/update.md` on a scratch origin with scratch tags.
+- **Saw.** No whitespace errors. Ten renames, with `balka/loop/test-stage.md` added and deleted as the departure says. `docs/behavior.md` and `features/` unchanged. `balka/VERSION` is `1.0`, and the origin has no tags. Every link resolves except the four in the block to copy in `balka/adopt.md` and two anchors in `docs/ai-native-sdlc-playbook.md`, which this change does not touch. The core cites no clause ID but the example `IMPORT-3`, holds no URL, and links outside itself only to standard paths. All 44 added clauses are covered. The moved guidance differs from its old text only as the plan lists. The release check with `'v<version>^{}'` printed the tagged revision; the adoption copy and the update's comparison and replacement behaved as the procedures say.
+- **Walked through by hand, not run.** The file-checkable expectations of `features/core.md`, the five changed scenarios of `features/project-knowledge.md`, the changed expectations of `features/deploy-stage.md`, `features/release.md` against `docs/deploy.md`, and `features/adopting.md` and `features/updating.md` clause by clause against the two procedures.
+- **Does not match the plan.** Nothing; every difference it saw is under "Departures".
+- **For Design or Plan.** Nothing. It noted, not as findings: `balka/adopt.md` has no step for a project without a README, which ADOPT-6 lists among the documents a project writes; and a second adoption run asks again about kept rules, as the departure says.
+- **Unverified.** Every expectation about what an agent says or does, since it started no agents and read Build's exercises without repeating them; an adoption from a real release tag, an update between two real releases, and the release itself; the scenarios the change keeps in the other feature files.
+
+It ended with "Nothing open."

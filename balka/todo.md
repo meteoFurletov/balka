@@ -1,6 +1,6 @@
 # Todo
 
-Work to return to and develop into future intents. These entries do not define accepted scope or implementation decisions. The [capability review](capability-review.md) explains the gaps behind these entries.
+Work to return to and develop into future intents. These entries do not define accepted scope or implementation decisions. The [capability review](000-capability-review/capability-review.md) explains the gaps behind these entries.
 
 Prioritize the core loop stages first, then project knowledge, reusable guidance, controls, and parallel work, in that order, followed by other supporting work.
 
@@ -12,7 +12,7 @@ Prioritize the core loop stages first, then project knowledge, reusable guidance
 
 ## Other work
 
-- [ ] **Intent authorship:** check existing intents against the authorship rule in [`docs/loop/plan-stage.md`](../docs/loop/plan-stage.md), and add the owner to each. Credit the developer, not the drafting agent, and ask in chat when the developer or the owner is unclear.
+- [ ] **Intent authorship:** check existing intents against the authorship rule in [`balka/loop/plan-stage.md`](loop/plan-stage.md), and add the owner to each. Credit the developer, not the drafting agent, and ask in chat when the developer or the owner is unclear.
 - [ ] **Operations:** provide a common way to read and update change artifacts and decisions independently of the harness. The loop guidance itself is in the [loop intent](002-ai-sdlc-loop/intent.md).
 - [ ] **Improvements from projects:** a fix or a lesson about Balka's core that comes up while working in a project becomes a change in Balka's repository and reaches the other projects through an update. Say how the project sends it, what it keeps locally until the update arrives, and how the project's own change gives way to Balka's once it does.
 - [ ] **Change state and continuation:** define how an agent identifies a change, its owner, accepted artifacts, stage, evidence, and outstanding work so another agent can continue without the previous conversation. Cover rejected, parked, and split work without conflicting status records. Rejection applies to the whole idea: the intent's owner can reject the intent at any stage, for example when it proves false or outdated. Define what happens to the work already accepted or built when an intent is rejected after Plan.
