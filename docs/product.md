@@ -45,12 +45,12 @@ Balka provides:
 - the verifier's definition, which Build gives to every verifier it starts, in [`docs/loop/verifier.md`](loop/verifier.md);
 - how Deploy delivers the verified change, checks and records the delivery, and stops where a person must authorize the release, in [`docs/loop/deploy-stage.md`](loop/deploy-stage.md);
 - Balka's own delivery procedure, in [`docs/deploy.md`](deploy.md);
+- how Maintain observes a delivered change, investigates what is not as expected, and returns each finding to Plan as a draft intent, in [`docs/loop/maintain-stage.md`](loop/maintain-stage.md);
+- Balka's own maintenance procedure, in [`docs/maintain.md`](maintain.md);
 - Balka's own behavior contract in [`docs/behavior.md`](behavior.md), with its scenarios in [`features/`](../features/);
 - how project knowledge is found, written, and kept current, in [`docs/project-knowledge.md`](project-knowledge.md);
 - how to design for present needs, in [`docs/piecemeal-growth.md`](piecemeal-growth.md);
 - change records under [`balka/`](../balka/), and the work not yet ready for an intent in [`balka/todo.md`](../balka/todo.md).
-
-Plan, Design, Build, Test, and Deploy have their own guidance, in [`docs/loop/plan-stage.md`](loop/plan-stage.md), [`docs/loop/design-stage.md`](loop/design-stage.md), [`docs/loop/build-stage.md`](loop/build-stage.md), [`docs/loop/test-stage.md`](loop/test-stage.md), and [`docs/loop/deploy-stage.md`](loop/deploy-stage.md); Maintain does not have its own yet. The accepted intents in the `balka/` directories named `ai-sdlc-<stage>` record what each stage is meant to do; they do not describe what Balka does today. Until a stage has its own document, agents follow [`docs/loop/AGENTS.md`](loop/AGENTS.md) and root [`AGENTS.md`](../AGENTS.md).
 
 Balka is not an app, model, or harness, and it keeps no client-specific support lists or rules. Project facts belong to the project that adopts Balka. Balka has no scenario runner and no checks or controls that enforce its rules; an instruction in a document is not an enforced control.
 

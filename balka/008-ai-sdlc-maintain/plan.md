@@ -108,4 +108,95 @@ None.
 
 ## Departures
 
+- **`docs/loop/AGENTS.md`, "Where findings go".** The line about a finding from Maintain is a sentence after the list, not a fourth bullet. The sentence that follows the bullets tells the agent to start the earlier stage in a new chat, which does not hold for a draft intent that waits for triage.
+- **`docs/loop/maintain-stage.md`, "Recording".** It also says to commit at once when an observation could not be made. The plan named only the case where every observation is as expected; an observation that could not be made starts no investigation, so nothing is waited for.
+- **Root `AGENTS.md`.** The route reads "Observing a delivered change, or investigating an observation or a report that Balka's guidance failed in use". The plan's wording was "investigating a report or an observation".
+- **Root `AGENTS.md`, "Every task".** The rule to ask the owner a stage's open questions gains an exception for a draft intent that Maintain writes, whose open questions wait for the person who triages findings (MAINTAIN-32). The plan did not list this edit; the first verifier reported the rule as contradicting the new guidance.
+- **`docs/loop/maintain-stage.md`, "Observing a delivered change".** It also tells the agent to say the change is observed only once it is, and to tell Maintain's owner that a change whose observation could not be made is delivered and not observed. The first verifier found both only implied.
+
 ## Evidence
+
+Build's own checks, on 2026-12-14. Balka has no scenario runner: **no scenario was run**.
+
+### Scenarios walked through by hand
+
+Each expectation was compared with what the guidance tells the agent to do. This shows that the guidance says it, not that an agent does it.
+
+All expectations of the 21 scenarios in `features/maintain-stage.md` were checked against the guidance:
+
+- "Agent finds the Maintain guidance from the root": root `AGENTS.md`, the route for observing a delivered change.
+- "Agent finds what the maintenance procedure names": "The maintenance procedure" in `docs/loop/maintain-stage.md` says what a procedure names. The scenario's project is an example and has no file to read; Balka's `docs/maintain.md` was read instead and names each of the five things, two of them as "nothing" and "none".
+- "Agent observes a delivered change without the owner", "Agent observes a change that leaves the procedure as it is": "What starts Maintain" and "Observing a delivered change".
+- "Agent records an observation that shows the change working", "Agent cannot make an observation": "Observing a delivered change" and "Recording".
+- "Agent ends Maintain with nothing found": "Ending Maintain", "Telling people", and "Owners and acceptance" and "Ending a stage" in `docs/loop/AGENTS.md`, which name no `maintain` or `change` step.
+- "Agent investigates an unexpected observation", "Agent diagnoses a fault and does not fix it": "Investigating".
+- "Agent recovers by the authorized action", "Agent's recovery action does not recover", "Agent meets a fault no recovery action fits": "Recovery".
+- "Agent writes a finding as a draft intent": "Writing a finding", with the directory name and sections from `docs/loop/plan-stage.md`.
+- "Agent tells the people who need to hear of a finding", "Alert starts an investigation": "Telling people", "Writing a finding", and "Ending Maintain".
+- "Triager accepts a finding", "Triager leaves a finding for later", "Triager rejects a finding with the reason": "Triage".
+- "Agent observes behavior that contradicts an accepted clause": "The contract".
+- "Agent finishes a change to Balka at its delivery": `docs/maintain.md`, `docs/deploy.md`, "Ending Deploy" in `docs/loop/deploy-stage.md`, and "Starting the next stage" in `docs/loop/AGENTS.md`.
+- "Person reports that Balka's guidance failed in use": `docs/maintain.md` and root `AGENTS.md`.
+
+The changed scenarios:
+
+- "Agent ends Deploy and starts Maintain" in `features/deploy-stage.md`: all three expectations checked against "Ending Deploy" and "Starting the next stage".
+- "Fresh agent tells an accepted intent from built guidance" in `features/project-knowledge.md`: its Given holds, since no document in `docs/` describes a layout check. Its expectations describe a fresh agent's answer and were not exercised: unchecked.
+
+### Checks that ran
+
+- `git diff --check`: no output.
+- Relative links and their anchors in root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/deploy.md`, `docs/maintain.md`, `docs/project-knowledge.md`, every file in `docs/loop/`, `features/maintain-stage.md`, and this plan, with a throwaway script: 184 links checked, 0 broken.
+- Coverage, with `grep`: every ID in a `Covers` line of `features/maintain-stage.md` is a clause in `docs/behavior.md`, and each of MAINTAIN-1 to MAINTAIN-32 is in one. LOOP-7 and LOOP-12 are covered in `features/maintain-stage.md`, `features/deploy-stage.md`, `features/loop.md`, and `features/plan-stage.md`; LOOP-10 in `features/maintain-stage.md`; DEPLOY-15 in `features/deploy-stage.md` and `features/maintain-stage.md`. LOOP-2 is in no `Covers` line, as the spec says.
+- `grep -rn "LOOP-27\|Accept maintain\|Accept change" AGENTS.md README.md docs features`, without the playbook: two matches, the expectations in `features/maintain-stage.md` that say no such commit is made.
+- A search of root `AGENTS.md`, `README.md`, and `docs/`, without the playbook and `docs/behavior.md`, for "accepts the change", "does not have one yet", "not have its own", "Until a stage", and "acceptance commit": no remaining statement that Maintain is accepted or has no document, or that someone accepts the change as a whole.
+- The route: root `AGENTS.md` links to `docs/loop/maintain-stage.md` and `docs/maintain.md`, and both exist.
+- In a scratch repository with a bare origin: `git commit --allow-empty -m "Observe: Import orders"` made a commit that `git show --stat` lists no files for, and the push put it at the origin.
+
+### Checks that could not run
+
+- The scenarios, by a runner: Balka has none.
+- This change's own delivery, and its completion at the `Deliver` commit with no Maintain chat: they first happen in this change's Deploy, after the built change is accepted.
+- An observation, an investigation, a recovery action, a `Finding` commit, and a triage: Balka's procedure names nothing to observe, and nobody has reported a failure.
+- Whether a fresh agent follows the new guidance as written: not exercised.
+
+### Verifier's last report
+
+A verifier in a fresh context, given `docs/loop/verifier.md` and `balka/008-ai-sdlc-maintain`, on 2026-12-14. It was the second round. The first verifier reported one finding: the rule in root `AGENTS.md` to ask the owner a stage's open questions contradicted MAINTAIN-32. Build fixed it, as "Departures" says, and started this verifier on the fixed work. It changed no files in the repository.
+
+**What it ran and saw**
+
+- `git diff --check c4445e3`, against the `Accept plan` commit: no output.
+- The contract: `git diff c4445e3 --stat -- docs/behavior.md features balka/008-ai-sdlc-maintain/intent.md balka/008-ai-sdlc-maintain/spec.md` printed nothing. The diff of this plan only adds lines.
+- Links and anchors, with its own script over root `AGENTS.md`, `README.md`, `docs/` without the playbook, `features/`, and the change's three records: 232 links, 0 broken.
+- `grep -rn "LOOP-27\|Accept maintain\|Accept change" AGENTS.md README.md docs features`, without the playbook: two matches, `features/maintain-stage.md:66` and `:67`, the expectations that no such commit is made.
+- A search of root `AGENTS.md`, `README.md`, and `docs/` for statements that Maintain is accepted or has no document, or that someone accepts the change as a whole: none.
+- Coverage: every ID in a `Covers` line in `features/` is a clause; MAINTAIN-1 to MAINTAIN-32 are each covered, by 21 scenarios; LOOP-7, LOOP-10, LOOP-12, and DEPLOY-15 are covered; LOOP-2 is in no `Covers` line, as the spec says; every clause ID cited in the guidance exists.
+- The new files have no tables, no trailing whitespace, and no hard wraps.
+- In a scratch repository with a bare origin: `git commit --allow-empty -m "Observe: Import orders"` made a commit that `git show --stat` lists no files for, and the push put it at the origin.
+
+**Route and claims**
+
+- The route from root `AGENTS.md` reaches `docs/loop/maintain-stage.md` and then `docs/maintain.md`.
+- Each claim matches its clause: `docs/loop/maintain-stage.md` with MAINTAIN-2 to MAINTAIN-7, MAINTAIN-10 to MAINTAIN-32, and LOOP-10; `docs/maintain.md` with MAINTAIN-8 and MAINTAIN-9; `docs/loop/AGENTS.md` with LOOP-2, LOOP-7, LOOP-10, LOOP-12, DEPLOY-15, and MAINTAIN-11; `docs/loop/deploy-stage.md` and `docs/deploy.md` with DEPLOY-15, LOOP-10, and MAINTAIN-11; `docs/loop/plan-stage.md` with MAINTAIN-26, MAINTAIN-29, and MAINTAIN-32.
+- Root `AGENTS.md`, `docs/product.md`, and `README.md` are as the plan and its departures say, and the five departures are each present as described.
+
+**Scenarios, walked through by hand and not run**
+
+- All 21 scenarios in `features/maintain-stage.md`: the guidance tells the agent to do what each expectation checks.
+- "Agent ends Deploy and starts Maintain": all three expectations match.
+- "Fresh agent tells an accepted intent from built guidance": its Givens hold; its expectations were not exercised.
+
+**Behavior that does not match the plan:** none.
+
+**Findings for Design or Plan:** none.
+
+**Unverified**
+
+- The scenarios, by a runner.
+- Whether a fresh agent follows the new guidance as written.
+- This change's delivery and its completion at the `Deliver` commit with no Maintain chat.
+- An observation, an investigation, a recovery action, a `Finding` commit, and a triage in use.
+- That the documents are committed together with the implementation: nothing was committed yet.
+
+It ended: "Nothing open."

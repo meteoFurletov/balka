@@ -42,6 +42,6 @@ Read it before you deliver.
 
 ## Ending Deploy
 
-Deploy ends once the change is delivered to every target in the procedure and each delivery is recorded. Then start Maintain in a new chat, as [Starting the next stage](AGENTS.md#starting-the-next-stage) says, and send the owner no message about a delivery that worked (DEPLOY-15).
+Deploy ends once the change is delivered to every target in the procedure and each delivery is recorded. When the project's maintenance procedure names something to observe after a delivery, then start Maintain in a new chat, as [Starting the next stage](AGENTS.md#starting-the-next-stage) says. When it names nothing, Deploy is the change's last stage, and the change is complete (LOOP-10). Either way, send the owner no message about a delivery that worked (DEPLOY-15).
 
-A delivered change is not yet observed working in use. Say which state you mean, as [Evidence](AGENTS.md#evidence) says.
+A delivered change is not yet observed working in use; [`docs/loop/maintain-stage.md`](maintain-stage.md#observing-a-delivered-change) says what makes it observed. Say which state you mean, as [Evidence](AGENTS.md#evidence) says.

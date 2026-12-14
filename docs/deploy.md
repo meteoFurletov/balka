@@ -2,7 +2,7 @@
 
 This is Balka's delivery procedure. An agent delivering a change to Balka follows [`docs/loop/deploy-stage.md`](loop/deploy-stage.md) with the target and the commands here. The exact behavior is in the [Deploy stage](behavior.md#deploy-stage) clauses.
 
-Balka has one target: the branch `1.0` at the origin. Until the whole loop is built, a change is delivered when its accepted commits are on that branch.
+Balka has one target: the branch `1.0` at the origin. A change is delivered when its accepted commits are on that branch. It is complete once that delivery is recorded, because [`docs/maintain.md`](maintain.md) names nothing to observe after a delivery.
 
 ## `1.0`
 

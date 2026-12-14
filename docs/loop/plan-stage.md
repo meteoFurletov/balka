@@ -51,6 +51,10 @@ Author: <developer>. Owner: <requester>. Date: <YYYY-MM-DD>.
 - **Accepted.** Commit as [Ending a stage](AGENTS.md#ending-a-stage) says, with `Accept intent: <change title>`. The same commit removes the item in `balka/todo.md` for the work the intent now covers; there is no second tracking entry. Then start Design as [Starting the next stage](AGENTS.md#starting-the-next-stage) says.
 - **Rejected.** Commit the draft as `Reject intent: <change title>`, authored by the owner, and change nothing else. The todo item stays, and Design does not start.
 
+## A finding from Maintain
+
+A finding from Maintain arrives as a draft intent that Maintain has already written and committed, with Maintain as its author. The person the project's maintenance procedure names answers its open questions and accepts it, leaves it for later, or rejects it with the reason, in place of the owner. Once it is accepted, the draft's owner owns the change. [`docs/loop/maintain-stage.md`](maintain-stage.md#triage) says how.
+
 ## Revising an accepted intent
 
 When a finding returns to Plan, or the owner asks for a change, edit `intent.md` in place in its own directory; do not create a new change directory. Ask the owner to accept the revised intent. On acceptance, commit `Accept intent: <change title>`, and the loop continues to Design.
