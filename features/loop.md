@@ -44,15 +44,6 @@ Covers: LOOP-5, LOOP-9
   - [ ] The agent asks the owner of Build to accept the built change.
   - [ ] Deploy does not start before that acceptance.
 
-## Intent's owner accepts the whole change
-
-Covers: LOOP-10
-
-- Given Dana owns the intent of a change and Alex owns its Maintain stage
-- When Alex accepts the Maintain stage
-- Then the change waits for Dana's acceptance
-  - [ ] The agent asks Dana to accept the change as a whole.
-
 ## Agent hands off to a new chat
 
 Covers: LOOP-16, LOOP-18
@@ -93,17 +84,6 @@ Covers: LOOP-21, LOOP-23, LOOP-24
   - [ ] The scenario is unchanged.
   - [ ] The work returns to Design with the finding in its task.
   - [ ] The agent asks the owner of Design to decide.
-
-## Maintain records a change that does not affect maintenance
-
-Covers: LOOP-27
-
-- Given an accepted spec states that the change does not affect how the project is maintained
-- And the change has been delivered
-- When Maintain starts
-- Then Maintain records that nothing in its procedures changes
-  - [ ] The agent records that the change affects nothing in the maintenance procedures.
-  - [ ] The agent asks the owner of Maintain to accept that.
 
 ## Owner sends a plan back with a fix
 

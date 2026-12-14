@@ -7,17 +7,17 @@ This is Balka's behavior contract: the requirements it has accepted, as clauses 
 How a change moves through the stages, who accepts each one, and where findings go. Scenarios: [`features/loop.md`](../features/loop.md).
 
 - **LOOP-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/AGENTS.md` for any work on a change.
-- **LOOP-2.** `docs/loop/AGENTS.md` links to the document of each stage that has one. For a stage without one, it says to follow `docs/loop/AGENTS.md` and root `AGENTS.md`.
+- **LOOP-2.** `docs/loop/AGENTS.md` links to the document of each stage.
 - **LOOP-3.** A change moves through six stages in this order: Plan, Design, Build, Test, Deploy, and Maintain.
 - **LOOP-4.** The loop guidance names what each stage produces.
 - **LOOP-5.** A change moves to the next stage only once its current stage is accepted or, for Deploy, has ended as DEPLOY-15 says.
 - **LOOP-6.** Each stage has one owner: the intent's owner, unless the intent's owner names someone else for that stage.
-- **LOOP-7.** A stage ends only when its owner accepts it by an explicit decision in chat, except Deploy, which ends as DEPLOY-15 says.
+- **LOOP-7.** A stage ends only when its owner accepts it by an explicit decision in chat, except Deploy and Maintain, which end as DEPLOY-15 and MAINTAIN-16 say.
 - **LOOP-8.** Drafts, silence, and answers to individual questions are not acceptance.
 - **LOOP-9.** Build is accepted twice: its plan before implementation, and the built change after it.
-- **LOOP-10.** Once the stages a change needs have ended, the intent's owner accepts the change as a whole.
+- **LOOP-10.** A change is complete once Maintain has ended for it, or once Deploy has ended when MAINTAIN-11 gives Maintain nothing to do. Nobody accepts the change as a whole, and the agent asks nobody to.
 - **LOOP-11.** If an owner accepts with a small edit, such as a word or a string, the agent applies it and commits. For a larger edit, the agent shows the result and asks again.
-- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, `maintain` for Maintain, and `change` for the change as a whole. Deploy has no acceptance commit; DEPLOY-14 covers its record.
+- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it to the current working branch. The step is `intent` for Plan, `design` for Design, and `plan` and then `build` for Build's two acceptances. Deploy and Maintain have no acceptance commit; DEPLOY-14 and MAINTAIN-13 cover their records.
 - **LOOP-13.** The author of an acceptance commit is the person who accepted.
 - **LOOP-14.** If the commit or the push fails, the agent reports it and does not move on.
 - **LOOP-15.** If the owner accepts and says to wait, the agent commits and does not start the next stage.
@@ -32,7 +32,6 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-24.** When a stage needs a decision only an owner can make, the agent asks in chat and waits. It does not guess to keep moving.
 - **LOOP-25.** The spec states whether the change affects how the project is deployed or maintained.
 - **LOOP-26.** `plan.md` names what changes in the project's deployment and maintenance procedures, or says why nothing does.
-- **LOOP-27.** When a change does not affect maintenance, Maintain records that, and its owner accepts it. Deploy delivers every change, as DEPLOY-6 says.
 - **LOOP-28.** Only an intent is rejected, as PLAN-18 says. The work of every other stage, including Build's plan and built change, is accepted or worked on further.
 - **LOOP-29.** When the owner sends work back, they say what is wrong and, if they choose, how to fix it. The agent revises the work, working out the fix itself when the owner gives none, and asks again.
 - **LOOP-30.** Test runs inside Build, and Build's owner is its owner. The acceptance of the built change ends Test as well as Build, so Test has no acceptance of its own, and the next stage is Deploy.
@@ -161,10 +160,47 @@ How the agent delivers a verified change by the project's delivery procedure, an
 - **DEPLOY-12.** An accepted intent, plan, or built change, a verifier's report, or a passing check is not a release authorization.
 - **DEPLOY-13.** After delivering to a target, the agent runs the delivery procedure's check for it. The delivery worked only when the check shows the revision at the target.
 - **DEPLOY-14.** The agent records each delivery that worked in a commit `Deliver: <change title>` that changes no files. Its message names the revision, the target, and the check's output, and the agent pushes it to the current working branch.
-- **DEPLOY-15.** Deploy ends once the change is delivered to the delivery procedure's targets and each delivery is recorded. The agent then starts Maintain in a new chat, as LOOP-16, LOOP-17, and LOOP-19 say for the stage after an acceptance commit, and tells the owner nothing about a delivery that worked.
+- **DEPLOY-15.** Deploy ends once the change is delivered to the delivery procedure's targets and each delivery is recorded. When MAINTAIN-11 gives Maintain something to do, the agent then starts it in a new chat, as LOOP-16, LOOP-17, and LOOP-19 say for the stage after an acceptance commit. It tells the owner nothing about a delivery that worked.
 - **DEPLOY-16.** When a delivery fails or the agent cannot check it, the agent rolls back as the delivery procedure says and notifies Deploy's owner of what happened.
 - **DEPLOY-17.** A delivery that failed or could not be checked is not reported as delivered and gets no `Deliver` commit, and the change does not pass to Maintain.
 - **DEPLOY-18.** The agent delivers only by the delivery procedure's commands and with the access it already has. When those are not enough, it does not try another route or use wider access; DEPLOY-16 applies.
+
+## Maintain stage
+
+How the agent observes a delivered change by the project's maintenance procedure, investigates what it sees, and returns each finding to Plan as a draft intent. Scenarios: [`features/maintain-stage.md`](../features/maintain-stage.md).
+
+- **MAINTAIN-1.** A reader starting at root `AGENTS.md` reaches `docs/loop/maintain-stage.md` for observing a delivered change or investigating what is observed.
+- **MAINTAIN-2.** A project keeps its maintenance procedure in its `docs/`, and its root `AGENTS.md` routes maintaining the project to it.
+- **MAINTAIN-3.** The maintenance procedure names what is observed after a delivery, where to read it, and what it shows when the change is working.
+- **MAINTAIN-4.** The maintenance procedure names what starts an investigation.
+- **MAINTAIN-5.** The maintenance procedure names what the agent may read and run while investigating.
+- **MAINTAIN-6.** The maintenance procedure names the recovery actions authorized in advance.
+- **MAINTAIN-7.** The maintenance procedure names the person who triages findings.
+- **MAINTAIN-8.** Balka's own maintenance procedure is `docs/maintain.md`. It names nothing to observe after a delivery, because nothing of Balka's runs, and an investigation starts when a person or an agent reports that Balka's guidance failed in use.
+- **MAINTAIN-9.** Balka's maintenance procedure lets the investigating agent read the repository and its Git history, authorizes no recovery action, and names Balka's owner to triage findings.
+- **MAINTAIN-10.** Maintain is the agent's work: it observes, investigates, and records without the owner. Maintain has no acceptance of its own.
+- **MAINTAIN-11.** Maintain starts for a change once Deploy ends, including a change that leaves the maintenance procedure as it is. When the procedure names nothing to observe after a delivery, Maintain has nothing to do for the change: it does not start, and nothing is recorded.
+- **MAINTAIN-12.** After a delivery, the agent makes each observation the maintenance procedure names for a delivered change.
+- **MAINTAIN-13.** The agent records what it saw in a commit `Observe: <change title>` that changes no files, and pushes it to the current working branch. Its message names the delivered revision, each observation made and what it showed, and each observation that could not be made.
+- **MAINTAIN-14.** A change is observed only when every observation the procedure names for it was made after the delivery and shows it working in use. A recorded delivery or a passing check does not make it observed.
+- **MAINTAIN-15.** A change is not observed when an observation could not be made, or when the procedure names nothing to observe. The agent does not report it as observed, or state what a missing observation would have shown. It tells Maintain's owner of an observation it could not make.
+- **MAINTAIN-16.** Maintain ends for a change once its `Observe` commit is pushed and each finding that came from its observations is written as MAINTAIN-25 says. Nothing follows it: LOOP-10 applies.
+- **MAINTAIN-17.** Maintain also starts, without a change, when something the maintenance procedure names as starting an investigation happens, such as an alert, a report, or a schedule. It then ends once each finding of the investigation is written and announced as MAINTAIN-25 to MAINTAIN-28 say.
+- **MAINTAIN-18.** When an observation is not what the maintenance procedure expects, or Maintain starts as MAINTAIN-17 says, the agent investigates. When every observation is what the procedure expects, it does not.
+- **MAINTAIN-19.** While investigating, the agent reads and runs only what the maintenance procedure lets it.
+- **MAINTAIN-20.** The agent's diagnosis keeps what it observed apart from what it suspects.
+- **MAINTAIN-21.** A diagnosis is not permission to change anything. The agent fixes nothing: a fix is a new change that goes through the loop.
+- **MAINTAIN-22.** The only action the agent takes that changes what is delivered is a recovery action the maintenance procedure names. When none fits what it sees, it takes none.
+- **MAINTAIN-23.** Recovery is established only by an observation made after the recovery action, not by the action having run. When that observation does not show recovery, or cannot be made, the agent does not report a recovery and takes no further recovery action.
+- **MAINTAIN-24.** The agent does not widen its own authority, whatever it finds and however urgent it is: it uses no command, route, or access that the maintenance procedure does not give it.
+- **MAINTAIN-25.** The agent writes each finding as a draft intent in a new change directory, in the form PLAN-6 to PLAN-12 give. The draft holds the observation and its evidence, the diagnosis, and any recovery action taken with the observation that followed it.
+- **MAINTAIN-26.** The draft names as its owner the owner of the intent of the change whose observation led to the finding, or the person who triages findings when Maintain started without a change. It names Maintain as its author. This is in place of what PLAN-9 and PLAN-10 say about who the owner and the author are.
+- **MAINTAIN-27.** The agent commits the draft as `Finding: <change title>` and pushes it to the current working branch.
+- **MAINTAIN-28.** The agent tells the person who triages findings of each finding, and also Maintain's owner when the finding comes from observing a delivered change. Apart from that and what MAINTAIN-15 and MAINTAIN-31 say, Maintain sends its owner nothing.
+- **MAINTAIN-29.** The person who triages a finding accepts its draft intent, leaves it for later, or rejects it with the reason, in place of the owner PLAN-9 names. Once it is accepted, the draft's owner owns the change as with any intent. Accepting and rejecting are recorded as LOOP-12 and PLAN-18 say; the rejection commit changes no files, because the draft is already committed, and its message holds the reason.
+- **MAINTAIN-30.** A draft intent left for later stays as committed: there is no commit for the decision, and Design does not start.
+- **MAINTAIN-31.** Maintain changes no accepted clause or scenario. The agent reports an observation that contradicts one as KEEP-8 says, to the person who triages findings when Maintain started without a change.
+- **MAINTAIN-32.** In Maintain the agent asks nobody before writing a draft intent, in place of what PLAN-4 says. What it could not settle goes into the draft's open questions, which the person who triages the draft answers, in place of the owner PLAN-17 names.
 
 ## Project knowledge
 

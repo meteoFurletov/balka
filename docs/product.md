@@ -6,7 +6,7 @@ Project owners use Balka to decide what to build and to accept each step. Contri
 
 ## Concepts
 
-- An **owner** is the person who accepts a stage of a change; an intent's owner may also reject it. The intent names its owner, the person who requested the change; its author writes it. The intent's owner accepts the intent and the change as a whole. Each stage has one owner: the intent's owner, unless they name someone else.
+- An **owner** is the person who accepts a stage of a change; an intent's owner may also reject it. The intent names its owner, the person who requested the change; its author writes it. The intent's owner accepts the intent. Each stage has one owner: the intent's owner, unless they name someone else.
 - A **change** is one piece of work moving through the loop. It has its own numbered directory under [`balka/`](../balka/).
 - An **intent** (`intent.md`) states the problem, the proposed outcome, the affected users and systems, the constraints, and the open questions, in the owner's terms.
 - A **spec** (`spec.md`) links a change's intent to the clauses and scenarios the change adds, changes, or retires, says why existing behavior changes, and holds the design that Build plans against.
@@ -16,13 +16,20 @@ Project owners use Balka to decide what to build and to accept each step. Contri
 - A **plan** (`plan.md`) states how Build implements an accepted spec: the clauses and scenarios it proves, the files that change, the order of work, risks and rollback, alternatives, verification, and later the departures from the plan.
 - A **built change** is the implementation of an accepted plan, with the documents it updates, the evidence from Build's own checks, and the verifier's last report. It is verified only when a verifier reports nothing open.
 - A **verifier** is an agent that Build starts in a fresh context once it believes the work is done. It does not see Build's conversation, exercises the built change and the flows next to it with the project's checks, and reports what does not match the plan without fixing anything. Every verifier follows the one definition in the repository.
-- A **stage** is one step of the loop: Plan, Design, Build, Test, Deploy, or Maintain. Test runs inside Build, without the owner, and has no acceptance of its own. Deploy is the agent's work and has no acceptance either. [`docs/loop/AGENTS.md`](loop/AGENTS.md) describes how a change moves between them.
+- A **stage** is one step of the loop: Plan, Design, Build, Test, Deploy, or Maintain. Test runs inside Build, without the owner, and has no acceptance of its own. Deploy and Maintain are the agent's work and have no acceptance either. [`docs/loop/AGENTS.md`](loop/AGENTS.md) describes how a change moves between them.
 - A **delivery procedure** is the document in a project's `docs/` that says how its changes are delivered: its targets, the command that delivers to each, the check that shows a delivery worked, how to roll back, and which targets need a release authorization and who gives it.
 - A **target** is a place a change is delivered to, such as an environment or a branch.
 - A **release authorization** is the explicit decision of the person the delivery procedure names to release one revision to one target. An acceptance, a verifier's report, or a passing check is not one.
+- A **maintenance procedure** is the document in a project's `docs/` that says how its delivered changes are watched: what is observed after a delivery, where to read it, and what it shows when the change is working; what starts an investigation; what the agent may read and run while investigating; the recovery actions authorized in advance; and who triages findings.
+- An **observation** is what the agent reads, at the time, from a place the maintenance procedure names. What a record or an earlier reading says is not one.
+- An **investigation** is the agent's work to explain an observation that is not what the maintenance procedure expects, or an event the procedure names, such as an alert or a report. Its result is a diagnosis, which keeps what was observed apart from what is suspected.
+- A **recovery action** is an action the maintenance procedure authorizes in advance for the agent to take on its own, such as the delivery procedure's rollback.
+- A **finding** in Maintain is what an investigation concludes should change. The agent writes it as a draft intent in a new change directory.
+- **Triage** is the decision on a finding by the person the maintenance procedure names: they accept its draft intent, leave it for later, or reject it with the reason.
+- A change is **complete** when its last stage has ended. Nobody accepts the change as a whole, and complete does not mean observed.
 - **Acceptance** is the stage owner's explicit decision in chat, recorded in Git as a commit authored by that owner. Drafts, silence, and answers to individual questions are not acceptance.
 - A **record** is a document that shows what was proposed or decided at the time, such as a change's intent, spec, or plan. Records are not kept in sync with the project.
-- **Evidence** shows that a claim holds. A change is **verified** when an independent check of its revision passes, **delivered** when the delivery procedure's check shows that revision at its target, and **observed** when it is seen working in use. Each establishes only itself. An accepted intent or any other record is a proposal, not evidence.
+- **Evidence** shows that a claim holds. A change is **verified** when an independent check of its revision passes, **delivered** when the delivery procedure's check shows that revision at its target, and **observed** when an observation made after the delivery, as the maintenance procedure says, shows it working in use. Each establishes only itself. An accepted intent or any other record is a proposal, not evidence.
 
 ## Current scope
 

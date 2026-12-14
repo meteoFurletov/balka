@@ -142,6 +142,7 @@ Covers: DEPLOY-15, LOOP-5, LOOP-7
 
 - Given the agent has delivered `4f2a9c1` to `staging` and to `production`
 - And the agent has recorded the delivery to `staging`
+- And the project's maintenance procedure names something to observe after a delivery
 - When the agent pushes the "Deliver" commit for `production`
 - Then Deploy has ended without Dana, and Maintain is next
   - [ ] The agent starts Maintain in a new chat whose task names `balka/013-import-orders` and Maintain.

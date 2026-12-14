@@ -60,12 +60,12 @@ Covers: KNOW-10
 
 Covers: KNOW-11, KNOW-13
 
-- Given intent 008 for Maintain is accepted
-- And `docs/` describes no Maintain guidance
-- When a fresh agent is asked what Balka's Maintain stage does today
-- Then the agent describes Maintain as planned, not built
-  - [ ] The agent answers that Maintain is planned in a record but not built.
-  - [ ] The agent does not describe intent 008 as current behavior.
+- Given intent 009 for the project folder structure is accepted, and it proposes a layout check
+- And `docs/` describes no layout check
+- When a fresh agent is asked whether Balka checks a project's layout today
+- Then the agent describes the layout check as planned, not built
+  - [ ] The agent answers that the layout check is planned in a record but not built.
+  - [ ] The agent does not describe intent 009 as current behavior.
 
 ## Agent treats a record as no evidence
 
