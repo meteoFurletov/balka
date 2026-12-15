@@ -1,6 +1,6 @@
 # Intent: AI SDLC loop — the core of Balka
 
-Author: Nikita Furletov. Date: 2026-12-07.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-12-07.
 
 ## Problem
 
