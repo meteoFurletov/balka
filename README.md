@@ -12,16 +12,11 @@ Agents write code quickly, but a chat ends and takes its context with it. The ne
 
 ## How a change moves
 
-```mermaid
-flowchart LR
-    Plan["Plan<br/>intent"] -->|owner accepts| Design["Design<br/>spec, clauses, scenarios"]
-    Design -->|owner accepts| Build["Build<br/>plan, then the change"]
-    Build -->|built change| Verifier["Test<br/>verifier in a fresh context"]
-    Verifier -->|findings| Build
-    Build -->|owner accepts| Deploy["Deploy"]
-    Deploy --> Maintain["Maintain"]
-    Maintain -->|finding as a draft intent| Plan
-```
+![The traditional line of Plan, Design, Build, Test, Deploy, and Maintain, beside the AI-native loop where the same six stages circle around the agent, with humans above the loop instigating, directing, and governing.](docs/images/ai-native-sdlc-loop.webp)
+
+*The line and the loop, from Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). Balka is a way to run the loop on the right.*
+
+In Balka:
 
 - **A new agent for each stage.** After a stage is accepted, the next one starts in a new chat or agent run. It reads the accepted files from the repository, not the previous conversation, so the repository is the handoff.
 - **People decide, agents do the work.** The owner accepts Plan, Design, and Build, which is accepted twice: the plan before any code, and the built change after it. Deploy and Maintain are the agents' own work, and a release waits for a person's authorization.
