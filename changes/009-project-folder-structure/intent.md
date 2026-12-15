@@ -1,6 +1,6 @@
 # Intent: Standardize the folder structure for new Balka projects
 
-Author: Nikita Furletov. Date: 2026-12-04.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-12-04.
 
 ## Problem
 
