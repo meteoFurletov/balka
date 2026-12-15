@@ -1,6 +1,6 @@
 # Intent: Make project knowledge discoverable and keep it current
 
-Author: Nikita Furletov. Date: 2026-12-04.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-12-04.
 
 ## Problem
 
