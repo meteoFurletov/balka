@@ -2,6 +2,16 @@
 
 One section for each version of the core, newest first. Each says what the version changes for a project and what a project has to do when it takes it.
 
+## 1.1
+
+The core is now the whole directory `balka/`. A project's change records, one numbered directory for each change, live in a top-level `changes/` directory, and its todo list is `changes/todo.md`. A new change gets its directory under `changes/`. Adopting takes `balka/` whole and moves existing change records out of it, and an update replaces `balka/` whole.
+
+**What a project has to do.** A project that has 1.0 keeps its change records and `todo.md` in `balka/`, and the update procedure stops for it at the comparison. Do this by hand, once:
+
+1. Create `changes/`, then move each numbered directory in `balka/` into it, and `balka/todo.md` to `changes/todo.md`, with `git mv`. Change no line in the records.
+2. Update the links to them in the project's own documents and code.
+3. Replace `balka/` with that of 1.1, as step 5 of [`balka/update.md`](update.md) says.
+
 ## 1.0
 
 The first release. The core holds the loop guidance from Plan to Maintain, the verifier's definition, the concepts, the rules for project knowledge and for designing for present needs, and the procedures for adopting and updating.

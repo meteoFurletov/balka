@@ -2,7 +2,7 @@
 
 A project tells which version of the core it has, and takes a newer one, by this one procedure. An agent follows it in the project's repository, for the project's owner. It needs only Git and the files of the two repositories. The terms are in [`balka/concepts.md`](concepts.md).
 
-An update replaces the core whole and changes nothing else of the project: not its numbered change directories, `balka/todo.md`, or anything outside `balka/`.
+An update replaces the directory `balka/` whole and changes nothing outside it: not the project's change records in `changes/`, and not its own documents.
 
 ## 1. Get Balka
 
@@ -31,24 +31,26 @@ When there is no newer released version, say so and stop. When you were asked on
 
 ## 4. Compare before replacing
 
-Compare the project's core with Balka's at the tag for the project's version, leaving out the numbered directories and `todo.md`:
+Compare the project's `balka/` with Balka's at the tag for the project's version:
 
 ```sh
 git -C <clone> checkout v<project's version>
-diff -r -x '[0-9][0-9][0-9]-*' -x todo.md <clone>/balka <project>/balka
+diff -r <clone>/balka <project>/balka
 ```
 
 When they differ, or no tag exists for the project's version, the update cannot be applied cleanly. Report each difference to the owner, showing it, and replace nothing: the core and `balka/VERSION` stay as they are. Stop here.
 
+A project that has version 1.0 always differs here, because 1.0 kept change records in `balka/`. Report it like any other difference, and point the owner to the section for 1.1 in the clone's `balka/release-notes.md`, which says what such a project does.
+
 ## 5. Replace the core
 
-Check out the newest release tag in the clone again. In the project's `balka/`, remove every file and directory except the numbered directories and `todo.md`, then copy in everything from the clone's `balka/` except its numbered directories and its `todo.md`. What the newer version no longer has is gone from the project. For example:
+Check out the newest release tag in the clone again. Remove the project's `balka/` and copy in the clone's `balka/`, whole. What the newer version no longer has is gone from the project. For example:
 
 ```sh
 git -C <clone> checkout v<newest version>
-find <project>/balka -mindepth 1 -maxdepth 1 ! -name '[0-9][0-9][0-9]-*' ! -name todo.md -exec rm -r {} +
-cd <clone> && find balka -mindepth 1 -maxdepth 1 ! -name '[0-9][0-9][0-9]-*' ! -name todo.md -exec cp -R {} <project>/balka/ \;
-diff -r -x '[0-9][0-9][0-9]-*' -x todo.md <clone>/balka <project>/balka
+rm -r <project>/balka
+cp -R <clone>/balka <project>/
+diff -r <clone>/balka <project>/balka
 ```
 
 The comparison shows no difference, and the project's `balka/VERSION` names the version taken. Change nothing else in the project.

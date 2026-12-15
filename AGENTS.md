@@ -6,7 +6,8 @@ Balka defines a development process, project knowledge, change state, and operat
 
 - Run `tree docs` to see the maintained documents; if `tree` is not installed, list [`docs/`](docs/) recursively another way. [`docs/product.md`](docs/product.md) says what Balka provides now and whether something is built or only planned. [`docs/behavior.md`](docs/behavior.md) and [`features/`](features/) are the contract: the behavior Balka promises.
 - Any work on a change starts at [`balka/AGENTS.md`](balka/AGENTS.md), which leads to the guidance for each stage and holds the rules for that work.
-- [`balka/`](balka/) without its numbered directories and `balka/todo.md` is the core, the part of Balka every project receives, and this repository is its source. A change to it is a change to Balka like any other, and [`docs/deploy.md`](docs/deploy.md) says what it does to the version.
+- [`balka/`](balka/) is the core, the part of Balka every project receives, and this repository is its source. A change to the core is a change to Balka like any other, and [`docs/deploy.md`](docs/deploy.md) says what it does to the version.
+- Balka's own change records are in [`changes/`](changes/).
 - Before any work on the loop or one of its stages, read that stage in [`docs/ai-native-sdlc-playbook.md`](docs/ai-native-sdlc-playbook.md), Anthropic's playbook that Balka's loop follows.
 
 ## Every task

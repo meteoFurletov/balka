@@ -10,8 +10,8 @@ These rules cover how a Balka project keeps the knowledge its contributors and a
 - [`docs/behavior.md`](../docs/behavior.md) is the behavior contract: the project's accepted requirements as clauses, grouped by feature.
 - [`features/`](../features/) holds the scenarios that cover those clauses, one file per feature. The clauses and the scenarios are the precise behavior the project promises.
 - `tests/` holds unit tests and other automated tests, where the project has them.
-- `balka/` holds one numbered directory per change with its intent, spec, and plan, and [`balka/todo.md`](todo.md), the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.
-- Everything else in `balka/` is the core: Balka's guidance, the same in every project, which [`balka/README.md`](README.md) describes. It comes from Balka and is replaced by an update; it is not edited in a project.
+- `changes/` holds one numbered directory per change with its intent, spec, and plan, and [`changes/todo.md`](../changes/todo.md), the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.
+- `balka/` is the core: Balka's guidance, the same in every project, which [`balka/README.md`](README.md) describes. It comes from Balka and is replaced by an update; it is not edited in a project.
 
 Start by running `tree docs` to see the maintained documents, read the headings before choosing sections, and follow the links from root [`AGENTS.md`](../AGENTS.md).
 

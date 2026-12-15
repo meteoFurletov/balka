@@ -25,7 +25,7 @@ A released version is the tag `v<version>` at the origin, on a revision of `main
 
 ## A change to the core
 
-The core is everything in [`balka/`](../balka/) except the numbered change directories and `balka/todo.md`. A change that changes anything in it does two more things in Build, in the same commit, and its plan names both:
+The core is everything in [`balka/`](../balka/). A change that changes anything in it does two more things in Build, in the same commit, and its plan names both:
 
 - **The version.** It raises `balka/VERSION` to the next minor version, unless the version there is not yet released; then the change joins the version that is waiting.
 - **The release notes.** It writes its part of the section for that version in `balka/release-notes.md`: what the change means for a project, and what a project has to do when it takes it.

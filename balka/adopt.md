@@ -6,7 +6,7 @@ Adoption gives the project the core, which [`balka/README.md`](README.md) descri
 
 - **Running it again is safe.** Every step first checks what is in place, leaves it as it is, and does only what is missing.
 - **The project's own way of landing changes.** In a project that already lands its changes by a process, such as pull requests, carry the adoption as one of the project's changes, by that process.
-- **Nothing of Balka's own project.** The project receives the core and nothing else from Balka's repository. Copy none of Balka's own `docs/`, `features/`, change directories, or `balka/todo.md`, and none of their content.
+- **Nothing of Balka's own project.** The project receives the core and nothing else from Balka's repository. Copy none of Balka's own `docs/`, `features/`, or `changes/`, and none of their content.
 
 ## 1. Get Balka
 
@@ -26,8 +26,9 @@ Check that `balka/VERSION` in the clone names that version.
 Read the project; change nothing yet. Find:
 
 - **The core.** Whether the project's `balka/` holds none of the core's files, the core, or something else. When it holds the core at the version its `balka/VERSION` names, the core is in place. When it holds an older version, taking the newer one is an update: follow [`balka/update.md`](update.md) for that.
-- **The project's documents.** For each of `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, `docs/maintain.md`, and `balka/todo.md`: whether the project has nothing there, has what Balka keeps there, or has something else. Step 5 says what each holds.
-- **Conflicts.** A conflict is a file or directory of the project at one of those paths, or at `features/`, that holds something other than what Balka keeps there, such as a `docs/behavior.md` that is not a behavior contract or a `features/` that holds something other than scenarios, or anything in `balka/` that is neither a numbered change directory, `balka/todo.md`, nor a file of the core. The project's root `AGENTS.md` and README, its existing scenarios, and its existing change records are not conflicts; steps 4 and 5 cover them.
+- **Change records.** Whether the project keeps numbered change directories, or a todo list, under `balka/`, as a project that ran an earlier Balka does. Step 3 moves them to `changes/`.
+- **The project's documents.** For each of `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, `docs/maintain.md`, and `changes/todo.md`: whether the project has nothing there, has what Balka keeps there, or has something else. Step 6 says what each holds.
+- **Conflicts.** A conflict is a file or directory of the project at one of those paths, or at `features/`, that holds something other than what Balka keeps there, such as a `docs/behavior.md` that is not a behavior contract or a `features/` that holds something other than scenarios. So is a `changes/` that holds something other than change records and a todo list, and anything in `balka/` that is neither the core nor a change record or todo list that step 3 moves. The project's root `AGENTS.md` and README, its existing scenarios, and its existing change records are not conflicts; steps 3, 5, and 6 cover them.
 - **Documents to reuse.** The documents the project already maintains that hold its product knowledge, how its changes are delivered, how it is watched after a delivery, or rules about how its changes move.
 - **Scenarios.** Whether the project's existing scenarios are in a usable state: each is readable, they have one consistent shape, and each can be run or walked through as written.
 - **Root `AGENTS.md`.** Whether it holds more than a short route: what the project is, how to find its documents, and the few rules every task needs.
@@ -36,6 +37,7 @@ Then report to the owner, before any file changes:
 
 - what is already in place: the core and its version, and each of the project's documents at its standard path;
 - what the project will receive: the core in `balka/`, at which version;
+- which change records and todo list you will move from `balka/` to `changes/`;
 - which existing documents you will reuse, and where each, or each part, will go;
 - which documents the project has to write itself, and what you will have to ask;
 - each conflict, with what the file holds, and the question of what to do with it;
@@ -43,19 +45,24 @@ Then report to the owner, before any file changes:
 
 The owner decides each conflict. While one is undecided, write nothing: do not overwrite, move, or rename the conflicting file, and do not start the steps below.
 
-## 3. Take in the core
+## 3. Move the project's change records
 
-Copy everything in the clone's `balka/` except its numbered directories and its `todo.md` into the project's `balka/`, unchanged. For example, from the clone's root:
+`balka/` holds the core and nothing else. A project keeps its change records, one numbered directory for each change, in `changes/`, and its todo list in `changes/todo.md`.
+
+Where the project has numbered change directories under `balka/`, create `changes/` if the project has none, then move each into it with `git mv`, and a `balka/todo.md` to `changes/todo.md`. They keep their numbers and their format. Change no line in them, not even a link that the move breaks. Where the project's records are already in `changes/`, there is nothing to move.
+
+## 4. Take in the core
+
+Copy the clone's `balka/` into the project as `balka/`, whole and unchanged. For example, from the clone's root:
 
 ```sh
-mkdir -p <project>/balka
-find balka -mindepth 1 -maxdepth 1 ! -name '[0-9][0-9][0-9]-*' ! -name todo.md -exec cp -R {} <project>/balka/ \;
-diff -r -x '[0-9][0-9][0-9]-*' -x todo.md balka <project>/balka
+cp -R balka <project>/
+diff -r balka <project>/balka
 ```
 
-The comparison shows no difference when the project's core is Balka's. The project's own numbered directories and `balka/todo.md` stay untouched.
+The comparison shows no difference when the project's `balka/` is Balka's.
 
-## 4. Root `AGENTS.md`
+## 5. Root `AGENTS.md`
 
 Root `AGENTS.md` stays the project's own, and short. Keep what the project wrote there, and add this passage, adapted to the project's wording:
 
@@ -72,7 +79,7 @@ Where the project has no root `AGENTS.md`, write one: what the project is in a l
 
 Root `AGENTS.md` does not describe the stages, who accepts them, or how a stage ends; the core does. Where it holds more than a short route, such as a long section on one topic, propose to the owner which parts move to the document in `docs/` for their topic. Move a part only on the owner's decision, with the wording it had, and leave no second copy behind.
 
-## 5. The project's documents
+## 6. The project's documents
 
 For each document below:
 
@@ -88,19 +95,19 @@ The documents:
   - **Scenarios that are not usable, or none.** Do not link them as the contract. On the owner's decision, bring them into the shape "Writing scenarios" in `balka/loop/design-stage.md` gives, or write the project's scenarios from scratch. The owner accepts the result as a design, as "Review and acceptance" there says.
 - **`docs/deploy.md`.** The delivery procedure, as "The delivery procedure" in [`balka/loop/deploy-stage.md`](loop/deploy-stage.md#the-delivery-procedure) says. The project's documents also say where accepted work goes: a branch, a branch for each change, or pull requests. Where the project already says this, leave it where it is; otherwise ask the owner and write it here.
 - **`docs/maintain.md`.** The maintenance procedure, as "The maintenance procedure" in [`balka/loop/maintain-stage.md`](loop/maintain-stage.md#the-maintenance-procedure) says.
-- **`balka/todo.md`.** The work not yet ready for an intent.
+- **`changes/todo.md`.** The work not yet ready for an intent.
 
-The project's existing change records stay where they are, with their numbers and their format. Do not rewrite them or the links inside them, even links to documents you moved. The project's next change takes the next unused number.
+Do not rewrite the project's existing change records or the links inside them, even links to documents you moved. The project's next change takes the next unused number, in `changes/`.
 
-## 6. Rules that differ from the core
+## 7. Rules that differ from the core
 
 Where the project's existing documents say how its changes move, and that differs from the core, ask the owner about each difference: does the project keep the rule, or drop it? Decide neither yourself, and neither drop nor move the rule before the owner answers. A rule the project keeps stays in its own documents: root `AGENTS.md` if every task needs it, or the document in `docs/` for its topic. It then applies in the project in place of the core's.
 
-## 7. Links
+## 8. Links
 
-Update the links to each document you moved, in the project's maintained documents and its code. Leave the change records as they are.
+Update the links to each document you moved, and to the change records and the todo list if step 3 moved them, in the project's maintained documents and its code. Leave the change records as they are.
 
-## 8. Report
+## 9. Report
 
 Tell the owner:
 

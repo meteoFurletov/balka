@@ -10,7 +10,7 @@ Balka's terms, such as owner, change, clause, scenario, and core, are defined in
 
 ## Current scope
 
-Balka provides the core, the directory [`balka/`](../balka/) without the numbered change directories and [`balka/todo.md`](../balka/todo.md), which [`balka/README.md`](../balka/README.md) describes. In it:
+Balka provides the core, the directory [`balka/`](../balka/), which [`balka/README.md`](../balka/README.md) describes. In it:
 
 - the core entry, [`balka/AGENTS.md`](../balka/AGENTS.md), which maps each kind of work on a change to its guidance and holds the rules for that work;
 - the concepts, in [`balka/concepts.md`](../balka/concepts.md);
@@ -35,7 +35,7 @@ Balka's repository is also Balka's first project and uses the core as any projec
 - its delivery procedure, in [`docs/deploy.md`](deploy.md), which also says how a version of the core is released to projects;
 - its maintenance procedure, in [`docs/maintain.md`](maintain.md);
 - a copy of the playbook the loop follows, in [`docs/ai-native-sdlc-playbook.md`](ai-native-sdlc-playbook.md);
-- change records in the numbered directories under [`balka/`](../balka/), and the work not yet ready for an intent in [`balka/todo.md`](../balka/todo.md).
+- change records in the numbered directories under [`changes/`](../changes/), and the work not yet ready for an intent in [`changes/todo.md`](../changes/todo.md).
 
 Balka is not an app, model, or harness, and it keeps no client-specific support lists or rules. Project facts belong to the project that adopts Balka. Balka has no scenario runner, so its own scenarios are Markdown checklists, walked through by hand. It has no checks or controls that enforce its rules: an instruction in a document is not an enforced control, and what adoption and update promise is instruction too.
 

@@ -2,9 +2,9 @@
 
 Balka is a development process for AI agents that works the same whatever app, model, or harness runs them. It gives a project one route into its knowledge, rules for carrying a change from an idea to accepted and verified work, and records of what was proposed and decided. Its loop follows Anthropic's AI-native SDLC playbook: Plan, Design, Build, Test, Deploy, and Maintain.
 
-This directory is how a project holds Balka. Part of it is Balka's and part is the project's.
+This directory is the core: what every project receives from Balka. Everything in it is Balka's.
 
-## The core, which is Balka's
+## The core
 
 The core is the same in every project. It comes from Balka's repository, is replaced whole by an update, and is not edited in a project.
 
@@ -23,9 +23,11 @@ A project needs nothing else from Balka's repository.
 
 ## What is the project's own
 
-- The numbered directories, such as `013-import-orders/`: one per change, with its intent, spec, and plan. They are records.
-- [`balka/todo.md`](todo.md): the work not yet ready for an intent.
-- Outside this directory: root [`AGENTS.md`](../AGENTS.md) and [`README.md`](../README.md); the project's product knowledge in [`docs/product.md`](../docs/product.md); its behavior contract in [`docs/behavior.md`](../docs/behavior.md), with its scenarios in [`features/`](../features/); and its delivery and maintenance procedures in [`docs/deploy.md`](../docs/deploy.md) and [`docs/maintain.md`](../docs/maintain.md).
+Nothing of the project's own is in this directory.
+
+- Its change records, in `changes/`: one numbered directory per change, such as `013-import-orders/`, with its intent, spec, and plan.
+- [`changes/todo.md`](../changes/todo.md): the work not yet ready for an intent.
+- Root [`AGENTS.md`](../AGENTS.md) and [`README.md`](../README.md); the project's product knowledge in [`docs/product.md`](../docs/product.md); its behavior contract in [`docs/behavior.md`](../docs/behavior.md), with its scenarios in [`features/`](../features/); and its delivery and maintenance procedures in [`docs/deploy.md`](../docs/deploy.md) and [`docs/maintain.md`](../docs/maintain.md).
 
 A project's own rules, including ones that change the loop for it, are in those documents and never in the core. An update leaves them alone.
 
