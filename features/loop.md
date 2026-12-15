@@ -6,7 +6,7 @@ Scenarios for the [Loop](../docs/behavior.md#loop) clauses. Balka has no scenari
 
 Covers: LOOP-1
 
-- Given an agent is asked to start Design for `balka/004-ai-sdlc-design`
+- Given an agent is asked to start Design for `changes/004-ai-sdlc-design`
 - When the agent follows root `AGENTS.md`
 - Then the agent reads the loop guidance before it designs
   - [ ] The agent reads `balka/loop/AGENTS.md` before writing `spec.md`.
@@ -48,21 +48,21 @@ Covers: LOOP-5, LOOP-9
 
 Covers: LOOP-16, LOOP-18
 
-- Given the owner accepts the spec of `balka/004-ai-sdlc-design`
+- Given the owner accepts the spec of `changes/004-ai-sdlc-design`
 - When the agent has committed and pushed the acceptance
 - Then Build runs in a new chat
-  - [ ] The agent starts a new chat whose task names `balka/004-ai-sdlc-design` and Build.
+  - [ ] The agent starts a new chat whose task names `changes/004-ai-sdlc-design` and Build.
   - [ ] The agent tells the owner where Build is running and stops.
 
 ## Agent hands off when the harness cannot start a chat
 
 Covers: LOOP-19
 
-- Given the owner accepts the spec of `balka/004-ai-sdlc-design`
+- Given the owner accepts the spec of `changes/004-ai-sdlc-design`
 - And the harness cannot start a new chat
 - When the agent has committed and pushed the acceptance
 - Then the owner can start Build
-  - [ ] The agent gives the owner a task naming `balka/004-ai-sdlc-design` and Build to paste into a new chat.
+  - [ ] The agent gives the owner a task naming `changes/004-ai-sdlc-design` and Build to paste into a new chat.
 
 ## Owner holds the next stage
 

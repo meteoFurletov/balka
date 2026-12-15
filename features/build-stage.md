@@ -2,13 +2,13 @@
 
 Scenarios for the [Build stage](../docs/behavior.md#build-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
-Most scenarios here describe a project that imports orders, whose contract has a feature "Order import" with clauses `IMPORT-1` to `IMPORT-4`. Dana owns the change "Import orders" in `balka/013-import-orders` and its Build stage.
+Most scenarios here describe a project that imports orders, whose contract has a feature "Order import" with clauses `IMPORT-1` to `IMPORT-4`. Dana owns the change "Import orders" in `changes/013-import-orders` and its Build stage.
 
 ## Agent finds the Build guidance from the root
 
 Covers: BUILD-1
 
-- Given Dana has accepted the design in `balka/013-import-orders`
+- Given Dana has accepted the design in `changes/013-import-orders`
 - When an agent asked to start Build for it follows root `AGENTS.md`
 - Then the agent reads the Build guidance before it plans
   - [ ] The agent reads `balka/loop/build-stage.md` before writing `plan.md`.
@@ -31,7 +31,7 @@ Covers: BUILD-3, BUILD-4
 - Given Dana has accepted the design and no plan
 - When the agent asks Dana to accept the plan
 - Then only the plan has been written
-  - [ ] The plan is `balka/013-import-orders/plan.md`.
+  - [ ] The plan is `changes/013-import-orders/plan.md`.
   - [ ] No other file has changed.
 
 ## Agent writes a plan another agent can follow

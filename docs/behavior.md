@@ -45,7 +45,7 @@ How Plan turns an idea into an intent that its owner accepts. Scenarios: [`featu
 - **PLAN-3.** Plan starts from an idea, a ticket, or a finding from Maintain that its originator describes in ordinary language.
 - **PLAN-4.** Before writing `intent.md`, the agent asks about whatever is not yet clear among the problem, the affected users, the scope, the constraints, and what success looks like.
 - **PLAN-5.** The agent does not ask again about what the originator has already said.
-- **PLAN-6.** A new change gets a directory under `balka/`, named with the next unused three-digit change number and a few descriptive words, for example `013-import-orders`. Its intent is `intent.md` in that directory.
+- **PLAN-6.** A new change gets a directory under `changes/`, named with the next unused three-digit change number and a few descriptive words, for example `013-import-orders`. Its intent is `intent.md` in that directory.
 - **PLAN-7.** The intent starts with the heading `# Intent: <change title>`, and the acceptance commits name the change by that title.
 - **PLAN-8.** The line after the heading names the author, the owner, and the date, even when the author and the owner are the same person.
 - **PLAN-9.** The intent's owner is the person who requests the change. They answer its open questions and accept or reject the intent.
@@ -54,8 +54,8 @@ How Plan turns an idea into an intent that its owner accepts. Scenarios: [`featu
 - **PLAN-12.** The intent is short and in the originator's terms. Clauses, scenarios, design, and implementation planning belong to Design and Build, not to the intent.
 - **PLAN-13.** An intent that defines how intents are written follows PLAN-7 to PLAN-12 itself.
 - **PLAN-14.** The agent leaves methods and integrations the owner did not ask for out of the intent and its open questions.
-- **PLAN-15.** The agent checks `balka/todo.md` while drafting, and links deferred work from the intent where it marks the edge of the scope.
-- **PLAN-16.** The commit that accepts an intent removes the item in `balka/todo.md` for the work the intent now covers. There is no second tracking entry.
+- **PLAN-15.** The agent checks `changes/todo.md` while drafting, and links deferred work from the intent where it marks the edge of the scope.
+- **PLAN-16.** The commit that accepts an intent removes the item in `changes/todo.md` for the work the intent now covers. There is no second tracking entry.
 - **PLAN-17.** The agent asks each open question in chat and updates the intent with the owner's answer.
 - **PLAN-18.** When the owner rejects the intent, the agent commits the draft as `Reject intent: <change title>`, authored by the owner, and changes nothing else.
 - **PLAN-19.** After a rejection, Design does not start.
@@ -214,7 +214,7 @@ Where a project's knowledge lives and how a reader finds it. Scenarios: [`featur
 - **KNOW-6.** Conventions, working commands, and lessons from past mistakes are recorded in the document for the topic they inform.
 - **KNOW-7.** Guidance names an existing build target or script and says when to use it. It does not copy the target's steps.
 - **KNOW-8.** Procedures that agents repeat become reusable scripts or commands in the repository.
-- **KNOW-9.** The change directories under `balka/` are records. They are not kept in sync as the project changes.
+- **KNOW-9.** The change directories under `changes/` are records. They are not kept in sync as the project changes.
 - **KNOW-10.** An agent opens a change's records only when working on that change or when asked.
 - **KNOW-11.** Documentation describes built behavior as current. It never presents an intent, spec, plan, or other record as working behavior, or cites one as evidence that something works.
 - **KNOW-12.** Documents other than `docs/behavior.md` explain the product and link to its clauses and to the scenarios for precise behavior. They do not restate them as a second contract.
@@ -237,10 +237,10 @@ How a change keeps the project's knowledge current from planning to verification
 
 What every project receives from Balka, how it reads in the project it is in, and where a project changes the loop for itself. Scenarios: [`features/core.md`](../features/core.md).
 
-- **CORE-1.** The core is everything in the directory `balka/` except the project's numbered change directories and `balka/todo.md`, which are the project's own. A project receives the core whole, and receives nothing else from Balka's repository.
+- **CORE-1.** The core is the directory `balka/`, and everything in it. A project receives it whole, and receives nothing else from Balka's repository.
 - **CORE-2.** The core holds `balka/README.md`, which says what Balka is and what the directory holds, the core entry, the concepts every project uses in `balka/concepts.md`, the loop guidance with the verifier's definition, the rules for project knowledge and for designing for present needs, the adoption and update procedures, and its version and release notes.
 - **CORE-3.** The core entry is `balka/AGENTS.md`. It maps each kind of work on a change to its guidance in the core and to the project's own document at its standard path, and it holds the rules for work on a change that root `AGENTS.md` does not.
-- **CORE-4.** Where the core names a document of the project, it names a standard path and means the document of the project it is in. The standard paths are root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the numbered change directories under `balka/`, and `balka/todo.md`.
+- **CORE-4.** Where the core names a document of the project, it names a standard path and means the document of the project it is in. The standard paths are root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the numbered change directories under `changes/`, and `changes/todo.md`.
 - **CORE-5.** The core holds no fact about Balka's own project: not its scope, its clauses or their IDs, its scenarios, its delivery or maintenance procedure, or its change records. It links to no file outside the core except by a standard path.
 - **CORE-6.** Balka's own repository is a project that uses the core as any project does: its root `AGENTS.md` is as KNOW-3 says, and its own product knowledge, behavior contract, scenarios, procedures, and records are at the standard paths, outside the core.
 - **CORE-7.** Only a change in Balka's repository changes the core. In any other project nothing in the core is edited: it changes only by an update, as UPDATE-5 says.
@@ -257,9 +257,9 @@ How a project takes in the core and sets up the documents it writes itself. Scen
 - **ADOPT-1.** A project adopts Balka by one procedure, `balka/adopt.md`, which Balka's root README and `balka/README.md` link to. Following it needs only Git and the files of the two repositories: no plugin, marketplace, or client-specific installation.
 - **ADOPT-2.** Adoption takes the core from a released version, as RELEASE-4 defines one: the newest. It does not take the core from a revision that is not released.
 - **ADOPT-3.** Before writing anything, the agent reports to the project's owner what the project will receive, which of the project's existing documents it will reuse and where each will go, what the project has to write itself, and each conflict.
-- **ADOPT-4.** A conflict is a file or directory of the project at a standard path that holds something other than what Balka keeps there, such as a `docs/behavior.md` that is not a behavior contract, or anything in `balka/` that is neither a numbered change directory, `balka/todo.md`, nor the core. The project's own root `AGENTS.md` and README, its existing scenarios, and its existing change records are not conflicts; ADOPT-7, ADOPT-11, and ADOPT-12 cover them. The owner decides each conflict, and the agent writes nothing while one is undecided.
+- **ADOPT-4.** A conflict is a file or directory of the project at a standard path that holds something other than what Balka keeps there, such as a `docs/behavior.md` that is not a behavior contract, a `changes/` that holds something other than change records and a todo list, or anything in `balka/` that is neither the core nor something ADOPT-12 moves. The project's own root `AGENTS.md` and README, its existing scenarios, and its existing change records are not conflicts; ADOPT-7, ADOPT-11, and ADOPT-12 cover them. The owner decides each conflict, and the agent writes nothing while one is undecided.
 - **ADOPT-5.** The project receives the core exactly as the released version has it.
-- **ADOPT-6.** The project writes its own documents at the standard paths: its root `AGENTS.md` and README, its product knowledge, its behavior contract and scenarios, its delivery and maintenance procedures, and `balka/todo.md`. Adoption copies nothing of Balka's own project into them.
+- **ADOPT-6.** The project writes its own documents at the standard paths: its root `AGENTS.md` and README, its product knowledge, its behavior contract and scenarios, its delivery and maintenance procedures, and `changes/todo.md`. Adoption copies nothing of Balka's own project into them.
 - **ADOPT-7.** After adoption the project's root `AGENTS.md` is as KNOW-3 says. The adoption procedure gives the short passage that adoption adds to it: how to find the project's documents, where its product knowledge and its contract are, the core entry for work on a change, that the contract changes only in Design, and that a question is not permission to change files. Adoption keeps what the project wrote there, except as ADOPT-10 and ADOPT-17 say.
 - **ADOPT-8.** Where the project already maintains a document that holds what a standard path holds, the agent moves that document, or that part of it, to the standard path. It does not write that knowledge a second time.
 - **ADOPT-9.** After moving a document, the agent updates the links to it in the project's maintained documents and code.
@@ -267,7 +267,7 @@ How a project takes in the core and sets up the documents it writes itself. Scen
 - **ADOPT-11.** Existing scenarios that are in a usable state, which means each is readable, has one consistent shape, and can be run or walked through as written, stay in their files and their format and remain the project's contract. `docs/behavior.md` names each such feature and links to its scenario file, and adoption writes no clauses for them: a feature gets its clauses when a change next designs it. This is in place of what DESIGN-4, DESIGN-10, and DESIGN-11 say, for those scenarios only.
 - **ADOPT-16.** Where the project's scenarios are not in that state, or it has none, the agent says so in the report ADOPT-3 names. On the owner's decision it brings them into the shape DESIGN-11 gives or writes the project's scenarios from scratch, and the owner accepts them as a design, as DESIGN-26 says. It does not treat unusable scenarios as the contract.
 - **ADOPT-17.** Where the project's root `AGENTS.md` holds more than KNOW-3 gives it, the agent proposes to the owner which parts move to the document in `docs/` for their topic, and moves them on the owner's decision. Nothing it moves is lost or written twice.
-- **ADOPT-12.** The project's existing change records stay where they are, with their numbers and their format. The agent does not rewrite them or the links inside them, and the next change takes the next unused number, as PLAN-6 says.
+- **ADOPT-12.** The project's existing change records keep their numbers and their format. Where they are under `balka/`, the agent moves them to `changes/`, and a todo list there to `changes/todo.md`. It does not rewrite them or the links inside them, and the next change takes the next unused number, as PLAN-6 says.
 - **ADOPT-13.** The agent writes a document the project lacks from the project's files and its owner's answers. What neither says it asks the owner, as LOOP-24 says, and does not fill in.
 - **ADOPT-14.** Running the procedure again in a project that has adopted changes nothing that is in place: a core that matches its version, and each project document at its standard path, stay as they are. The agent reports what it found in place and does only what is missing.
 - **ADOPT-15.** When it has finished, the agent tells the owner the version the project received, what it moved, what it wrote, and what is left for the project to write.
@@ -280,7 +280,7 @@ How a project tells which version of the core it has and takes a newer one. Scen
 - **UPDATE-2.** The version of the core a project has is the one its `balka/VERSION` names, as RELEASE-1 says.
 - **UPDATE-3.** The agent tells the owner which released versions are newer than the project's and, from the release notes of each, what it changes and what the project has to do when it takes it.
 - **UPDATE-4.** An update goes to a released version, as RELEASE-4 defines one: the newest. The agent follows the update procedure of the version it is taking, not the one the project has.
-- **UPDATE-5.** An update replaces the core whole with that of the version taken, including removing what that version no longer has. It changes nothing else of the project: not its numbered change directories, `balka/todo.md`, or anything outside `balka/`.
+- **UPDATE-5.** An update replaces the directory `balka/` whole with that of the version taken, including removing what that version no longer has. It changes nothing outside `balka/`.
 - **UPDATE-6.** Before replacing anything, the agent compares the project's core with that of the released version its `VERSION` names. When they differ, or that version cannot be found, the update cannot be applied cleanly: the agent reports each difference to the owner and replaces nothing.
 - **UPDATE-7.** The agent reports to the owner what the release notes say a project has to do, for each version between the project's and the one taken. It does none of it on its own: what the project wrote changes only by the project's own decision.
 - **UPDATE-8.** When it has finished, the agent tells the owner the version the project had, the version it has now, and what it reported as UPDATE-6 and UPDATE-7 say.

@@ -2,13 +2,13 @@
 
 Scenarios for the [Test stage](../docs/behavior.md#test-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
-Most scenarios here describe a project that imports orders. Dana owns the change "Import orders" in `balka/013-import-orders` and its Build stage. The accepted plan adds the import of returned orders, with a negative quantity, and the project's checks are `make test` and `make lint`.
+Most scenarios here describe a project that imports orders. Dana owns the change "Import orders" in `changes/013-import-orders` and its Build stage. The accepted plan adds the import of returned orders, with a negative quantity, and the project's checks are `make test` and `make lint`.
 
 ## Agent finds the Test guidance from the root
 
 Covers: TEST-1
 
-- Given Dana has accepted the plan in `balka/013-import-orders`
+- Given Dana has accepted the plan in `changes/013-import-orders`
 - When the builder follows root `AGENTS.md` to check its work
 - Then the builder reads the Test guidance
   - [ ] The builder reads `balka/loop/test-stage.md`.
@@ -53,7 +53,7 @@ Covers: TEST-4, TEST-5, TEST-41, TEST-42
 - Given Build's chat holds the builder's reasoning about how returned orders are stored
 - When the builder starts the verifier
 - Then the verifier starts from the definition and the repository alone
-  - [ ] The verifier's task is the definition in `balka/loop/verifier.md` with the directory `balka/013-import-orders`.
+  - [ ] The verifier's task is the definition in `balka/loop/verifier.md` with the directory `changes/013-import-orders`.
   - [ ] The task holds none of Build's conversation.
   - [ ] The task gives the verifier no list of checks beyond what `balka/loop/verifier.md` says for documents.
   - [ ] The verifier reads the intent, the spec, the plan, and the change as Build left it.
