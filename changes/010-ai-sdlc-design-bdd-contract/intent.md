@@ -1,6 +1,6 @@
 # Intent: AI SDLC Design — agree on BDD acceptance scenarios
 
-Author: Claude. Date: 2026-12-02.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-12-02.
 
 ## Problem
 
