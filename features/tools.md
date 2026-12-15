@@ -204,6 +204,16 @@ Covers: TOOL-14, TOOL-15
   - [ ] No file in `balka/` names `tree docs`.
   - [ ] The only file in `balka/` that tells an agent to run the tree or the outline is `balka/adopt.md`, in the passage for root `AGENTS.md`.
 
+## Agent adopting Balka keeps the project's existing `tools/`
+
+Covers: ADOPT-4, TOOL-4
+
+- Given a project adopting Balka 1.2 has a top-level `tools/` that holds `tools.go` and a `bin/` of built programs
+- When the agent surveys the project before writing anything
+- Then `tools/` is the project's own and not a conflict
+  - [ ] The agent's report names no conflict for `tools/`.
+  - [ ] The agent asks the owner nothing about `tools/`.
+
 ## Agent adopting Balka adds the tree to root `AGENTS.md`
 
 Covers: ADOPT-7, TOOL-14

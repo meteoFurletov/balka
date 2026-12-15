@@ -28,8 +28,9 @@ All are in [`docs/behavior.md`](../../docs/behavior.md).
 - [CORE-2](../../docs/behavior.md#core): the core also holds the tools in `balka/tools/`.
 - CORE-4: the standard paths include `tools/`, and a standard path may name a directory of the project as well as a document.
 - [ADOPT-7](../../docs/behavior.md#adopting): the passage adoption adds to root `AGENTS.md` says how to find the project's documents and tools and read a large document, as TOOL-14 says.
+- ADOPT-4: a project's existing `tools/`, whatever it holds, is not a conflict. Added after the verifier found that, with `tools/` a standard path, ADOPT-4 read literally would make an existing `tools/` a conflict, which this spec had assumed it was not.
 
-All three change because the intent adds the tools to the core, a place for a project's own, and the start instruction to root `AGENTS.md`.
+All four change because the intent adds the tools to the core, a place for a project's own, and the start instruction to root `AGENTS.md`.
 
 ### Retired
 
@@ -37,7 +38,7 @@ None.
 
 ### Relied on, unchanged
 
-CORE-7, by which adding a tool to a project's `tools/` changes nothing in the core. RELEASE-3, by which the 1.2 release notes say what a project changes in its root `AGENTS.md`; the scenarios in `features/release.md` cover it. KNOW-1 and KNOW-3, which TOOL-14 serves: the reader reaches what a task needs without reading every document, and root `AGENTS.md` says how to find the documents. KNOW-8, which says that repeated procedures become scripts; TOOL-4 says where a project keeps them, without making `tools/` the only place for a script. CORE-5, which lets the core link to `tools/` now that it is a standard path. ADOPT-4, which leaves a project's existing `tools/` in place: it is the project's own whatever it holds. UPDATE-5, by which an update brings `balka/tools/` with the rest of the core and leaves `tools/` alone. RELEASE-1 to RELEASE-7, by which this change raises the version to 1.2 and is released on Nikita's authorization.
+CORE-7, by which adding a tool to a project's `tools/` changes nothing in the core. RELEASE-3, by which the 1.2 release notes say what a project changes in its root `AGENTS.md`; the scenarios in `features/release.md` cover it. KNOW-1 and KNOW-3, which TOOL-14 serves: the reader reaches what a task needs without reading every document, and root `AGENTS.md` says how to find the documents. KNOW-8, which says that repeated procedures become scripts; TOOL-4 says where a project keeps them, without making `tools/` the only place for a script. CORE-5, which lets the core link to `tools/` now that it is a standard path. UPDATE-5, by which an update brings `balka/tools/` with the rest of the core and leaves `tools/` alone. RELEASE-1 to RELEASE-7, by which this change raises the version to 1.2 and is released on Nikita's authorization.
 
 ## Scenarios
 
@@ -45,7 +46,7 @@ Balka has no scenario runner: **these scenarios have not been run**. They are Ma
 
 ### Added
 
-- [`features/tools.md`](../../features/tools.md), a new file for the Tools feature, with 18 scenarios: the tools in the core; running each with only Python 3; the tree of the documents; the project's own tools; the tree from another directory and of the core; hidden files; the tree without a folder and of a missing one; the outline; a heading in a code block; the outline of a missing file, of a folder, and of a file without headings; a fresh agent reading one section of a large document; where the start instruction is; and the passage adoption adds to root `AGENTS.md`, for the new part of ADOPT-7. That last one is here and not in `features/adopting.md`, whose scenarios describe adopting 1.1.
+- [`features/tools.md`](../../features/tools.md), a new file for the Tools feature, with 19 scenarios: the tools in the core; running each with only Python 3; the tree of the documents; the project's own tools; the tree from another directory and of the core; hidden files; the tree without a folder and of a missing one; the outline; a heading in a code block; the outline of a missing file, of a folder, and of a file without headings; a fresh agent reading one section of a large document; where the start instruction is; and the passage adoption adds to root `AGENTS.md`, for the new part of ADOPT-7. A 19th, "Agent adopting Balka keeps the project's existing `tools/`", covers the change to ADOPT-4. The adoption scenarios are here and not in `features/adopting.md`, whose scenarios describe adopting 1.1.
 
 ### Changed
 
@@ -92,6 +93,7 @@ Neither procedure changes. The change is delivered to `main` and, because it cha
 - More tools, a scenario runner for Balka, or running the tools' unit tests in CI: [Scenario runner](../todo.md) and [Verification tools](../todo.md).
 - Descriptions of each document in the tree. The intent covers the reusable guidance item with the tree and the outline as they are.
 - A fallback for a machine without Python 3.
+- Shortening the tree for a project whose `tools/` is large. The tree lists all of it; a later change can limit it if a project needs that.
 
 ## Verification
 
