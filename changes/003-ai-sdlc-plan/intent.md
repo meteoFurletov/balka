@@ -1,6 +1,6 @@
 # Intent: AI SDLC Plan — capture and accept change intent
 
-Author: Nikita Furletov. Date: 2026-11-17.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-11-17.
 
 ## Problem
 
