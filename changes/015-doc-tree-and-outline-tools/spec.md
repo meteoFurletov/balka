@@ -30,7 +30,10 @@ All are in [`docs/behavior.md`](../../docs/behavior.md).
 - [ADOPT-7](../../docs/behavior.md#adopting): the passage adoption adds to root `AGENTS.md` says how to find the project's documents and tools and read a large document, as TOOL-14 says.
 - ADOPT-4: a project's existing `tools/`, whatever it holds, is not a conflict. Added after the verifier found that, with `tools/` a standard path, ADOPT-4 read literally would make an existing `tools/` a conflict, which this spec had assumed it was not.
 
-All four change because the intent adds the tools to the core, a place for a project's own, and the start instruction to root `AGENTS.md`.
+- TOOL-12, after the third verifier: a fence's opening line may carry an info string, with no backtick in it after backticks, and a closing line holds nothing but the mark. As accepted, the clause did not say whether ```` ```markdown ```` opens a fence.
+- [MAINTAIN-8](../../docs/behavior.md#maintain-stage), after the third verifier: its reason, that nothing of Balka's runs, stopped being true once the core has tools. Balka still observes nothing after a delivery, because its tools run only in projects; a report may now be about a tool, and the agent may reproduce it on a scratch copy.
+
+The first four change because the intent adds the tools to the core, a place for a project's own, and the start instruction to root `AGENTS.md`.
 
 ### Retired
 
@@ -46,11 +49,11 @@ Balka has no scenario runner: **these scenarios have not been run**. They are Ma
 
 ### Added
 
-- [`features/tools.md`](../../features/tools.md), a new file for the Tools feature, with 19 scenarios: the tools in the core; running each with only Python 3; the tree of the documents; the project's own tools; the tree from another directory and of the core; hidden files; the tree without a folder and of a missing one; the outline; a heading in a code block; the outline of a missing file, of a folder, and of a file without headings; a fresh agent reading one section of a large document; where the start instruction is; and the passage adoption adds to root `AGENTS.md`, for the new part of ADOPT-7. A 19th, "Agent adopting Balka keeps the project's existing `tools/`", covers the change to ADOPT-4. The adoption scenarios are here and not in `features/adopting.md`, whose scenarios describe adopting 1.1.
+- [`features/tools.md`](../../features/tools.md), a new file for the Tools feature, with 20 scenarios: the tools in the core; running each with only Python 3; the tree of the documents; the project's own tools; the tree from another directory and of the core; hidden files; the tree without a folder and of a missing one; the outline; a heading in a code block; the outline of a missing file, of a folder, and of a file without headings; a fresh agent reading one section of a large document; where the start instruction is; and the passage adoption adds to root `AGENTS.md`, for the new part of ADOPT-7. "Agent adopting Balka keeps the project's existing `tools/`" covers the change to ADOPT-4, and "Agent's outline reads a fence with an info string" the revised TOOL-12. The adoption scenarios are here and not in `features/adopting.md`, whose scenarios describe adopting 1.1.
 
 ### Changed
 
-None. "Agent adds the short passage to root `AGENTS.md`" in `features/adopting.md` keeps its promise: it already checks that root `AGENTS.md` says how to find the project's documents.
+None; behavior added by the revisions got new scenarios: "Agent's outline reads a fence with an info string" in `features/tools.md` for TOOL-12, and "Person reports that one of Balka's tools failed in use" in [`features/maintain-stage.md`](../../features/maintain-stage.md) for MAINTAIN-8. "Agent adds the short passage to root `AGENTS.md`" in `features/adopting.md` keeps its promise: it already checks that root `AGENTS.md` says how to find the project's documents.
 
 ### Retired
 
@@ -85,7 +88,7 @@ What Build plans against.
 
 ## Delivery and maintenance
 
-Neither procedure changes. The change is delivered to `main` and, because it changes the core, comes to the release as version 1.2, which Nikita authorizes.
+The delivery procedure does not change. The maintenance procedure, `docs/maintain.md`, changes as MAINTAIN-8 now says: a report may be about a tool, and the agent may run the core's tools and their unit tests on a scratch copy. The change is delivered to `main` and, because it changes the core, comes to the release as version 1.2, which Nikita authorizes.
 
 ## Out of scope
 

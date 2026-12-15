@@ -150,6 +150,30 @@ Covers: TOOL-12
     ## Upgrade (5-6)
     ```
 
+## Agent's outline reads a fence with an info string
+
+Covers: TOOL-12
+
+- Given a file `docs/guide.md` with these six lines:
+
+  ````text
+  # Use
+  ```markdown
+  # Example
+  ```
+  ```x``` is inline code
+  ## Next
+  ````
+
+- When an agent runs `python3 balka/tools/outline.py docs/guide.md`
+- Then the fenced example is not a heading, and a line with inline code opens no fence
+  - [ ] The output is exactly:
+
+    ```text
+    # Use (1-6)
+      ## Next (6-6)
+    ```
+
 ## Agent asks for the outline of a file that does not exist
 
 Covers: TOOL-13

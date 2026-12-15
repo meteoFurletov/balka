@@ -236,6 +236,17 @@ Covers: MAINTAIN-8, MAINTAIN-11, MAINTAIN-15, DEPLOY-15, LOOP-10
   - [ ] The agent asks nobody to accept the change, and sends the owner no message.
   - [ ] The agent does not say the change is observed.
 
+## Person reports that one of Balka's tools failed in use
+
+Covers: MAINTAIN-8, MAINTAIN-9
+
+- Given a project that has Balka 1.2 reports that `balka/tools/tree.py` stops with an error on one of its file names
+- When a person passes the report to an agent in Balka's repository
+- Then the agent reproduces the failure on a scratch copy, changes nothing, and sends its finding to triage
+  - [ ] The agent runs the core's tools or their unit tests on a scratch copy holding a file with that name, and runs nothing else.
+  - [ ] The agent edits no tool and no guidance.
+  - [ ] The agent writes its finding as a draft intent and tells Balka's owner, whom `docs/maintain.md` names for triage.
+
 ## Person reports that Balka's guidance failed in use
 
 Covers: MAINTAIN-8, MAINTAIN-9, MAINTAIN-25, MAINTAIN-28
