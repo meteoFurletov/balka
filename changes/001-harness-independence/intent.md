@@ -1,6 +1,6 @@
 # Intent: Make Balka independent of the agent harness
 
-Author: Codex, from Nikita Furletov's request. Owner: Nikita Furletov. Status: accepted. Date: 2026-11-13.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-11-13.
 
 ## Problem
 
