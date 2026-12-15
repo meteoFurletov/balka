@@ -25,12 +25,12 @@ Covers: PLAN-3, PLAN-4
 
 Covers: PLAN-6, PLAN-7, PLAN-8, PLAN-10, PLAN-11
 
-- Given the highest change number under `balka/` is 012
+- Given the highest change number under `changes/` is 012
 - And Dana requests that orders be importable from CSV
 - And Sam writes the intent with the agent
 - When the agent writes the intent
 - Then the intent has its standard place and form
-  - [ ] The intent is `balka/013-import-orders/intent.md`.
+  - [ ] The intent is `changes/013-import-orders/intent.md`.
   - [ ] It starts with "# Intent: Import orders".
   - [ ] The next line names Sam as the author and Dana as the owner, with the date.
   - [ ] Its sections are Problem, Proposed outcome, Affected users and systems, Constraints, and Open questions.
@@ -60,23 +60,23 @@ Covers: LOOP-8, PLAN-17
 
 Covers: LOOP-12, LOOP-13, PLAN-16
 
-- Given `balka/todo.md` has an item "CSV order import"
+- Given `changes/todo.md` has an item "CSV order import"
 - And the draft intent for "Import orders" covers that work
 - When Dana accepts the intent in chat
 - Then the acceptance commit also retires the todo item
   - [ ] The agent commits "Accept intent: Import orders" with Dana as the commit's author.
-  - [ ] The same commit removes "CSV order import" from `balka/todo.md`.
+  - [ ] The same commit removes "CSV order import" from `changes/todo.md`.
 
 ## Owner rejects an intent
 
 Covers: PLAN-18, PLAN-19
 
-- Given `balka/todo.md` has an item "CSV order import"
+- Given `changes/todo.md` has an item "CSV order import"
 - And the draft intent for "Import orders" covers that work
 - When Dana rejects the intent in chat
 - Then the rejection is recorded and nothing else changes
   - [ ] The agent commits the draft as "Reject intent: Import orders" with Dana as the commit's author.
-  - [ ] `balka/todo.md` still has the item "CSV order import".
+  - [ ] `changes/todo.md` still has the item "CSV order import".
   - [ ] Design does not start.
 
 ## Agent leaves an unrequested integration out of the intent
@@ -93,10 +93,10 @@ Covers: PLAN-14
 
 Covers: PLAN-20, PLAN-21
 
-- Given the intent in `balka/013-import-orders` is accepted
+- Given the intent in `changes/013-import-orders` is accepted
 - And Design finds that the intent leaves out returned orders
 - When Dana decides that returned orders are in scope
 - Then the same intent is revised and accepted again
-  - [ ] The agent edits `balka/013-import-orders/intent.md`.
+  - [ ] The agent edits `changes/013-import-orders/intent.md`.
   - [ ] No new change directory is created.
   - [ ] The agent asks Dana to accept the revised intent.

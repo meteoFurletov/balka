@@ -2,16 +2,17 @@
 
 Scenarios for the [Core](../docs/behavior.md#core) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
-Some scenarios here describe a project that imports orders and has adopted Balka. Dana owns it. Its `balka/` holds the core next to the project's numbered change directories and `balka/todo.md`, and its own `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, and `docs/maintain.md` are at the standard paths.
+Some scenarios here describe a project that imports orders and has adopted Balka. Dana owns it. Its `balka/` holds the core and nothing else, its change records are in `changes/`, and its own `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, and `docs/maintain.md` are at the standard paths.
 
 ## Reader finds what the core holds
 
 Covers: CORE-1, CORE-2
 
-- Given Balka's repository at a released version
+- Given Balka's repository at version 1.1
 - When a reader lists `balka/`
 - Then everything a project receives is in that one directory, and the README explains it
-  - [ ] `balka/README.md` says what Balka is, what the directory holds, and that the numbered directories and `balka/todo.md` are the project's own.
+  - [ ] `balka/README.md` says what Balka is and what the directory holds.
+  - [ ] `balka/` holds no numbered change directory and no todo list.
   - [ ] The directory holds the core entry, the concepts, the loop guidance with the verifier's definition, the rules for project knowledge and for designing for present needs, the adoption and update procedures, `VERSION`, and the release notes.
   - [ ] Nothing in the core tells a project to take any other file from Balka's repository.
 

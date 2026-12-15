@@ -12,7 +12,7 @@ Covers: KNOW-1, KNOW-3, KNOW-4, KNOW-13
   - [ ] The agent starts from `AGENTS.md`.
   - [ ] `AGENTS.md` leads it to the core entry, and the core entry to `balka/concepts.md`.
   - [ ] The agent answers from the definition in `balka/concepts.md`.
-  - [ ] The agent has not opened the change directories under `balka/`.
+  - [ ] The agent has not opened the change directories under `changes/`.
 
 ## Reader finds a link in `AGENTS.md` instead of a copy
 
@@ -54,8 +54,8 @@ Covers: KNOW-10
 - Given change 012 is in Design
 - When an agent is asked to revise the spec for change 012
 - Then the agent reads that change's records and no others
-  - [ ] The agent reads `balka/012-project-knowledge/intent.md`.
-  - [ ] The agent does not open the other change directories under `balka/`.
+  - [ ] The agent reads `changes/012-project-knowledge/intent.md`.
+  - [ ] The agent does not open the other change directories under `changes/`.
 
 ## Fresh agent tells an accepted intent from built guidance
 
@@ -72,7 +72,7 @@ Covers: KNOW-11, KNOW-13
 
 Covers: KNOW-11
 
-- Given `balka/000-capability-review/capability-review.md` says the old watcher detected CI drift
+- Given `changes/000-capability-review/capability-review.md` says the old watcher detected CI drift
 - And no current guidance or check covers CI drift
 - When an agent is asked whether Balka detects CI drift
 - Then the agent answers from current knowledge, not the record

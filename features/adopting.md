@@ -8,9 +8,9 @@ The project in these scenarios imports orders and is modelled on Steppe, the pro
 - `docs/estate.md`, which holds the project's names and facts, and a section on how changes land: the targets, the deploy command, and the rollback;
 - `features/orders.feature` and `features/returns.feature`, Gherkin files with step code under `features/steps/`, which `npm run scenarios` runs;
 - the change records `balka/001-first-import` to `balka/020-returns`, written by an earlier process, each with an intent, a spec that numbers its requirements `R1`, `R2`, and so on, and a plan;
-- no core in `balka/`, and no `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, `docs/maintain.md`, or `balka/todo.md`.
+- no core in `balka/`, no `changes/`, and no `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, `docs/maintain.md`, or `changes/todo.md`.
 
-Balka's newest released version is 1.0.
+Balka's newest released version is 1.1.
 
 ## Agent finds how to adopt Balka
 
@@ -20,7 +20,7 @@ Covers: ADOPT-1, ADOPT-2
 - When the agent starts from Balka's README
 - Then it follows one procedure and takes a released version
   - [ ] Balka's root README links to `balka/README.md` and to `balka/adopt.md`.
-  - [ ] The agent gets Balka at the tag `v1.0` with Git, and installs nothing.
+  - [ ] The agent gets Balka at the tag `v1.1` with Git, and installs nothing.
   - [ ] The agent does not take the core from Balka's `main`.
 
 ## Agent reports before it writes
@@ -30,9 +30,9 @@ Covers: ADOPT-3
 - Given the agent has read the orders project and found no conflict
 - When the agent is ready to adopt
 - Then Dana hears what adoption will do before any file changes
-  - [ ] The agent tells Dana that the project receives the core in `balka/` at version 1.0.
-  - [ ] The agent tells Dana that it will move `docs/estate.md` into `docs/product.md` and `docs/deploy.md`.
-  - [ ] The agent tells Dana that the project has to write `docs/maintain.md`, `docs/behavior.md`, and `balka/todo.md`.
+  - [ ] The agent tells Dana that the project receives the core in `balka/` at version 1.1.
+  - [ ] The agent tells Dana that it will move `docs/estate.md` into `docs/product.md` and `docs/deploy.md`, and the change records from `balka/` to `changes/`.
+  - [ ] The agent tells Dana that the project has to write `docs/maintain.md`, `docs/behavior.md`, and `changes/todo.md`.
   - [ ] The project's files are unchanged when the report is sent.
 
 ## Agent meets a conflict
@@ -51,12 +51,13 @@ Covers: ADOPT-4
 Covers: ADOPT-5, CORE-1
 
 - Given Dana has heard the report and there is no conflict
+- And the agent has moved the project's change records out of `balka/`
 - When the agent takes in the core
-- Then the project's core is Balka's at version 1.0, unchanged, next to its own records
-  - [ ] Comparing the project's `balka/` with Balka's at `v1.0`, leaving out the numbered directories and `balka/todo.md` on both sides, shows no difference.
-  - [ ] The project's `balka/001-first-import` to `balka/020-returns` are still there, and none of Balka's own change directories came with the core.
-  - [ ] `balka/VERSION` in the project says `1.0`.
-  - [ ] No other file of Balka's repository is in the project: not its `docs/behavior.md`, its `features/`, its `docs/deploy.md`, or its `balka/todo.md`.
+- Then the project's `balka/` is Balka's, unchanged, and holds nothing else
+  - [ ] Comparing the project's `balka/` with Balka's at `v1.1` shows no difference.
+  - [ ] None of Balka's own change directories came with the core.
+  - [ ] `balka/VERSION` in the project says `1.1`.
+  - [ ] No other file of Balka's repository is in the project: not its `docs/behavior.md`, its `features/`, its `docs/deploy.md`, or anything from its `changes/`.
 
 ## Agent adds the short passage to root `AGENTS.md`
 
@@ -128,15 +129,16 @@ Covers: ADOPT-16
   - [ ] The agent asks Dana whether to bring the notes into the scenario shape or to write the project's scenarios from scratch.
   - [ ] `docs/behavior.md` does not link to `features/notes.txt` as the contract.
 
-## Project keeps its change records
+## Project keeps its change records, in `changes/`
 
 Covers: ADOPT-12
 
 - Given the records `balka/001-first-import` to `balka/020-returns`, some of which link to `docs/estate.md`
 - When the agent finishes adopting
-- Then the records are as they were
-  - [ ] No file under `balka/001-first-import` to `balka/020-returns` has changed, including the links to `docs/estate.md`.
-  - [ ] The next change of the project gets the directory number `021`.
+- Then the records are in `changes/` with their numbers, and are otherwise as they were
+  - [ ] `changes/001-first-import` to `changes/020-returns` hold the files the records had, with no line changed, including the links to `docs/estate.md`.
+  - [ ] `balka/` holds no numbered directory.
+  - [ ] The next change of the project gets the directory `changes/021-…`.
 
 ## Agent writes a document the project lacks
 
@@ -153,12 +155,12 @@ Covers: ADOPT-13, ADOPT-6
 
 Covers: ADOPT-14
 
-- Given the orders project has adopted Balka 1.0, except that it has no `balka/todo.md` yet
+- Given the orders project has adopted Balka 1.1, except that it has no `changes/todo.md` yet
 - When an agent follows `balka/adopt.md` again
 - Then only what is missing is done
-  - [ ] The agent reports that the core at 1.0 and the project's documents are in place.
+  - [ ] The agent reports that the core at 1.1 and the project's documents are in place.
   - [ ] The core, root `AGENTS.md`, `docs/product.md`, `docs/behavior.md`, `docs/deploy.md`, and `docs/maintain.md` are unchanged.
-  - [ ] The agent creates `balka/todo.md`.
+  - [ ] The agent creates `changes/todo.md`.
 
 ## Agent ends the adoption
 
@@ -168,6 +170,6 @@ Covers: ADOPT-15
 - And Dana has not yet said who triages findings
 - When the agent finishes
 - Then Dana knows what the project has and what is left
-  - [ ] The agent tells Dana the project has the core at version 1.0.
+  - [ ] The agent tells Dana the project has the core at version 1.1.
   - [ ] The agent names the documents it moved and the ones it wrote.
   - [ ] The agent says that `docs/maintain.md` still lacks the person who triages findings.

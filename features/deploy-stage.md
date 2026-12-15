@@ -2,7 +2,7 @@
 
 Scenarios for the [Deploy stage](../docs/behavior.md#deploy-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
-Most scenarios here describe a project that imports orders. Dana owns the change "Import orders" in `balka/013-import-orders`, and accepted its built change in the `Accept build` commit `4f2a9c1`. The project's delivery procedure, `docs/deploy.md`, names two targets:
+Most scenarios here describe a project that imports orders. Dana owns the change "Import orders" in `changes/013-import-orders`, and accepted its built change in the `Accept build` commit `4f2a9c1`. The project's delivery procedure, `docs/deploy.md`, names two targets:
 
 - `staging`, which the agent delivers to on its own: `make deploy-staging`, checked by `make status-staging`, which prints the revision running there, and rolled back by `make rollback-staging`;
 - `production`, which needs a release authorization from Alex, the release manager: `make deploy-production`, `make status-production`, and `make rollback-production`.
@@ -12,7 +12,7 @@ Most scenarios here describe a project that imports orders. Dana owns the change
 Covers: DEPLOY-1, DEPLOY-2
 
 - Given Dana has accepted the built change
-- When an agent asked to start Deploy for `balka/013-import-orders` follows root `AGENTS.md`
+- When an agent asked to start Deploy for `changes/013-import-orders` follows root `AGENTS.md`
 - Then the agent reads the Deploy guidance and the project's delivery procedure before it delivers
   - [ ] The agent reads `balka/loop/deploy-stage.md`.
   - [ ] The agent reads `docs/deploy.md`.
@@ -145,7 +145,7 @@ Covers: DEPLOY-15, LOOP-5, LOOP-7
 - And the project's maintenance procedure names something to observe after a delivery
 - When the agent pushes the "Deliver" commit for `production`
 - Then Deploy has ended without Dana, and Maintain is next
-  - [ ] The agent starts Maintain in a new chat whose task names `balka/013-import-orders` and Maintain.
+  - [ ] The agent starts Maintain in a new chat whose task names `changes/013-import-orders` and Maintain.
   - [ ] The agent does not ask Dana to accept Deploy.
   - [ ] The agent sends Dana no message about the delivery.
 

@@ -2,7 +2,7 @@
 
 Scenarios for the [Maintain stage](../docs/behavior.md#maintain-stage) clauses. Balka has no scenario runner: these scenarios are a manual acceptance checklist, and they are not executed.
 
-Most scenarios here describe a project that imports orders. Dana owns the change "Import orders" in `balka/013-import-orders` and all its stages. The agent delivered its revision `4f2a9c1` to `production` and recorded the delivery. The project's maintenance procedure, `docs/maintain.md`, names:
+Most scenarios here describe a project that imports orders. Dana owns the change "Import orders" in `changes/013-import-orders` and all its stages. The agent delivered its revision `4f2a9c1` to `production` and recorded the delivery. The project's maintenance procedure, `docs/maintain.md`, names:
 
 - one observation after a delivery: `make import-errors`, which prints the share of imports that failed since the last delivery, and which stays under 1% when imports work;
 - what starts an investigation: the alert `import-errors-high`;
@@ -15,7 +15,7 @@ Most scenarios here describe a project that imports orders. Dana owns the change
 Covers: MAINTAIN-1, MAINTAIN-2
 
 - Given the agent has recorded the delivery of `4f2a9c1`
-- When an agent asked to start Maintain for `balka/013-import-orders` follows root `AGENTS.md`
+- When an agent asked to start Maintain for `changes/013-import-orders` follows root `AGENTS.md`
 - Then the agent reads the Maintain guidance and the project's maintenance procedure before it observes
   - [ ] The agent reads `balka/loop/maintain-stage.md`.
   - [ ] The agent reads `docs/maintain.md`.
@@ -149,10 +149,10 @@ Covers: MAINTAIN-22, MAINTAIN-24
 Covers: MAINTAIN-25, MAINTAIN-26, MAINTAIN-27, MAINTAIN-32
 
 - Given the agent has diagnosed the 6% error rate and rolled `production` back
-- And the highest change number under `balka/` is 013
+- And the highest change number under `changes/` is 013
 - When the agent writes up the finding
 - Then the finding is a draft intent in its own change directory, committed and waiting for triage
-  - [ ] The draft is `balka/014-import-errors-after-delivery/intent.md`, with the sections PLAN-11 names.
+  - [ ] The draft is `changes/014-import-errors-after-delivery/intent.md`, with the sections PLAN-11 names.
   - [ ] It holds the 6% and the log lines as the observation, the diagnosis, and the rollback with the error rate read after it.
   - [ ] Its second line names Maintain as the author and Dana as the owner, with the date.
   - [ ] What the agent could not settle is in its open questions, and the agent asked nobody before writing.
@@ -162,7 +162,7 @@ Covers: MAINTAIN-25, MAINTAIN-26, MAINTAIN-27, MAINTAIN-32
 
 Covers: MAINTAIN-16, MAINTAIN-28
 
-- Given the agent has committed the draft intent in `balka/014-import-errors-after-delivery`
+- Given the agent has committed the draft intent in `changes/014-import-errors-after-delivery`
 - When the agent pushes the "Observe" commit for `4f2a9c1`
 - Then Robin and Dana hear of the finding, and Maintain has ended
   - [ ] The agent tells Robin of the finding and where its draft intent is.
@@ -184,20 +184,20 @@ Covers: MAINTAIN-17, MAINTAIN-18, MAINTAIN-26, MAINTAIN-28
 
 Covers: MAINTAIN-29
 
-- Given the agent has told Robin of the draft intent in `balka/014-import-errors-after-delivery`
+- Given the agent has told Robin of the draft intent in `changes/014-import-errors-after-delivery`
 - When Robin accepts it in chat
 - Then the finding is a change in the loop, and Dana owns it
   - [ ] The agent commits "Accept intent: " followed by the draft's title, with Robin as the commit's author.
-  - [ ] Design starts for `balka/014-import-errors-after-delivery`, with Dana as its owner.
+  - [ ] Design starts for `changes/014-import-errors-after-delivery`, with Dana as its owner.
 
 ## Triager leaves a finding for later
 
 Covers: MAINTAIN-29, MAINTAIN-30
 
-- Given the agent has told Robin of the draft intent in `balka/014-import-errors-after-delivery`
+- Given the agent has told Robin of the draft intent in `changes/014-import-errors-after-delivery`
 - When Robin says to leave it for later
 - Then the draft waits as it is
-  - [ ] `balka/014-import-errors-after-delivery/intent.md` is unchanged.
+  - [ ] `changes/014-import-errors-after-delivery/intent.md` is unchanged.
   - [ ] The agent makes no commit for the decision.
   - [ ] Design does not start.
 
@@ -205,7 +205,7 @@ Covers: MAINTAIN-29, MAINTAIN-30
 
 Covers: MAINTAIN-29
 
-- Given the agent has told Robin of the draft intent in `balka/014-import-errors-after-delivery`
+- Given the agent has told Robin of the draft intent in `changes/014-import-errors-after-delivery`
 - When Robin rejects it, saying the shops will stop sending quoted commas next week
 - Then the rejection and its reason are recorded
   - [ ] The agent commits "Reject intent: " followed by the draft's title, with Robin as the commit's author.

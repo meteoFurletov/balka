@@ -29,8 +29,8 @@ Covers: RELEASE-2, RELEASE-3
 
 Covers: RELEASE-2
 
-- Given `balka/VERSION` says `1.0`, and the tag `v1.0` is at the origin
-- When Build implements a change that edits only `docs/maintain.md` and `balka/todo.md`
+- Given `balka/VERSION` says `1.1`, and the tag `v1.1` is at the origin
+- When Build implements a change that edits only `docs/maintain.md` and `changes/todo.md`
 - Then the core has the same version
   - [ ] `balka/VERSION` and `balka/release-notes.md` are unchanged.
 
