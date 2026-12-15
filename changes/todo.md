@@ -6,7 +6,6 @@ Prioritize the core loop stages first, then project knowledge, reusable guidance
 
 ## Agent development
 
-- [ ] **Reusable guidance:** make applicable policies available when the task needs them.
 - [ ] **Controls:** enforce mandatory boundaries through mechanisms stronger than instructions, independently of the harness.
 - [ ] **Parallel work:** isolate independent changes and give helpers clearly scoped tasks.
 
