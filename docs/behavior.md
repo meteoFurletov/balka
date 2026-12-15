@@ -233,14 +233,36 @@ How a change keeps the project's knowledge current from planning to verification
 - **KEEP-7.** The verifier reports each check it could not run as unverified, and does not state what the check would have shown.
 - **KEEP-8.** When evidence contradicts an accepted clause or scenario, the agent reports the discrepancy to the owner. It does not rewrite the guidance to match the code or describe the contradicting behavior as intended. The clause or scenario stays as LOOP-21 says.
 
+## Tools
+
+How an agent sees a folder's documents and the tools it can run, and reads only the part of a large document its task needs. Scenarios: [`features/tools.md`](../features/tools.md).
+
+- **TOOL-1.** The core holds two tools in `balka/tools/`: `tree.py`, which prints the tree of a folder, and `outline.py`, which prints the outline of a Markdown file.
+- **TOOL-2.** Each tool in the core is a Python 3 script that uses only the standard library. It runs wherever Python 3 does, with nothing to install.
+- **TOOL-3.** The first line of the module docstring of each tool in the core is its usage: its arguments and what it does.
+- **TOOL-4.** A project keeps tools of its own in a top-level `tools/`.
+- **TOOL-5.** `balka/tools/tree.py <folder>` prints the folder and everything under it as a tree: first the folder's path as given, then one entry per line, sorted by name and indented by two spaces for each level, with a `/` after each folder's name.
+- **TOOL-16.** The tree leaves out hidden files and folders, whose names start with a dot, and Python's `__pycache__` folders.
+- **TOOL-6.** In the tree, a Markdown file of 4 kB (4,096 bytes) or more shows its size after its name, as ` - <n> kB`, counting 1,024 bytes to the kB and rounding to the nearest whole kB, a half up. A smaller Markdown file shows its name alone.
+- **TOOL-7.** In the tree, a Python script shows the first line of its module docstring after its name. A script without a docstring, and any other file, shows its name alone.
+- **TOOL-8.** After the folder's tree, `tree.py` prints the trees of `balka/tools/` and of the project's `tools/`, in that order and each headed by its path from the project's root, whichever directory it runs from. It leaves out one that the folder's tree already shows, and a `tools/` the project does not have.
+- **TOOL-9.** When `tree.py` gets no folder, or a path that is not a folder, it prints a message saying so to standard error, prints no tree, and exits with a non-zero status.
+- **TOOL-10.** `balka/tools/outline.py <file>` prints each heading of the Markdown file in the order of the file, one per line: the heading as written, with its `#` marks, indented by two spaces for each level below the file's highest heading level, followed by its line range in parentheses, as `(<first>-<last>)`.
+- **TOOL-11.** A heading's line range is inclusive and counts lines from 1. It starts at the heading's line and ends at the line before the next heading with the same number of `#` or fewer, or at the file's last line.
+- **TOOL-12.** A heading is a line that starts with one to six `#` and a space. A line inside a fenced code block, which a line of three or more backticks or tildes opens and a line of the same mark closes, indented or not, is not a heading.
+- **TOOL-13.** When `outline.py` gets no file, or a path that is not a file, it prints a message saying so to standard error, prints no outline, and exits with a non-zero status.
+- **TOOL-17.** For a Markdown file without headings, `outline.py` prints nothing and exits with status 0.
+- **TOOL-14.** In every project, Balka's included, root `AGENTS.md` tells an agent to run `python3 balka/tools/tree.py docs` before other work, and to print the outline of a Markdown file the tree shows with a size before reading it, then read only the sections its task needs.
+- **TOOL-15.** The core does not tell an agent to run the tree or the outline, or `tree docs`, except in the passage for root `AGENTS.md` that ADOPT-7 names.
+
 ## Core
 
 What every project receives from Balka, how it reads in the project it is in, and where a project changes the loop for itself. Scenarios: [`features/core.md`](../features/core.md).
 
 - **CORE-1.** The core is the directory `balka/`, and everything in it. A project receives it whole, and receives nothing else from Balka's repository.
-- **CORE-2.** The core holds `balka/README.md`, which says what Balka is and what the directory holds, the core entry, the concepts every project uses in `balka/concepts.md`, the loop guidance with the verifier's definition, the rules for project knowledge and for designing for present needs, the adoption and update procedures, and its version and release notes.
+- **CORE-2.** The core holds `balka/README.md`, which says what Balka is and what the directory holds, the core entry, the concepts every project uses in `balka/concepts.md`, the loop guidance with the verifier's definition, the rules for project knowledge and for designing for present needs, the adoption and update procedures, the tools in `balka/tools/`, and its version and release notes.
 - **CORE-3.** The core entry is `balka/AGENTS.md`. It maps each kind of work on a change to its guidance in the core and to the project's own document at its standard path, and it holds the rules for work on a change that root `AGENTS.md` does not.
-- **CORE-4.** Where the core names a document of the project, it names a standard path and means the document of the project it is in. The standard paths are root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the numbered change directories under `changes/`, and `changes/todo.md`.
+- **CORE-4.** Where the core names a document or a directory of the project, it names a standard path and means the one of the project it is in. The standard paths are root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the numbered change directories under `changes/`, `changes/todo.md`, and `tools/`.
 - **CORE-5.** The core holds no fact about Balka's own project: not its scope, its clauses or their IDs, its scenarios, its delivery or maintenance procedure, or its change records. It links to no file outside the core except by a standard path.
 - **CORE-6.** Balka's own repository is a project that uses the core as any project does: its root `AGENTS.md` is as KNOW-3 says, and its own product knowledge, behavior contract, scenarios, procedures, and records are at the standard paths, outside the core.
 - **CORE-7.** Only a change in Balka's repository changes the core. In any other project nothing in the core is edited: it changes only by an update, as UPDATE-5 says.
@@ -260,7 +282,7 @@ How a project takes in the core and sets up the documents it writes itself. Scen
 - **ADOPT-4.** A conflict is a file or directory of the project at a standard path that holds something other than what Balka keeps there, such as a `docs/behavior.md` that is not a behavior contract, a `changes/` that holds something other than change records and a todo list, or anything in `balka/` that is neither the core nor something ADOPT-12 moves. The project's own root `AGENTS.md` and README, its existing scenarios, and its existing change records are not conflicts; ADOPT-7, ADOPT-11, and ADOPT-12 cover them. The owner decides each conflict, and the agent writes nothing while one is undecided.
 - **ADOPT-5.** The project receives the core exactly as the released version has it.
 - **ADOPT-6.** The project writes its own documents at the standard paths: its root `AGENTS.md` and README, its product knowledge, its behavior contract and scenarios, its delivery and maintenance procedures, and `changes/todo.md`. Adoption copies nothing of Balka's own project into them.
-- **ADOPT-7.** After adoption the project's root `AGENTS.md` is as KNOW-3 says. The adoption procedure gives the short passage that adoption adds to it: how to find the project's documents, where its product knowledge and its contract are, the core entry for work on a change, that the contract changes only in Design, and that a question is not permission to change files. Adoption keeps what the project wrote there, except as ADOPT-10 and ADOPT-17 say.
+- **ADOPT-7.** After adoption the project's root `AGENTS.md` is as KNOW-3 says. The adoption procedure gives the short passage that adoption adds to it: how to find the project's documents and tools and read a large document, as TOOL-14 says, where its product knowledge and its contract are, the core entry for work on a change, that the contract changes only in Design, and that a question is not permission to change files. Adoption keeps what the project wrote there, except as ADOPT-10 and ADOPT-17 say.
 - **ADOPT-8.** Where the project already maintains a document that holds what a standard path holds, the agent moves that document, or that part of it, to the standard path. It does not write that knowledge a second time.
 - **ADOPT-9.** After moving a document, the agent updates the links to it in the project's maintained documents and code.
 - **ADOPT-10.** Where the project's existing documents say how its changes move and that differs from the core, the agent asks the owner, for each difference, whether the project keeps it as CORE-8 says or drops it. It decides neither on its own.
