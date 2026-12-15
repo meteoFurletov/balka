@@ -1,6 +1,6 @@
 # Intent: AI SDLC loop — run each stage in its own chat
 
-Author: Claude. Date: 2026-12-02.
+Author: Nikita Furletov. Owner: Nikita Furletov. Date: 2026-12-02.
 
 ## Problem
 
