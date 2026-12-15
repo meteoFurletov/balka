@@ -26,6 +26,7 @@ Balka provides the core, the directory [`balka/`](../balka/), which [`balka/READ
 - how to design for present needs, in [`balka/piecemeal-growth.md`](../balka/piecemeal-growth.md);
 - how a project adopts Balka, in [`balka/adopt.md`](../balka/adopt.md);
 - how a project tells which version of the core it has and takes a newer one, in [`balka/update.md`](../balka/update.md);
+- the tools every project has, in [`balka/tools/`](../balka/tools/): `tree.py`, which prints a folder as a tree with the size of each large Markdown file and the tools to run, and `outline.py`, which prints a Markdown file's headings with their line ranges;
 - the core's version, in [`balka/VERSION`](../balka/VERSION), and what each version changes for a project, in [`balka/release-notes.md`](../balka/release-notes.md).
 
 Balka's repository is also Balka's first project and uses the core as any project does. Its own documents are:

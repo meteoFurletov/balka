@@ -16,6 +16,7 @@ The core is the same in every project. It comes from Balka's repository, is repl
 - [`balka/piecemeal-growth.md`](piecemeal-growth.md): designing for present needs.
 - [`balka/adopt.md`](adopt.md): how a project adopts Balka.
 - [`balka/update.md`](update.md): how a project tells which version of the core it has and takes a newer one.
+- [`balka/tools/`](tools/): the tools every project has. `tree.py` prints a folder as a tree, with the size of each large Markdown file and the tools to run, and `outline.py` prints a Markdown file's headings with their line ranges. They need Python 3 and nothing else.
 - [`balka/VERSION`](VERSION): the version of the core.
 - [`balka/release-notes.md`](release-notes.md): what each version changes for a project, and what a project has to do when it takes it.
 
@@ -28,6 +29,7 @@ Nothing of the project's own is in this directory.
 - Its change records, in `changes/`: one numbered directory per change, such as `013-import-orders/`, with its intent, spec, and plan.
 - [`changes/todo.md`](../changes/todo.md): the work not yet ready for an intent.
 - Root [`AGENTS.md`](../AGENTS.md) and [`README.md`](../README.md); the project's product knowledge in [`docs/product.md`](../docs/product.md); its behavior contract in [`docs/behavior.md`](../docs/behavior.md), with its scenarios in [`features/`](../features/); and its delivery and maintenance procedures in [`docs/deploy.md`](../docs/deploy.md) and [`docs/maintain.md`](../docs/maintain.md).
+- Its own tools, in `tools/`, which the tree lists next to the core's.
 
 A project's own rules, including ones that change the loop for it, are in those documents and never in the core. An update leaves them alone.
 

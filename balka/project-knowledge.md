@@ -10,10 +10,11 @@ These rules cover how a Balka project keeps the knowledge its contributors and a
 - [`docs/behavior.md`](../docs/behavior.md) is the behavior contract: the project's accepted requirements as clauses, grouped by feature.
 - [`features/`](../features/) holds the scenarios that cover those clauses, one file per feature. The clauses and the scenarios are the precise behavior the project promises.
 - `tests/` holds unit tests and other automated tests, where the project has them.
+- `tools/` holds the project's own tools: scripts that agents run, listed with Balka's tools from `balka/tools/` when the tree is printed.
 - `changes/` holds one numbered directory per change with its intent, spec, and plan, and [`changes/todo.md`](../changes/todo.md), the list of work not yet ready for an intent. A change's directory is its record: it is not kept in sync as the project changes. Open it when working on that change or when asked.
 - `balka/` is the core: Balka's guidance, the same in every project, which [`balka/README.md`](README.md) describes. It comes from Balka and is replaced by an update; it is not edited in a project.
 
-Start by running `tree docs` to see the maintained documents, read the headings before choosing sections, and follow the links from root [`AGENTS.md`](../AGENTS.md).
+Root [`AGENTS.md`](../AGENTS.md) says how to start: which tools show the documents, and how to read a large one in part.
 
 Shared operating rules have one authoritative home, the core, organized so an agent can load the rules for its task directly. A project's own choices and rules stay in its own documents: the few every task needs in root `AGENTS.md`, and the rest in the document in `docs/` for their topic. Where they differ from the core, they apply in that project.
 
@@ -22,7 +23,7 @@ Shared operating rules have one authoritative home, the core, organized so an ag
 - Give each fact one home and refer to it from elsewhere. Avoid duplicated facts, counts, and status summaries that need routine upkeep.
 - Record what would surprise an experienced engineer new to the project: conventions, working commands, and lessons from past mistakes, in the document for the topic they inform. Leave out what the code, a build target, or common practice already says.
 - When a build target or script defines the steps, name it and say when to use it, for example "run `make lint` before committing". Do not copy the commands it runs.
-- Turn a procedure that agents repeat into a script or command in the repository, and name it in the guidance, so the next agent runs it instead of working it out again. Give it clear inputs and outputs so other tools and code can call it.
+- Turn a procedure that agents repeat into a script or command in the repository, such as a tool in `tools/`, and name it in the guidance, so the next agent runs it instead of working it out again. Give it clear inputs and outputs so other tools and code can call it.
 - When asked to update documentation, bring it in line with the project. Remove stale content and what has become obvious.
 - Write what is true now. Describe built behavior as current. Keep old versions, commit hashes, extraction notes, and conversation history out unless they explain a current decision; Git and the records hold history.
 - Never present an intent, spec, plan, or other record as working behavior, or cite one as evidence that something works.

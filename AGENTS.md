@@ -4,7 +4,7 @@ Balka defines a development process, project knowledge, change state, and operat
 
 ## Finding your way
 
-- Run `tree docs` to see the maintained documents; if `tree` is not installed, list [`docs/`](docs/) recursively another way. [`docs/product.md`](docs/product.md) says what Balka provides now and whether something is built or only planned. [`docs/behavior.md`](docs/behavior.md) and [`features/`](features/) are the contract: the behavior Balka promises.
+- Run `python3 balka/tools/tree.py docs` before other work, to see the maintained documents and the tools you can run. When the tree shows a Markdown file with its size, run `python3 balka/tools/outline.py <file>` before reading it, and read only the sections your task needs, by their lines. [`docs/product.md`](docs/product.md) says what Balka provides now and whether something is built or only planned. [`docs/behavior.md`](docs/behavior.md) and [`features/`](features/) are the contract: the behavior Balka promises.
 - Any work on a change starts at [`balka/AGENTS.md`](balka/AGENTS.md), which leads to the guidance for each stage and holds the rules for that work.
 - [`balka/`](balka/) is the core, the part of Balka every project receives, and this repository is its source. A change to the core is a change to Balka like any other, and [`docs/deploy.md`](docs/deploy.md) says what it does to the version.
 - Balka's own change records are in [`changes/`](changes/).

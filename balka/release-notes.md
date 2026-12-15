@@ -2,6 +2,12 @@
 
 One section for each version of the core, newest first. Each says what the version changes for a project and what a project has to do when it takes it.
 
+## 1.2
+
+The core has two tools in `balka/tools/`, which need Python 3 and nothing else. `python3 balka/tools/tree.py <folder>` prints a folder as a compact tree, with the size of each Markdown file of 4 kB or more, followed by the tools an agent can run, each Python script with the first line of its docstring, which says how to call it. `python3 balka/tools/outline.py <file>` prints a Markdown file's headings with the lines each section spans, so an agent can read one section of a large document. A project keeps tools of its own in a top-level `tools/`, and the tree lists them next to the core's. The core's guidance no longer says how an agent starts: root `AGENTS.md` is the one place that does.
+
+**What a project has to do.** In root `AGENTS.md`, replace the line that says how to see the project's documents with the first item of the passage in step 5 of [`balka/adopt.md`](adopt.md), adapted to the project's wording. Where the project already has scripts for agents, it may move them to `tools/`, so the tree lists them; nothing requires it.
+
 ## 1.1
 
 The core is now the whole directory `balka/`. A project's change records, one numbered directory for each change, live in a top-level `changes/` directory, and its todo list is `changes/todo.md`. A new change gets its directory under `changes/`. Adopting takes `balka/` whole and moves existing change records out of it, and an update replaces `balka/` whole.

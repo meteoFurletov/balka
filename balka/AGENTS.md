@@ -6,7 +6,7 @@ The project's own change records are in `changes/`: one numbered directory per c
 
 The core comes from Balka and is replaced whole by an update, so do not edit it in a project. A project changes or extends the loop for itself in its own documents: the few rules every task needs in root [`AGENTS.md`](../AGENTS.md), and the rest in the document in `docs/` for their topic. Where the project's own documents differ from the core, they apply. A rule in the core is Balka's; a rule anywhere else is the project's.
 
-Where the core names root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, a numbered change directory under `changes/`, or `changes/todo.md`, it means this project's own.
+Where the core names root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, a numbered change directory under `changes/`, `changes/todo.md`, or `tools/`, it means this project's own.
 
 ## Where to start
 

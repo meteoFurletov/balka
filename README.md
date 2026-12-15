@@ -33,6 +33,7 @@ This repository develops Balka, and it is also Balka's first project: every chan
 - [`docs/product.md`](docs/product.md): what Balka provides today and its boundaries.
 - [`docs/behavior.md`](docs/behavior.md) and [`features/`](features/): the behavior contract, Balka's accepted requirements as clauses, with the scenarios that check them.
 - [`docs/deploy.md`](docs/deploy.md) and [`docs/maintain.md`](docs/maintain.md): how Balka's changes are delivered and its versions released, and how it is maintained.
+- [`tests/`](tests/): the unit tests of the core's tools.
 - [`changes/`](changes/): the record of each change, and [`changes/todo.md`](changes/todo.md), the work still ahead.
 
 ## Using Balka in a project
@@ -41,6 +42,6 @@ A project copies in the core, the [`balka/`](balka/) directory, and writes its o
 
 ## Development
 
-Balka is Markdown; there is nothing to install or run. Start from [`AGENTS.md`](AGENTS.md). Run `git diff --check` before committing.
+Balka is Markdown, with two tools in [`balka/tools/`](balka/tools/) that need only Python 3; there is nothing to install. Start from [`AGENTS.md`](AGENTS.md). Run `git diff --check` before committing, and `python3 -m unittest discover tests` after changing a tool.
 
 Balka is licensed under the terms in [`LICENSE`](LICENSE).
