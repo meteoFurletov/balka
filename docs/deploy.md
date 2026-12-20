@@ -31,3 +31,5 @@ The core is everything in [`balka/`](../balka/). A change that changes anything 
 - **The release notes.** It writes its part of the section for that version in `balka/release-notes.md`: what the change means for a project, and what a project has to do when it takes it.
 
 A change that leaves the core as it is leaves both as they are.
+
+A reflection on a change to Balka edits nothing in the core. A lesson from it that calls for an edit to the core goes into [`changes/todo.md`](../changes/todo.md) as an item, to become a change of its own.

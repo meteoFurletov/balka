@@ -11,7 +11,7 @@ The core is the same in every project. It comes from Balka's repository, is repl
 - [`balka/README.md`](README.md): this document.
 - [`balka/AGENTS.md`](AGENTS.md): the core entry. It maps each kind of work on a change to its guidance and holds the rules for that work.
 - [`balka/concepts.md`](concepts.md): the terms Balka uses in every project.
-- [`balka/loop/`](loop/): the loop guidance. `AGENTS.md` says how a change moves between the stages and who accepts each; one document for each stage says how it runs; and `verifier.md` is the task Build gives to every verifier.
+- [`balka/loop/`](loop/): the loop guidance. `AGENTS.md` says how a change moves between the stages and who accepts each; one document for each stage says how it runs; `reflection.md` says how the owner and the agent look back on a complete change; and `verifier.md` is the task Build gives to every verifier.
 - [`balka/project-knowledge.md`](project-knowledge.md): where a project's knowledge lives, how to write it, and how to keep it current through a change.
 - [`balka/piecemeal-growth.md`](piecemeal-growth.md): designing for present needs.
 - [`balka/adopt.md`](adopt.md): how a project adopts Balka.

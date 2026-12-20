@@ -29,12 +29,13 @@ A change moves to the next stage only once its current stage is accepted or, for
 - **Maintain without acceptance.** Maintain is the agent's work and has no acceptance. It ends as [`balka/loop/maintain-stage.md`](maintain-stage.md#ending-maintain) says, and its owner hears from it only as that document says.
 - **Not accepted.** Only an intent is rejected, as [`balka/loop/plan-stage.md`](plan-stage.md) says. The work of every other stage, including Build's plan and built change, is accepted or worked on further. When the owner sends work back, they say what is wrong and, if they choose, how to fix it. Revise the work, working out the fix yourself when the owner gives none, and ask again.
 - **A complete change.** A change is complete once Maintain has ended for it, or once Deploy has ended when the project's maintenance procedure names nothing to observe after a delivery. Nobody accepts the change as a whole, and the agent asks nobody to.
+- **Reflection.** Once a change is complete, the agent that finished its last stage suggests a reflection on how the owner and the agent worked together, as [`balka/loop/reflection.md`](reflection.md) says. It is not a stage, and the intent's owner accepts it.
 - **Edits on acceptance.** If an owner accepts with a small edit, such as a word or a string, apply it and commit. For a larger edit, show the result and ask again.
 - **Settled decisions.** Within a stage, do not ask again about decisions already settled.
 
 ## Ending a stage
 
-- **Commit.** Commit the accepted work with the message `Accept <step>: <change title>`, for example `Accept design: Import orders`, and push it where the project's documents say accepted work goes. The core names no branch and no way of landing work: a project may keep one branch, a branch for each change, or pull requests. The step is `intent` for Plan, `design` for Design, and `plan` and then `build` for Build's two acceptances. Deploy and Maintain have no acceptance commit: Deploy records each delivery in a `Deliver: <change title>` commit, as [`balka/loop/deploy-stage.md`](deploy-stage.md#checking-and-recording) says, and Maintain records its observations in an `Observe: <change title>` commit, as [`balka/loop/maintain-stage.md`](maintain-stage.md#recording) says.
+- **Commit.** Commit the accepted work with the message `Accept <step>: <change title>`, for example `Accept design: Import orders`, and push it where the project's documents say accepted work goes. The core names no branch and no way of landing work: a project may keep one branch, a branch for each change, or pull requests. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, and `reflection` for a [reflection](reflection.md), which is not a stage. Deploy and Maintain have no acceptance commit: Deploy records each delivery in a `Deliver: <change title>` commit, as [`balka/loop/deploy-stage.md`](deploy-stage.md#checking-and-recording) says, and Maintain records its observations in an `Observe: <change title>` commit, as [`balka/loop/maintain-stage.md`](maintain-stage.md#recording) says.
 - **Who accepted.** The acceptance commit's author shows who accepted, so the stage runs under the Git identity of its owner. Balka does not check this.
 - **Failures.** If the commit or the push fails, report it and do not move on.
 - **Holding.** If the owner accepts and says to wait, commit and do not start the next stage.
@@ -50,7 +51,7 @@ After the commit, start the next stage in a new chat, session, or agent run, usi
 
 The new chat reads the accepted artifacts from the repository, not the previous conversation. Tell the owner where the next stage is running, then stop. If the harness cannot start a new chat, give the owner the task to paste into one.
 
-After Deploy, once the last delivery is recorded, start Maintain the same way only when the project's maintenance procedure names something to observe after a delivery; otherwise start nothing. Either way, tell the owner nothing: the owner hears nothing about a delivery that worked.
+After Deploy, once the last delivery is recorded, start Maintain the same way only when the project's maintenance procedure names something to observe after a delivery; otherwise start nothing. Either way, tell the owner nothing about a delivery that worked. When you start nothing, the change is complete: suggest the reflection, as [`balka/loop/reflection.md`](reflection.md) says.
 
 ## Where findings go
 

@@ -2,6 +2,12 @@
 
 One section for each version of the core, newest first. Each says what the version changes for a project and what a project has to do when it takes it.
 
+## 1.3
+
+Once a change is complete, the agent that finished its last stage reads the change's chats and sends the intent's owner a small suggestion, a few sentences on how the two could work together better, where the owner got no message before. The owner may leave it unanswered. The lessons the owner accepts go into the project's own documents in an `Accept reflection: <change title>` commit. Reflection is not a stage, and nothing waits for it. [`balka/loop/reflection.md`](loop/reflection.md) says how it runs.
+
+**What a project has to do.** Nothing.
+
 ## 1.2
 
 The core has two tools in `balka/tools/`, which need Python 3 and nothing else. `python3 balka/tools/tree.py <folder>` prints a folder as a compact tree, with the size of each Markdown file of 4 kB or more, followed by the tools an agent can run, each Python script with the first line of its docstring, which says how to call it. `python3 balka/tools/outline.py <file>` prints a Markdown file's headings with the lines each section spans, so an agent can read one section of a large document. A project keeps tools of its own in a top-level `tools/`, and the tree lists them next to the core's. The core's guidance no longer says how an agent starts: root `AGENTS.md` is the one place that does.

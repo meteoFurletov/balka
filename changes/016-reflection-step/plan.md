@@ -83,4 +83,41 @@ None.
 
 ## Departures
 
+- **A small suggestion, and a shorter guide.** Asked to accept the built change, the owner sent it back: "I meant to make it like small suggestion, not like huge document that I gonna read." `balka/loop/reflection.md` now asks for one message of about 60 words, in plain sentences with no headings or lists: one thing that went well, the one thing that most needs to improve, what the agent would do differently, and the question. The guide itself is shorter and has two sections, "The suggestion" and "The lessons", in place of the plan's six. It keeps what the plan lists, except two explanations: that a commit or a record does not show what happened in a chat, and that the owner is not asked first whether to reflect.
+- **Lessons about the core.** The plan says that a lesson that differs from the core is written as the project's own rule. `balka/loop/reflection.md` adds "unless the project's documents say where else it goes". Without it the guidance would contradict REFLECT-12 in Balka's own repository, where `docs/deploy.md` sends such a lesson to `changes/todo.md`.
+
 ## Evidence
+
+Build's checks, on the working tree after the `Accept plan` commit:
+
+- `python3 -B -m unittest discover tests`: `Ran 29 tests … OK`.
+- A script over the changed Markdown, `docs/behavior.md`, and `features/reflection.md`: every relative link and its heading resolves; every ID in a `Covers` line of `features/reflection.md` and `features/maintain-stage.md` is a clause, and REFLECT-1 to REFLECT-13 are each covered.
+- `grep -rniE "hears? (from it )?(only|nothing)|tell the owner nothing|nothing follows|no message|owner nothing" balka --include=*.md`: no line says that the owner hears nothing once a change is complete or that nothing follows Maintain. What remains is about the stage itself or about a delivery that worked.
+- `grep -niE "claude|codex|REFLECT-|nikita|session" balka/loop/reflection.md`: nothing.
+- `git diff --check`: clean.
+
+Scenarios, walked through by hand against the guidance; none ran in a runner. "Checked" means that the guidance tells the agent to do each expectation, not that an agent was seen doing it:
+
+- Agent finds the reflection guidance from the root: checked, from root `AGENTS.md` through `balka/AGENTS.md`, "Where to start"; also seen in the exercise.
+- Agent suggests a reflection after Maintain: checked; "Ending Maintain", then the opening and "The suggestion".
+- Agent suggests a reflection after Deploy: checked; "Ending Deploy" and "Starting the next stage".
+- Agent cannot read the chats of a stage, and Owner leaves the suggestion unanswered: checked; "The suggestion", and the opening for nothing waiting.
+- Owner corrects the agent's view, Owner accepts the reflection, Discussion yields no lesson, Owner accepts a lesson that calls for a change to the contract, and Owner accepts a lesson that differs from the core: checked; "The lessons".
+- Owner of Balka accepts a lesson about the core: checked; "The lessons", and "A change to the core" in `docs/deploy.md`.
+- Agent ends Maintain with nothing found, and Agent finishes a change to Balka at its delivery, in `features/maintain-stage.md`: checked; the owner still gets no message about the observation or the delivery.
+
+The exercise, a fresh agent given the complete change 015 as a dry run, done three times, each by a new agent, as the guide was shortened. Each found the guide from root `AGENTS.md` and the chat of 015 by searching the harness's saved chats, and by its own report sent nothing, changed no file in the repository, and committed nothing:
+
+- **First guide:** a message of about 300 words under headings. It said that the chat of the release was not found.
+- **"Three or four plain sentences":** four long sentences, about 130 words. It did not mention the missing chat of the release, so the guide now also covers a missing part of a stage's chats.
+- **"About 60 words", the guide as it is:** about 70 words, readable at a glance: one thing that went well, the repeated question, what it would do differently, and a question to the owner. It took the release as not settled in the chat and did not mention it in the message, so whether an agent reliably names a missing part of a stage is unverified.
+
+Not run: the discussion with an owner, the lessons, and an `Accept reflection` commit. The reflection on this change, after its delivery, is the first to exercise them.
+
+### Verifier rounds
+
+Rounds 1 and 2 checked the longer guide, before the owner sent the built change back.
+
+- **Round 1.** Open: the exception for lessons about the core was not recorded under Departures. It now is. The verifier found no other mismatch, and nothing for Design or Plan.
+- **Round 2.** Nothing open. `python3 -B -m unittest discover tests`: `Ran 29 tests … OK`. `git diff --check`: clean. No broken relative link or heading; every `Covers` ID is a clause, and REFLECT-1 to REFLECT-13 are covered. Build changed nothing in `docs/behavior.md`, `features/`, or `balka/concepts.md`. No scenario ran: the verifier walked the eleven in `features/reflection.md` and the two changed ones in `features/maintain-stage.md` by hand, and the guidance supports each expectation; the neighboring flows of Deploy and Maintain stay consistent. The changed documents match the clauses by the route from root `AGENTS.md`. Unverified: the exercise on change 015, which the verifier did not repeat; whether an agent now writes a shorter suggestion; a real discussion, lessons, and `Accept reflection` commit; and the delivery and release of 1.3.
+- **Round 3, the last, on the shorter guide.** Nothing open. `python3 -B -m unittest discover tests`: `Ran 29 tests … OK`. `git diff --check`: clean. 170 relative links, none broken; every `Covers` ID is a clause, and REFLECT-1 to REFLECT-13 are covered. Build changed nothing in `docs/behavior.md`, `features/`, or `balka/concepts.md`. No scenario ran: walked by hand, the guidance supports every expectation of the eleven in `features/reflection.md` and the two changed ones in `features/maintain-stage.md`, and the neighboring flows still hold. Observation, not a finding: the guide always asks for one thing to improve, while "Discussion yields no lesson" starts from a suggestion with none; its expectations still hold. Unverified: the exercises on change 015, which the verifier did not repeat; whether an agent reliably names a missing stage; a real discussion, lessons, and `Accept reflection` commit; and the delivery and release of 1.3.

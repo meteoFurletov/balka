@@ -60,7 +60,7 @@ The draft holds the observation and its evidence, the diagnosis, and any recover
 
 - **The triager.** Tell the person who triages findings of each finding and where its draft intent is.
 - **Maintain's owner.** Also tell Maintain's owner of a finding that came from observing a delivered change. Ask neither of them to accept the observed change.
-- **Nothing else.** Apart from a finding, an observation you could not make, and a contradiction with the contract, send Maintain's owner nothing.
+- **Nothing else.** Apart from a finding, an observation you could not make, and a contradiction with the contract, send Maintain's owner nothing. The suggestion of a reflection comes after Maintain has ended.
 
 ## Triage
 
@@ -76,5 +76,5 @@ Change no accepted clause or scenario. Report an observation that contradicts on
 
 ## Ending Maintain
 
-- **For a change.** Maintain ends once the `Observe` commit is pushed and each finding from its observations is written and committed. The change is then complete: nobody accepts it as a whole, and you ask nobody to. Complete does not mean observed. Say which state you mean, as [Evidence](AGENTS.md#evidence) says.
+- **For a change.** Maintain ends once the `Observe` commit is pushed and each finding from its observations is written and committed. The change is then complete: nobody accepts it as a whole, and you ask nobody to. Complete does not mean observed. Say which state you mean, as [Evidence](AGENTS.md#evidence) says. No stage follows; suggest the reflection, as [`balka/loop/reflection.md`](reflection.md) says.
 - **Without a change.** Maintain ends once each finding of the investigation is written, committed, and announced.

@@ -22,6 +22,7 @@ Balka provides the core, the directory [`balka/`](../balka/), which [`balka/READ
 - the verifier's definition, which Build gives to every verifier it starts, in [`balka/loop/verifier.md`](../balka/loop/verifier.md);
 - how Deploy delivers the verified change, checks and records the delivery, and stops where a person must authorize the release, in [`balka/loop/deploy-stage.md`](../balka/loop/deploy-stage.md);
 - how Maintain observes a delivered change, investigates what is not as expected, and returns each finding to Plan as a draft intent, in [`balka/loop/maintain-stage.md`](../balka/loop/maintain-stage.md);
+- how the owner and the agent reflect, once a change is complete, on how they worked together, and where the lessons go, in [`balka/loop/reflection.md`](../balka/loop/reflection.md);
 - how project knowledge is found, written, and kept current, in [`balka/project-knowledge.md`](../balka/project-knowledge.md);
 - how to design for present needs, in [`balka/piecemeal-growth.md`](../balka/piecemeal-growth.md);
 - how a project adopts Balka, in [`balka/adopt.md`](../balka/adopt.md);
