@@ -17,7 +17,7 @@ How a change moves through the stages, who accepts each one, and where findings 
 - **LOOP-9.** Build is accepted twice: its plan before implementation, and the built change after it.
 - **LOOP-10.** A change is complete once Maintain has ended for it, or once Deploy has ended when MAINTAIN-11 gives Maintain nothing to do. Nobody accepts the change as a whole, and the agent asks nobody to.
 - **LOOP-11.** If an owner accepts with a small edit, such as a word or a string, the agent applies it and commits. For a larger edit, the agent shows the result and asks again.
-- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it where the project's documents say accepted work goes. The core names no branch and no way of landing work: a project may keep one branch, a branch for each change, or pull requests. The step is `intent` for Plan, `design` for Design, and `plan` and then `build` for Build's two acceptances. Deploy and Maintain have no acceptance commit; DEPLOY-14 and MAINTAIN-13 cover their records.
+- **LOOP-12.** The agent commits accepted work as `Accept <step>: <change title>` and pushes it where the project's documents say accepted work goes. The core names no branch and no way of landing work: a project may keep one branch, a branch for each change, or pull requests. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, and `reflection` for a reflection, which is not a stage. Deploy and Maintain have no acceptance commit; DEPLOY-14 and MAINTAIN-13 cover their records.
 - **LOOP-13.** The author of an acceptance commit is the person who accepted.
 - **LOOP-14.** If the commit or the push fails, the agent reports it and does not move on.
 - **LOOP-15.** If the owner accepts and says to wait, the agent commits and does not start the next stage.
@@ -160,7 +160,7 @@ How the agent delivers a verified change by the project's delivery procedure, an
 - **DEPLOY-12.** An accepted intent, plan, or built change, a verifier's report, or a passing check is not a release authorization.
 - **DEPLOY-13.** After delivering to a target, the agent runs the delivery procedure's check for it. The delivery worked only when the check shows the revision at the target.
 - **DEPLOY-14.** The agent records each delivery that worked in a commit `Deliver: <change title>` that changes no files. Its message names the revision, the target, and the check's output, and the agent pushes it as LOOP-12 says.
-- **DEPLOY-15.** Deploy ends once the change is delivered to the delivery procedure's targets and each delivery is recorded. When MAINTAIN-11 gives Maintain something to do, the agent then starts it in a new chat, as LOOP-16, LOOP-17, and LOOP-19 say for the stage after an acceptance commit. It tells the owner nothing about a delivery that worked.
+- **DEPLOY-15.** Deploy ends once the change is delivered to the delivery procedure's targets and each delivery is recorded. When MAINTAIN-11 gives Maintain something to do, the agent then starts it in a new chat, as LOOP-16, LOOP-17, and LOOP-19 say for the stage after an acceptance commit. It tells the owner nothing about a delivery that worked. When Maintain has nothing to do, REFLECT-2 applies.
 - **DEPLOY-16.** When a delivery fails or the agent cannot check it, the agent rolls back as the delivery procedure says and notifies Deploy's owner of what happened.
 - **DEPLOY-17.** A delivery that failed or could not be checked is not reported as delivered and gets no `Deliver` commit, and the change does not pass to Maintain.
 - **DEPLOY-18.** The agent delivers only by the delivery procedure's commands and with the access it already has. When those are not enough, it does not try another route or use wider access; DEPLOY-16 applies.
@@ -184,7 +184,7 @@ How the agent observes a delivered change by the project's maintenance procedure
 - **MAINTAIN-13.** The agent records what it saw in a commit `Observe: <change title>` that changes no files, and pushes it as LOOP-12 says. Its message names the delivered revision, each observation made and what it showed, and each observation that could not be made.
 - **MAINTAIN-14.** A change is observed only when every observation the procedure names for it was made after the delivery and shows it working in use. A recorded delivery or a passing check does not make it observed.
 - **MAINTAIN-15.** A change is not observed when an observation could not be made, or when the procedure names nothing to observe. The agent does not report it as observed, or state what a missing observation would have shown. It tells Maintain's owner of an observation it could not make.
-- **MAINTAIN-16.** Maintain ends for a change once its `Observe` commit is pushed and each finding that came from its observations is written as MAINTAIN-25 says. Nothing follows it: LOOP-10 applies.
+- **MAINTAIN-16.** Maintain ends for a change once its `Observe` commit is pushed and each finding that came from its observations is written as MAINTAIN-25 says. No stage follows it: LOOP-10 and REFLECT-2 apply.
 - **MAINTAIN-17.** Maintain also starts, without a change, when something the maintenance procedure names as starting an investigation happens, such as an alert, a report, or a schedule. It then ends once each finding of the investigation is written and announced as MAINTAIN-25 to MAINTAIN-28 say.
 - **MAINTAIN-18.** When an observation is not what the maintenance procedure expects, or Maintain starts as MAINTAIN-17 says, the agent investigates. When every observation is what the procedure expects, it does not.
 - **MAINTAIN-19.** While investigating, the agent reads and runs only what the maintenance procedure lets it.
@@ -196,11 +196,29 @@ How the agent observes a delivered change by the project's maintenance procedure
 - **MAINTAIN-25.** The agent writes each finding as a draft intent in a new change directory, in the form PLAN-6 to PLAN-12 give. The draft holds the observation and its evidence, the diagnosis, and any recovery action taken with the observation that followed it.
 - **MAINTAIN-26.** The draft names as its owner the owner of the intent of the change whose observation led to the finding, or the person who triages findings when Maintain started without a change. It names Maintain as its author. This is in place of what PLAN-9 and PLAN-10 say about who the owner and the author are.
 - **MAINTAIN-27.** The agent commits the draft as `Finding: <change title>` and pushes it as LOOP-12 says.
-- **MAINTAIN-28.** The agent tells the person who triages findings of each finding, and also Maintain's owner when the finding comes from observing a delivered change. Apart from that and what MAINTAIN-15 and MAINTAIN-31 say, Maintain sends its owner nothing.
+- **MAINTAIN-28.** The agent tells the person who triages findings of each finding, and also Maintain's owner when the finding comes from observing a delivered change. Apart from that and what MAINTAIN-15 and MAINTAIN-31 say, Maintain sends its owner nothing; the suggestion REFLECT-2 names comes after Maintain has ended.
 - **MAINTAIN-29.** The person who triages a finding accepts its draft intent, leaves it for later, or rejects it with the reason, in place of the owner PLAN-9 names. Once it is accepted, the draft's owner owns the change as with any intent. Accepting and rejecting are recorded as LOOP-12 and PLAN-18 say; the rejection commit changes no files, because the draft is already committed, and its message holds the reason.
 - **MAINTAIN-30.** A draft intent left for later stays as committed: there is no commit for the decision, and Design does not start.
 - **MAINTAIN-31.** Maintain changes no accepted clause or scenario. The agent reports an observation that contradicts one as KEEP-8 says, to the person who triages findings when Maintain started without a change.
 - **MAINTAIN-32.** In Maintain the agent asks nobody before writing a draft intent, in place of what PLAN-4 says. What it could not settle goes into the draft's open questions, which the person who triages the draft answers, in place of the owner PLAN-17 names.
+
+## Reflection
+
+How the owner and the agent look back on how they worked together once a change is complete, and where its lessons go. Scenarios: [`features/reflection.md`](../features/reflection.md).
+
+- **REFLECT-1.** A reader starting at root `AGENTS.md` reaches `balka/loop/reflection.md` for reflecting on a complete change.
+- **REFLECT-2.** Once a change is complete, the agent that finished its last stage suggests a reflection to the intent's owner, in the same chat.
+- **REFLECT-3.** Reflection is not a stage. The change is complete without it, and no other work waits for it.
+- **REFLECT-4.** Before it suggests the reflection, the agent reads the change's chat history, from all its stages, by whatever means its harness gives it and with the access it already has.
+- **REFLECT-5.** When the agent cannot read the chats of a stage, it still suggests the reflection. It names that stage in the suggestion and does not say what happened in its chats.
+- **REFLECT-6.** The suggestion is one short message with the agent's own view of how the two worked together: what went well, what did not, and what the agent would do differently. It ends by asking for the owner's view.
+- **REFLECT-7.** When the owner leaves the suggestion, by saying so or by not answering, the agent does not ask again. Nothing is recorded then, or when the discussion yields no lesson.
+- **REFLECT-8.** When the owner takes it up, the agent works their corrections and additions into the lessons, and shows the owner each lesson as it would be written and where, before asking them to accept the reflection.
+- **REFLECT-9.** A lesson is written as a general rule, not as an account of the conversation, in the project's own documents, where CORE-8 puts the project's rules.
+- **REFLECT-10.** No lesson is kept in an agent's private memory in place of the repository.
+- **REFLECT-11.** Reflection edits no clause and no scenario. A lesson that calls for such an edit goes into `changes/todo.md` as an item, to become a change of its own.
+- **REFLECT-12.** Reflection edits nothing in the core. In Balka's own repository, a lesson that calls for an edit to the core goes into `changes/todo.md`, as REFLECT-11 says. In any other project it is written as the project's own rule, as CORE-8 says.
+- **REFLECT-13.** The reflection is accepted by the intent's owner, as LOOP-8 and LOOP-13 say for a stage. The agent then commits the lessons as `Accept reflection: <change title>` and pushes them, as LOOP-12 says.
 
 ## Project knowledge
 

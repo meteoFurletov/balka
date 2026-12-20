@@ -2,7 +2,7 @@
 
 The terms Balka uses in every project. A project's own terms are in its [`docs/product.md`](../docs/product.md).
 
-- An **owner** is the person who accepts a stage of a change; an intent's owner may also reject it. The intent names its owner, the person who requested the change; its author writes it. The intent's owner accepts the intent. Each stage has one owner: the intent's owner, unless they name someone else.
+- An **owner** is the person who accepts a stage of a change; an intent's owner may also reject it. The intent names its owner, the person who requested the change; its author writes it. The intent's owner accepts the intent and the change's reflection. Each stage has one owner: the intent's owner, unless they name someone else.
 - A **change** is one piece of work moving through the loop. It has its own numbered directory under `changes/`.
 - An **intent** (`intent.md`) states the problem, the proposed outcome, the affected users and systems, the constraints, and the open questions, in the owner's terms.
 - A **spec** (`spec.md`) links a change's intent to the clauses and scenarios the change adds, changes, or retires, says why existing behavior changes, and holds the design that Build plans against.
@@ -23,7 +23,10 @@ The terms Balka uses in every project. A project's own terms are in its [`docs/p
 - A **finding** in Maintain is what an investigation concludes should change. The agent writes it as a draft intent in a new change directory.
 - **Triage** is the decision on a finding by the person the maintenance procedure names: they accept its draft intent, leave it for later, or reject it with the reason.
 - A change is **complete** when its last stage has ended. Nobody accepts the change as a whole, and complete does not mean observed.
-- **Acceptance** is the stage owner's explicit decision in chat, recorded in Git as a commit authored by that owner. Drafts, silence, and answers to individual questions are not acceptance.
+- A **reflection** is a short discussion between the intent's owner and the agent, once a change is complete, of how they worked together on it and how to improve that. It is not a stage.
+- The **chat history** of a change is the chats in which its owners and the agents worked on it, from all its stages. The harness keeps it, not the repository.
+- A **lesson** is what a reflection concludes the owner or the agents should do differently, written as a general rule.
+- **Acceptance** is the explicit decision in chat of a stage's owner, or of the intent's owner for a reflection, recorded in Git as a commit authored by that owner. Drafts, silence, and answers to individual questions are not acceptance.
 - A **record** is a document that shows what was proposed or decided at the time, such as a change's intent, spec, or plan. Records are not kept in sync with the project.
 - The **core** is what every project receives from Balka: the directory `balka/` and everything in it. It holds a README, the core entry, the concepts every project uses, the loop guidance, the rules for project knowledge and for designing for present needs, the procedures for adopting and updating, the tools, and its version and release notes. It holds nothing of Balka's own project, and only Balka's repository changes it.
 - The **core entry**, `balka/AGENTS.md`, maps each kind of work on a change to its guidance and holds the rules for that work. A project's root `AGENTS.md` is short and sends work on a change to it.

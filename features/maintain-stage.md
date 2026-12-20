@@ -61,11 +61,11 @@ Covers: MAINTAIN-10, MAINTAIN-16, MAINTAIN-18, MAINTAIN-28, LOOP-7, LOOP-10, LOO
 
 - Given `make import-errors` printed 0.2% for `4f2a9c1`
 - When the agent pushes the "Observe" commit
-- Then Maintain has ended and the change is complete, with no investigation, no acceptance, and no message to Dana
+- Then Maintain has ended and the change is complete, with no investigation and no acceptance
   - [ ] The agent starts no investigation.
   - [ ] The agent makes no "Accept maintain" commit and does not ask Dana to accept Maintain.
   - [ ] The agent makes no "Accept change" commit and does not ask Dana to accept the change.
-  - [ ] The agent sends Dana no message.
+  - [ ] The agent sends Dana no message about the observation.
 
 ## Agent observes a change that leaves the procedure as it is
 
@@ -233,7 +233,7 @@ Covers: MAINTAIN-8, MAINTAIN-11, MAINTAIN-15, DEPLOY-15, LOOP-10
 - When the agent pushes the change's "Deliver" commit
 - Then the change is complete, delivered and not observed, and Maintain has nothing to do
   - [ ] The agent starts no chat for Maintain and makes no "Observe" commit.
-  - [ ] The agent asks nobody to accept the change, and sends the owner no message.
+  - [ ] The agent asks nobody to accept the change, and sends the owner no message about the delivery.
   - [ ] The agent does not say the change is observed.
 
 ## Person reports that one of Balka's tools failed in use
