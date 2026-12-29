@@ -130,7 +130,7 @@ How Build checks its own work as it goes, and how a verifier in a fresh context 
 - **TEST-37.** When a check fails, Build fixes the code, not the check: it does not weaken, skip, or remove the check to make it pass. BUILD-12 and BUILD-13 cover a unit test or a scenario that is itself wrong.
 - **TEST-3.** Once Build's checks pass and it believes the work is done, it starts a verifier in a fresh context: a subagent, a separate session, or a separate run, as the harness allows. Every built change has a verifier before the owner is asked to accept it.
 - **TEST-4.** The verifier does not see Build's conversation.
-- **TEST-5.** The verifier reads the change's accepted intent, spec, and plan, and the change as Build left it.
+- **TEST-5.** The verifier reads the change's accepted intent, spec, and plan, its `input/`, and the change as Build left it.
 - **TEST-40.** The verifier exercises the changed behavior and the nearest neighboring flows with the checks the project has.
 - **TEST-41.** The verifier works out what to check from the change. Beyond KEEP-5 to KEEP-7 for the documents it checks, its definition gives it no further scope.
 - **TEST-15.** The verifier fixes nothing and changes no files in the repository.
@@ -220,13 +220,39 @@ How the owner and the agent look back on how they worked together once a change 
 - **REFLECT-12.** Reflection edits nothing in the core. In Balka's own repository, a lesson that calls for an edit to the core goes into `changes/todo.md`, as REFLECT-11 says. In any other project it is written as the project's own rule, as CORE-8 says.
 - **REFLECT-13.** The reflection is accepted by the intent's owner, as LOOP-8 and LOOP-13 say for a stage. The agent then commits the lessons as `Accept reflection: <change title>` and pushes them, as LOOP-12 says.
 
+## Input data
+
+How an agent handles data the owner hands over, without a change and its loop. Scenarios: [`features/input-data.md`](../features/input-data.md).
+
+- **INPUT-1.** A reader starting at root `AGENTS.md` reaches `balka/input-data.md` for data the owner hands over.
+- **INPUT-2.** The owner gives input data in any form. The agent asks for no intent, and does not make the owner sort the data or say where it goes.
+- **INPUT-3.** Handling input data is not a change and has no stages. It gets no change directory, no spec, and no plan, and is accepted once, as INPUT-19 says.
+- **INPUT-4.** The agent extracts the facts about the project that have a use now into the documents that hold them, as KNOW-5 and KNOW-6 say, and removes what they replace. It does not keep the original when nothing else in it may be of use; otherwise the original goes into `inbox/`, as INPUT-9 says.
+- **INPUT-5.** Material that is useful as it is, such as a price list, goes whole into `docs/`, or where the project's documents say it is kept. The document for its topic links to it and says when to use it.
+- **INPUT-6.** Input data for a change under way goes, as given, into `input/` in that change's directory. The change's accepted intent, spec, and plan stay as they are. Facts in it that are already true of the project are also extracted, as INPUT-4 says.
+- **INPUT-7.** An agent working on a stage of a change reads the change's `input/` along with its accepted artifacts. Where the two disagree, the accepted artifacts and the contract apply. TEST-5 covers the verifier.
+- **INPUT-8.** Data that the owner gives in a stage's chat for that stage's work is part of the stage and gets no acceptance of its own. What later stages need of it goes into the change's `input/` with the stage's accepted work.
+- **INPUT-9.** Input data with no use yet goes, as given, into `inbox/`. Its entry in `inbox/README.md` says what it is, where it came from, and its date. The first item creates `inbox/`; a project without one has nothing waiting.
+- **INPUT-10.** Nothing in `inbox/` is project knowledge. No agent presents it as true of the project until it is extracted as INPUT-4 or INPUT-5 says.
+- **INPUT-11.** An agent starting Plan or Design reads `inbox/README.md` and opens the items that may help the change. An item the change needs goes into the change's `input/` with the stage's accepted work.
+- **INPUT-12.** Outside a change, the agent uses something in `inbox/` only when the owner asks for it or agrees to the agent's proposal. It then handles it as input data the owner has just handed over.
+- **INPUT-13.** An item stays whole in `inbox/` while something in it may still be of use, and its entry says what has been extracted. Otherwise the commit that uses it removes the item and its entry.
+- **INPUT-14.** The agent asks about the data only when it is unclear, or when it contradicts what the repository says and does not make plain that it replaces it. It does not write that part before the owner answers. It asks neither about data that goes into `inbox/`. A contradiction with a clause or a scenario goes as INPUT-16 says instead.
+- **INPUT-15.** Handling input data edits no clause, no scenario, and nothing in the core.
+- **INPUT-16.** When part of the data would change accepted behavior or the core, or needs something built, the agent tells the owner which part, proposes a change for it, and leaves it out of the documents. The data waits in `inbox/` until that change takes it. The agent handles the rest as input data.
+- **INPUT-17.** When such a part concerns a change under way, the agent proposes returning that change to Design or Plan, as LOOP-21 and LOOP-22 say, in place of a new change. The data goes into the change's `input/`, as INPUT-6 says.
+- **INPUT-18.** Before asking for acceptance, the agent shows the owner what it changed and where.
+- **INPUT-19.** The person who handed over the data accepts the result, as LOOP-8 and LOOP-11 say for a stage. For data INPUT-12 takes from `inbox/`, that is the person who asked for its use or agreed to it. The agent commits nothing before that.
+- **INPUT-20.** The agent commits the accepted result as `Accept input: <what the data is about>`, authored as LOOP-13 says, and pushes it where LOOP-12 says accepted work goes. It reports a commit or a push that fails.
+- **INPUT-21.** When the owner sends the result back, the agent revises it and asks again. When the owner no longer wants it, the agent undoes its edits and commits nothing.
+
 ## Project knowledge
 
 Where a project's knowledge lives and how a reader finds it. Scenarios: [`features/project-knowledge.md`](../features/project-knowledge.md).
 
 - **KNOW-1.** A reader starting at the repository root reaches the knowledge a task needs without reading every document.
 - **KNOW-2.** The README is the front page: it says what the project is in a few lines and how to run and develop it, and it links into `docs/`. It keeps no second copy of what `docs/` says.
-- **KNOW-3.** Root `AGENTS.md` is short. It says what the project is, how to find its documents, and where work on a change starts, which is the core entry, and it holds the few rules every task needs. Everything else is in the document for its topic, and root `AGENTS.md` copies none of it.
+- **KNOW-3.** Root `AGENTS.md` is short. It says what the project is, how to find its documents, and where work on a change and the handling of input data start, which is the core entry, and it holds the few rules every task needs. Everything else is in the document for its topic, and root `AGENTS.md` copies none of it.
 - **KNOW-4.** `docs/` holds the project's maintained knowledge: its purpose, users, vocabulary, boundaries, architecture, conventions, and procedures.
 - **KNOW-5.** Each fact has one home in `docs/`, and other documents refer to it instead of copying it.
 - **KNOW-6.** Conventions, working commands, and lessons from past mistakes are recorded in the document for the topic they inform.
@@ -278,9 +304,9 @@ How an agent sees a folder's documents and the tools it can run, and reads only 
 What every project receives from Balka, how it reads in the project it is in, and where a project changes the loop for itself. Scenarios: [`features/core.md`](../features/core.md).
 
 - **CORE-1.** The core is the directory `balka/`, and everything in it. A project receives it whole, and receives nothing else from Balka's repository.
-- **CORE-2.** The core holds `balka/README.md`, which says what Balka is and what the directory holds, the core entry, the concepts every project uses in `balka/concepts.md`, the loop guidance with the verifier's definition, the rules for project knowledge and for designing for present needs, the adoption and update procedures, the tools in `balka/tools/`, and its version and release notes.
-- **CORE-3.** The core entry is `balka/AGENTS.md`. It maps each kind of work on a change to its guidance in the core and to the project's own document at its standard path, and it holds the rules for work on a change that root `AGENTS.md` does not.
-- **CORE-4.** Where the core names a document or a directory of the project, it names a standard path and means the one of the project it is in. The standard paths are root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the numbered change directories under `changes/`, `changes/todo.md`, and `tools/`.
+- **CORE-2.** The core holds `balka/README.md`, which says what Balka is and what the directory holds, the core entry, the concepts every project uses in `balka/concepts.md`, the loop guidance with the verifier's definition, the guidance for input data, the rules for project knowledge and for designing for present needs, the adoption and update procedures, the tools in `balka/tools/`, and its version and release notes.
+- **CORE-3.** The core entry is `balka/AGENTS.md`. It maps each kind of work on a change, and the handling of input data, to its guidance in the core and to the project's own document at its standard path, and it holds the rules for work on a change that root `AGENTS.md` does not.
+- **CORE-4.** Where the core names a document or a directory of the project, it names a standard path and means the one of the project it is in. The standard paths are root `AGENTS.md`, `README.md`, `docs/product.md`, `docs/behavior.md`, `features/`, `docs/deploy.md`, `docs/maintain.md`, the numbered change directories under `changes/`, `changes/todo.md`, `inbox/`, and `tools/`.
 - **CORE-5.** The core holds no fact about Balka's own project: not its scope, its clauses or their IDs, its scenarios, its delivery or maintenance procedure, or its change records. It links to no file outside the core except by a standard path.
 - **CORE-6.** Balka's own repository is a project that uses the core as any project does: its root `AGENTS.md` is as KNOW-3 says, and its own product knowledge, behavior contract, scenarios, procedures, and records are at the standard paths, outside the core.
 - **CORE-7.** Only a change in Balka's repository changes the core. In any other project nothing in the core is edited: it changes only by an update, as UPDATE-5 says.
@@ -300,7 +326,7 @@ How a project takes in the core and sets up the documents it writes itself. Scen
 - **ADOPT-4.** A conflict is a file or directory of the project at a standard path that holds something other than what Balka keeps there, such as a `docs/behavior.md` that is not a behavior contract, a `changes/` that holds something other than change records and a todo list, or anything in `balka/` that is neither the core nor something ADOPT-12 moves. The project's own root `AGENTS.md` and README, its existing scenarios, its existing change records, and an existing `tools/`, whatever it holds, are not conflicts; ADOPT-7, ADOPT-11, ADOPT-12, and TOOL-4 cover them. The owner decides each conflict, and the agent writes nothing while one is undecided.
 - **ADOPT-5.** The project receives the core exactly as the released version has it.
 - **ADOPT-6.** The project writes its own documents at the standard paths: its root `AGENTS.md` and README, its product knowledge, its behavior contract and scenarios, its delivery and maintenance procedures, and `changes/todo.md`. Adoption copies nothing of Balka's own project into them.
-- **ADOPT-7.** After adoption the project's root `AGENTS.md` is as KNOW-3 says. The adoption procedure gives the short passage that adoption adds to it: how to find the project's documents and tools and read a large document, as TOOL-14 says, where its product knowledge and its contract are, the core entry for work on a change, that the contract changes only in Design, and that a question is not permission to change files. Adoption keeps what the project wrote there, except as ADOPT-10 and ADOPT-17 say.
+- **ADOPT-7.** After adoption the project's root `AGENTS.md` is as KNOW-3 says. The adoption procedure gives the short passage that adoption adds to it: how to find the project's documents and tools and read a large document, as TOOL-14 says, where its product knowledge and its contract are, the core entry for work on a change and for input data, that the contract changes only in Design, and that a question is not permission to change files. Adoption keeps what the project wrote there, except as ADOPT-10 and ADOPT-17 say.
 - **ADOPT-8.** Where the project already maintains a document that holds what a standard path holds, the agent moves that document, or that part of it, to the standard path. It does not write that knowledge a second time.
 - **ADOPT-9.** After moving a document, the agent updates the links to it in the project's maintained documents and code.
 - **ADOPT-10.** Where the project's existing documents say how its changes move and that differs from the core, the agent asks the owner, for each difference, whether the project keeps it as CORE-8 says or drops it. It decides neither on its own.

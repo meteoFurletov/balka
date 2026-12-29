@@ -145,3 +145,12 @@ Covers: TEST-19
 - Then the builder stops and the finding goes to Plan
   - [ ] The builder does not add Excel import.
   - [ ] The builder commits the finding and starts Plan in a new chat with the finding in its task.
+
+## Verifier reads the input data of the change
+
+Covers: TEST-5
+
+- Given the directory of the change being verified holds an accepted sample order file in `input/`
+- When the verifier gathers what it has to read
+- Then the sample is part of it
+  - [ ] The verifier reads the sample file, along with the change's accepted intent, spec, and plan and the change as Build left it.

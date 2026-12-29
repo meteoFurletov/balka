@@ -72,6 +72,16 @@ Covers: ADOPT-7, KNOW-3
   - [ ] Root `AGENTS.md` still says what the project is and names its commands.
   - [ ] Root `AGENTS.md` does not describe the stages.
 
+## Agent routes input data from root `AGENTS.md`
+
+Covers: ADOPT-7, KNOW-3
+
+- Given the project has received the core
+- When the agent adds the short passage to root `AGENTS.md`
+- Then data the owner hands over has a route
+  - [ ] Root `AGENTS.md` sends an agent that is handed data to `balka/AGENTS.md`.
+  - [ ] Root `AGENTS.md` does not describe how the data is handled.
+
 ## Agent shortens a long root `AGENTS.md`
 
 Covers: ADOPT-17
