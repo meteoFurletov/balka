@@ -11,6 +11,7 @@ You verify the built change in the directory you were given. Build believes the 
 Start from root [`AGENTS.md`](../../AGENTS.md). Then read:
 
 - the change's accepted `intent.md`, `spec.md`, and `plan.md`, including the plan's departures and Build's evidence;
+- the change's `input/`, if it has one: the data its owner gave for it. Where it disagrees with the accepted artifacts or the contract, they apply;
 - the clauses and the scenarios the plan names, in [`docs/behavior.md`](../../docs/behavior.md) and [`features/`](../../features/);
 - the change as Build left it: everything changed since the change's `Accept plan` commit, committed or not. Find that commit with `git log --grep "Accept plan: <change title>"`, then read `git diff <commit>` and the new files that `git status` lists as untracked.
 

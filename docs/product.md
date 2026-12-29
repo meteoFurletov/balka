@@ -12,7 +12,7 @@ Balka's terms, such as owner, change, clause, scenario, and core, are defined in
 
 Balka provides the core, the directory [`balka/`](../balka/), which [`balka/README.md`](../balka/README.md) describes. In it:
 
-- the core entry, [`balka/AGENTS.md`](../balka/AGENTS.md), which maps each kind of work on a change to its guidance and holds the rules for that work;
+- the core entry, [`balka/AGENTS.md`](../balka/AGENTS.md), which maps each kind of work on a change, and the handling of data the owner hands over, to its guidance and holds the rules for work on a change;
 - the concepts, in [`balka/concepts.md`](../balka/concepts.md);
 - how a change moves through the loop and who accepts each stage, in [`balka/loop/AGENTS.md`](../balka/loop/AGENTS.md);
 - how Plan captures a change's intent and its owner accepts it, including the intent template, in [`balka/loop/plan-stage.md`](../balka/loop/plan-stage.md);
@@ -23,6 +23,7 @@ Balka provides the core, the directory [`balka/`](../balka/), which [`balka/READ
 - how Deploy delivers the verified change, checks and records the delivery, and stops where a person must authorize the release, in [`balka/loop/deploy-stage.md`](../balka/loop/deploy-stage.md);
 - how Maintain observes a delivered change, investigates what is not as expected, and returns each finding to Plan as a draft intent, in [`balka/loop/maintain-stage.md`](../balka/loop/maintain-stage.md);
 - how the owner and the agent reflect, once a change is complete, on how they worked together, and where the lessons go, in [`balka/loop/reflection.md`](../balka/loop/reflection.md);
+- how an agent handles data the owner hands over, outside the loop and with one acceptance, in [`balka/input-data.md`](../balka/input-data.md);
 - how project knowledge is found, written, and kept current, in [`balka/project-knowledge.md`](../balka/project-knowledge.md);
 - how to design for present needs, in [`balka/piecemeal-growth.md`](../balka/piecemeal-growth.md);
 - how a project adopts Balka, in [`balka/adopt.md`](../balka/adopt.md);

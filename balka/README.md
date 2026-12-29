@@ -9,9 +9,10 @@ This directory is the core: what every project receives from Balka. Everything i
 The core is the same in every project. It comes from Balka's repository, is replaced whole by an update, and is not edited in a project.
 
 - [`balka/README.md`](README.md): this document.
-- [`balka/AGENTS.md`](AGENTS.md): the core entry. It maps each kind of work on a change to its guidance and holds the rules for that work.
+- [`balka/AGENTS.md`](AGENTS.md): the core entry. It maps each kind of work on a change, and the handling of data the owner hands over, to its guidance and holds the rules for work on a change.
 - [`balka/concepts.md`](concepts.md): the terms Balka uses in every project.
 - [`balka/loop/`](loop/): the loop guidance. `AGENTS.md` says how a change moves between the stages and who accepts each; one document for each stage says how it runs; `reflection.md` says how the owner and the agent look back on a complete change; and `verifier.md` is the task Build gives to every verifier.
+- [`balka/input-data.md`](input-data.md): what an agent does with data the owner hands over, outside the loop.
 - [`balka/project-knowledge.md`](project-knowledge.md): where a project's knowledge lives, how to write it, and how to keep it current through a change.
 - [`balka/piecemeal-growth.md`](piecemeal-growth.md): designing for present needs.
 - [`balka/adopt.md`](adopt.md): how a project adopts Balka.
@@ -26,15 +27,16 @@ A project needs nothing else from Balka's repository.
 
 Nothing of the project's own is in this directory.
 
-- Its change records, in `changes/`: one numbered directory per change, such as `013-import-orders/`, with its intent, spec, and plan.
+- Its change records, in `changes/`: one numbered directory per change, such as `013-import-orders/`, with its intent, spec, and plan, and the data the owner gave for it in `input/`.
 - [`changes/todo.md`](../changes/todo.md): the work not yet ready for an intent.
 - Root [`AGENTS.md`](../AGENTS.md) and [`README.md`](../README.md); the project's product knowledge in [`docs/product.md`](../docs/product.md); its behavior contract in [`docs/behavior.md`](../docs/behavior.md), with its scenarios in [`features/`](../features/); and its delivery and maintenance procedures in [`docs/deploy.md`](../docs/deploy.md) and [`docs/maintain.md`](../docs/maintain.md).
+- Data the owner handed over that has no use yet, in `inbox/`, once there is any.
 - Its own tools, in `tools/`, which the tree lists next to the core's.
 
 A project's own rules, including ones that change the loop for it, are in those documents and never in the core. An update leaves them alone.
 
 ## Where to start
 
-- Work on a change: [`balka/AGENTS.md`](AGENTS.md).
+- Work on a change, or data the owner hands over: [`balka/AGENTS.md`](AGENTS.md).
 - Adopting Balka in a project: [`balka/adopt.md`](adopt.md).
 - Which Balka a project has, or taking a newer one: [`balka/update.md`](update.md).

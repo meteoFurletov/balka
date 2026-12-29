@@ -2,6 +2,10 @@
 
 Design turns an accepted intent into what the project promises: the vocabulary, the clauses, and the scenarios, agreed in that order before any code is written. The accepted design goes to Build. Owners, acceptance commits, and handing off to the next stage follow [`balka/loop/AGENTS.md`](AGENTS.md).
 
+## Reading the input
+
+Before writing anything, read the change's accepted `intent.md` and its `input/`, if it has one. Then read `inbox/README.md`, if the project has one, and open the items that may help the change, as [`balka/input-data.md`](../input-data.md#using-the-inbox) says.
+
 ## Vocabulary first
 
 Work through the layers in order, each before the one that depends on it:
@@ -106,7 +110,7 @@ Before asking for acceptance, start an agent with no prior conversation. Give it
 ## Review and acceptance
 
 - **The request.** Present every added, changed, or retired clause for the owner to read; the owner reads the scenarios as closely as the change needs. When the project's documents name a reviewer that this design needs, name them so the owner can consult them.
-- **Accepted.** Commit as [Ending a stage](AGENTS.md#ending-a-stage) says, with `Accept design: <change title>`. The commit holds the spec and the changes to `docs/product.md`, `docs/behavior.md`, and `features/`. Then start Build as [Starting the next stage](AGENTS.md#starting-the-next-stage) says.
+- **Accepted.** Commit as [Ending a stage](AGENTS.md#ending-a-stage) says, with `Accept design: <change title>`. The commit holds the spec, the changes to `docs/product.md`, `docs/behavior.md`, and `features/`, and what the stage adds to the change's `input/`. Then start Build as [Starting the next stage](AGENTS.md#starting-the-next-stage) says.
 - **Not accepted.** Revise the design as [Not accepted](AGENTS.md#owners-and-acceptance) in the loop says, and ask again; there is no rejection commit, and Build does not start. If the owner no longer wants the change at all, that is a decision about the intent, and it returns to Plan.
 
 ## After acceptance

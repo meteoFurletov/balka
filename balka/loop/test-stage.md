@@ -13,7 +13,7 @@ Once your checks pass and you believe the work is done:
 
 1. Record Build's evidence in `plan.md`, as "Accepting the built change" in [`balka/loop/build-stage.md`](build-stage.md#accepting-the-built-change) says.
 2. Start a verifier in a fresh context: a subagent, a separate session, or a separate run, whichever the harness allows. Do not ask the owner first.
-3. Give it the text of [`balka/loop/verifier.md`](verifier.md) and the change's directory, and nothing else. Give it no part of your conversation or reasoning and no list of checks.
+3. Give it the text of [`balka/loop/verifier.md`](verifier.md) and the change's directory, which holds the accepted artifacts and any `input/`, and nothing else. Give it no part of your conversation or reasoning and no list of checks.
 
 ## Rounds
 

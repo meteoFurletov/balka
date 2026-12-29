@@ -4,6 +4,8 @@ Plan turns an idea, a ticket, or a finding from Maintain into an intent that its
 
 ## Clarifying the idea
 
+Read `inbox/README.md`, if the project has one, and open the items that may help the change, as [`balka/input-data.md`](../input-data.md#using-the-inbox) says.
+
 The originator describes the need in ordinary language. Before writing `intent.md`, ask about whatever is not yet clear among:
 
 - the problem;

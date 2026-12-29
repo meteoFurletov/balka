@@ -88,4 +88,39 @@ None.
 
 ## Departures
 
+- **Design also reads `input/`.** The plan has `balka/loop/design-stage.md` start with the inbox. Its new section, "Reading the input", also names the change's accepted intent and its `input/`, because INPUT-7 holds for every stage and Plan may already have put something there.
+
 ## Evidence
+
+Build's checks, on the working tree after the `Accept plan` commit:
+
+- `python3 -B -m unittest discover tests`: `Ran 29 tests … OK`.
+- A script over the changed Markdown, this plan, `docs/behavior.md`, and `features/input-data.md`: 213 relative links, none broken, headings included; every ID in a `Covers` line of the three scenario files is a clause, and INPUT-1 to INPUT-21 are each covered.
+- `grep -niE "claude|codex|INPUT-|nikita|session" balka/input-data.md`: nothing.
+- `git diff --check`: clean. `docs/behavior.md`, `features/`, and `balka/concepts.md` have no change since the `Accept plan` commit.
+
+Scenarios, walked through by hand against the guidance; none ran in a runner. "Checked" means that the guidance tells the agent to do each expectation, not that an agent was seen doing it. In `features/input-data.md`, all nineteen are checked:
+
+- Agent finds the guidance for input data from the root: root `AGENTS.md`, then "Where to start" in `balka/AGENTS.md`; also seen in the exercises.
+- Owner hands over new facts, material that is useful as it is, context for a change under way, and data with no use yet: the opening, "Where it goes", and "Acceptance" in `balka/input-data.md`.
+- Owner accepts the result, sends the result back, and no longer wants the data: "Acceptance".
+- Agent starts a stage of a change that has input data, and Agent finds input that disagrees with the accepted spec: "Reading the design" in `balka/loop/build-stage.md`, and "Starting the next stage" in `balka/loop/AGENTS.md`.
+- Owner gives data in the chat of a stage: the opening of `balka/input-data.md`, and "Ending a stage" in `balka/loop/AGENTS.md`.
+- Agent is asked about something only the inbox says: "Using the inbox", the opening of `balka/AGENTS.md`, and the first line of `inbox/README.md`.
+- Agent starts a change that the inbox can help, and Agent starts Design with something useful in the inbox: "Clarifying the idea" in `balka/loop/plan-stage.md`, "Reading the input" in `balka/loop/design-stage.md`, and "Ending a stage".
+- Owner finds a use for something in the inbox: "Using the inbox".
+- Owner hands over data that plainly replaces a fact, and Agent finds that the data contradicts the repository: "Where it goes" and "When to ask".
+- Owner hands over data that calls for a change, and data that changes a change under way: "What needs a change".
+
+"Agent routes input data from root `AGENTS.md`" in `features/adopting.md`: checked, by the passage in step 5 of `balka/adopt.md`. "Verifier reads the input data of the change" in `features/test-stage.md`: checked, by "What to read" in `balka/loop/verifier.md`.
+
+The exercise, done twice, each time by a fresh agent in a scratch copy with no remote. Both found `balka/input-data.md` from root `AGENTS.md`, showed what they changed, asked for acceptance, and committed nothing, which `git status` and `git log` in the copy confirmed:
+
+- **An email with an offer to triage findings, timings with no use, and a request about `tree.py`.** The offer was meant as a plain fact, but MAINTAIN-9 names who triages. The agent saw that, proposed a change for it and one for `tree.py`, and put the email whole in `inbox/` with its entry. No fact was left to extract, so the exercise was repeated.
+- **Call notes with a new kind of user, an idea with no use, and the same request.** The agent added the users to `docs/product.md`, put the notes whole in `inbox/`, listing what still waits, and proposed a change for `tree.py`. It edited no clause, no scenario, and nothing in the core.
+
+Not run: an owner's real acceptance and an `Accept input` commit; data for a change under way; an item leaving the inbox; and Plan or Design starting with something in the inbox.
+
+### Verifier rounds
+
+- **Round 1, the last.** Nothing open. `python3 -B -m unittest discover tests`: `Ran 29 tests in 1.122s`, `OK`. `git diff --check`: clean. 255 relative links, none broken: the four its script flagged are in the passage of `balka/adopt.md` meant for a project's root `AGENTS.md`, and resolve from there. Every `Covers` ID is a clause, and INPUT-1 to INPUT-21 are covered. Build changed nothing in `docs/behavior.md`, `features/`, or `balka/concepts.md`, and in this plan only Departures and Evidence. `v1.4` is not at the origin, and the version and release notes match RELEASE-2 and RELEASE-3. No scenario ran: walked by hand, the guidance supports every expectation of the nineteen in `features/input-data.md` and the new ones in `features/adopting.md` and `features/test-stage.md`. The changed documents match the clauses by the route from root `AGENTS.md`. Unverified: agents following the guidance, since the verifier did not repeat Build's exercises; a real acceptance with its `Accept input` commit and push; data for a change under way, handled by an agent; an item leaving `inbox/`; Plan or Design starting with something useful in `inbox/`; and a project adopting or updating to 1.4.

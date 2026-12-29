@@ -36,6 +36,7 @@ A change moves to the next stage only once its current stage is accepted or, for
 ## Ending a stage
 
 - **Commit.** Commit the accepted work with the message `Accept <step>: <change title>`, for example `Accept design: Import orders`, and push it where the project's documents say accepted work goes. The core names no branch and no way of landing work: a project may keep one branch, a branch for each change, or pull requests. The step is `intent` for Plan, `design` for Design, `plan` and then `build` for Build's two acceptances, and `reflection` for a [reflection](reflection.md), which is not a stage. Deploy and Maintain have no acceptance commit: Deploy records each delivery in a `Deliver: <change title>` commit, as [`balka/loop/deploy-stage.md`](deploy-stage.md#checking-and-recording) says, and Maintain records its observations in an `Observe: <change title>` commit, as [`balka/loop/maintain-stage.md`](maintain-stage.md#recording) says.
+- **Input data.** What later stages need of the data the owner gave in the stage's chat goes, as given, into `input/` in the change's directory, in the same commit. So does an item from `inbox/` that the change needs. When nothing else in the item may be of use, the commit removes it and its entry in `inbox/README.md`; otherwise it stays there whole, and its entry says what was used.
 - **Who accepted.** The acceptance commit's author shows who accepted, so the stage runs under the Git identity of its owner. Balka does not check this.
 - **Failures.** If the commit or the push fails, report it and do not move on.
 - **Holding.** If the owner accepts and says to wait, commit and do not start the next stage.
@@ -49,7 +50,7 @@ After the commit, start the next stage in a new chat, session, or agent run, usi
 - the stage to start;
 - the stage's owner, if it is not the intent's owner.
 
-The new chat reads the accepted artifacts from the repository, not the previous conversation. Tell the owner where the next stage is running, then stop. If the harness cannot start a new chat, give the owner the task to paste into one.
+The new chat reads the accepted artifacts and the change's `input/`, if it has one, from the repository, not the previous conversation. Where the input disagrees with the accepted artifacts or the contract, they apply. Tell the owner where the next stage is running, then stop. If the harness cannot start a new chat, give the owner the task to paste into one.
 
 After Deploy, once the last delivery is recorded, start Maintain the same way only when the project's maintenance procedure names something to observe after a delivery; otherwise start nothing. Either way, tell the owner nothing about a delivery that worked. When you start nothing, the change is complete: suggest the reflection, as [`balka/loop/reflection.md`](reflection.md) says.
 

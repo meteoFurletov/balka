@@ -2,6 +2,12 @@
 
 One section for each version of the core, newest first. Each says what the version changes for a project and what a project has to do when it takes it.
 
+## 1.4
+
+The owner can hand an agent any data, in any form, without an intent or a change. The agent extracts the facts into the project's documents, or keeps useful material whole in `docs/`; puts data for a change under way into `input/` in that change's directory; and keeps what has no use yet in `inbox/`, listed in `inbox/README.md`. It shows the result, and once the person who handed over the data accepts it, commits it as `Accept input: <what the data is about>`. Data that would change accepted behavior, or needs something built, becomes a proposed change. Plan and Design look in `inbox/` when they start, and every stage and the verifier read the change's `input/`. [`balka/input-data.md`](input-data.md) says how it runs.
+
+**What a project has to do.** In root `AGENTS.md`, replace the line that sends work on a change to `balka/AGENTS.md` with the second item of the passage in step 5 of [`balka/adopt.md`](adopt.md), adapted to the project's wording. If the project has an `inbox/` that holds something else, decide where that goes. Nothing creates an `inbox/` until there is data to put in it.
+
 ## 1.3
 
 Once a change is complete, the agent that finished its last stage reads the change's chats and sends the intent's owner a small suggestion, a few sentences on how the two could work together better, where the owner got no message before. The owner may leave it unanswered. The lessons the owner accepts go into the project's own documents in an `Accept reflection: <change title>` commit. Reflection is not a stage, and nothing waits for it. [`balka/loop/reflection.md`](loop/reflection.md) says how it runs.

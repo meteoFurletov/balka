@@ -6,7 +6,7 @@ Build agrees with its owner on how a change will be made, then makes it against 
 
 Before planning, read:
 
-- the change's accepted `intent.md` and `spec.md`;
+- the change's accepted `intent.md` and `spec.md`, and its `input/`, if it has one; where they disagree, the accepted artifacts and the contract apply;
 - the clauses the change adds, changes, or retires in [`docs/behavior.md`](../../docs/behavior.md), and their scenarios in [`features/`](../../features/);
 - the code and the documents the work touches, and the project knowledge it needs, starting from root [`AGENTS.md`](../../AGENTS.md).
 
